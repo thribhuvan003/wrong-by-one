@@ -11,6 +11,8 @@ body{font-size:16px}
 h3{font-size:16px}
 p,li{max-width:44em}
 .lead{margin-top:12px;font-size:18px}
+.glance{border-left:3px solid var(--blue);background:var(--panel);padding:12px 16px;margin:16px 0 4px;max-width:52em;font-size:15px}
+.glance p+p{margin-top:4px}
 .jump{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}.jump a{padding:9px 0}
 section{padding:34px 0 0}
 section>h2+p{margin:8px 0 18px}
@@ -72,6 +74,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:ew-resi
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;margin-top:26px}
 .pair>div>*+*{margin-top:10px}
 .pair table td{white-space:normal}
+#tools th,#tools td{white-space:normal}#tools td:first-child{white-space:nowrap}#tools td:nth-child(3){min-width:18em}
 .limits{padding-left:20px}.limits li+li{margin-top:8px}
 .art img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
 footer{border-top:1px solid var(--line);padding:8px 0 28px;margin-top:40px}
@@ -101,6 +104,20 @@ section{scroll-margin-top:36px}
 pre{margin-top:10px}td{vertical-align:baseline!important}
 @media(max-width:900px){.answer strong{font-size:1.5rem}}
 @media(max-width:760px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media(max-width:760px){
+  #tools table,#method table{display:block;width:100%}
+  #tools thead,#method thead{display:none}
+  #tools tbody,#method tbody{display:block}
+  #tools tr,#method tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  #tools td,#method td{display:block;border:0;padding:2px 0;white-space:normal}
+  #tools td:first-child,#method td:first-child{font-weight:600;white-space:normal}
+  #tools td:nth-child(2)::before{content:"What it does: ";color:var(--muted)}
+  #tools td:nth-child(3)::before{content:"Cost: ";color:var(--muted);font-weight:600}
+  #tools td:nth-child(3){min-width:0}
+  #method td:nth-child(2)::before{content:"Evidence: ";color:var(--muted)}
+  #method td:nth-child(3)::before{content:"Reproduce: ";color:var(--muted)}
+  #method code{white-space:pre-wrap;overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -109,7 +126,12 @@ pre{margin-top:10px}td{vertical-align:baseline!important}
 <h1 style="padding-top:22px">For engineers</h1>
 <p class="lead">Wrong by One reads a delivery company's file, compares it with the company's own parcel list, and works out the share delivered on time. It answers with an exact number, a range, or no number.</p>
 <p class="lead">It is about 900 lines of Python on SQLite, with no other dependencies. This page does not run it. The answers in the two demos were saved from the real program by <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evaluation/record_site.py">a script</a>, and a test fails if they no longer match.</p>
-<nav class="jump" aria-label="On this page"><a href="#flow">How it works</a><a href="#break">Break the file</a><a href="#range">The range</a><a href="#decisions">Decisions</a><a href="#tests">Results</a><a href="#method">Method</a><a href="#simpler">Simpler options</a><a href="#limits">Limits</a><a href="#run">Run it</a></nav>
+<div class="glance">
+  <p><b>Built:</b> one Python + SQLite service: all-or-nothing imports, a second-list comparison, exact number / range / no number, source-row and SQL evidence, and one human-approved field rename.</p>
+  <p><b>Measured:</b> frozen held-out run: 10 wrong numbers against 46 for an ordinary report and 10 for strict SQL with ranges; 42 files refused, 15 useful ranges. 1M parcels in 53 s; 400 kills all recovered; 115 tests, 191 of 215 mutants caught.</p>
+  <p><b>Admits:</b> synthetic data, AI-written damage, strict SQL tied the frozen run, no-trace damage cannot be caught, one repair only, and process kills are not power cuts.</p>
+</div>
+<nav class="jump" aria-label="On this page"><a href="#flow">How it works</a><a href="#break">Break the file</a><a href="#range">The range</a><a href="#decisions">Decisions</a><a href="#tests">Results</a><a href="#method">Method</a><a href="#simpler">Simpler options</a><a href="#tools">Tools &amp; costs</a><a href="#limits">Limits</a><a href="#run">Run it</a></nav>
 
 <section id="flow">
   <h2>How a file becomes a number</h2>
@@ -177,8 +199,10 @@ WHERE run_id = :run AND NOT EXISTS (
     <span>Wrong by One + more formats</span><div class="stack" role="img" aria-label="Wrong by One + more formats: 33 exact, 15 ranges, 27 no number, 10 wrong"><i class="exact" style="flex-grow:33">33</i><i class="range" style="flex-grow:15">15</i><i class="none" style="flex-grow:27">27</i><i class="wrong" style="flex-grow:10">10</i></div>
   </div>
   <ul class="key"><li><i></i>Exact and right</li><li><i></i>Range that holds the right number</li><li><i></i>No number</li><li><i></i>Wrong number</li></ul>
-  <p><b>Strict SQL did exactly as well here.</b> My first comparison did not let the SQL checks give a range, and a reviewer called that unfair. With ranges allowed they matched the program on all 120 files. The set before that also came out level on its first run: 796 true answers and 200 wrong for the program, 809 and 187 for SQL. So the gain is the range itself, and SQL can give one too.</p>
+  <p class="after"><b>How to read the bars:</b> the ordinary report gave 24 exact right answers but 46 wrong. Wrong by One gave 33 true answers (18 exact and 15 ranges), refused 42 and was wrong 10 times. Strict SQL with ranges also gave 33 true and 10 wrong here.</p>
+  <p style="margin-top:8px"><b>Strict SQL did exactly as well here.</b> My first comparison did not let the SQL checks give a range, and a reviewer called that unfair. With ranges allowed they matched the program on all 120 files. The set before that also came out level on its first run: 796 true answers and 200 wrong for the program, 809 and 187 for SQL. So the gain is the range itself, and SQL can give one too.</p>
   <p style="margin-top:10px">In 35 more files the damage broke no rule these reports check, such as a promise date moved later. Every report above got all 35 wrong.</p>
+  <p class="after"><b>Development re-score, not held-out.</b> The bars above are the first frozen run. After it I added safe reading of times that name their zone and fixed the AI repair validator so a zone in the format cannot also be shifted by minutes. Re-scoring the same 120 files and saved replies (<a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evidence/ai-dev.json">evidence/ai-dev.json</a>) with today's code gives, on the same 85 files (true / no number / wrong): Strict SQL with ranges 33 / 42 / 10; Wrong by One 43 / 32 / 10; + AI helper 48 / 27 / 10; + 37-line reader 48 / 27 / 10. The set is no longer held out, so the frozen bars stay the benchmark. In this re-score the AI helper adds 5 true answers and no new wrong answer, but matches the deterministic reader and costs about 25 seconds and 4,600 tokens per call.</p>
 
   <div class="pair">
     <div><h3>I tested an AI helper and left it out</h3>
@@ -219,6 +243,17 @@ WHERE run_id = :run AND NOT EXISTS (
     <li>After each set I fixed what it showed and got a new set. The first results of every set are kept.</li>
   </ol>
   <p class="after"><b>These are not forecasts.</b> Every kind of damage counts equally here. I don't know how common each kind is in real files.</p>
+  <h3>Verification evidence</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Claim</th><th>Saved evidence</th><th>Reproduce</th></tr></thead>
+    <tbody>
+      <tr><td>33 true, 42 no number, 10 wrong on 85 damaged files</td><td><a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evidence/ai-fresh.json">ai-fresh.json</a></td><td><code>python -m evaluation.ai_test score fresh</code></td></tr>
+      <tr><td>53 s median to check 1 million parcels</td><td><a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evidence/benchmark.json">benchmark.json</a></td><td><code>python -m evaluation.benchmark speed</code></td></tr>
+      <tr><td>400 kills, all 400 recovered</td><td><a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evidence/crash.json">crash.json</a></td><td><code>python -m evaluation.crash_test</code></td></tr>
+      <tr><td>191 of 215 small mistakes caught by tests</td><td><a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evidence/mutants.json">mutants.json</a></td><td><code>python -m evaluation.mutate</code></td></tr>
+      <tr><td>115 automated tests; site answers match the program</td><td><code>tests/</code></td><td><code>python -m unittest</code></td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section id="simpler">
@@ -230,6 +265,24 @@ WHERE run_id = :run AND NOT EXISTS (
     <li><b>You have a few odd files.</b> Give them to Claude with Python. It did better in both of my small tests. Check its answer, because it can be wrong too.</li>
   </ul>
   <p class="after">Wrong by One fits a narrower case: you have a separate list, only a few rows are missing, and people need a number today. I did not find a tool in that list whose documentation turns doubtful rows into a range on the final number, but I may have missed one. The range itself is <a href="https://cran.r-project.org/web/packages/attrition/readme/README.html">an old idea from economics</a>.</p>
+</section>
+
+<section id="tools">
+  <h2>Other tools, and what they cost</h2>
+  <details><summary>Show published prices and comparison</summary>
+  <p>These are strong tools for checking data. They mostly answer “did a rule pass?” Wrong by One answers “how far can the final number move, and which rows prove it?”</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Tool</th><th>What it does</th><th>Published cost (checked 31 Dec 2026)</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://docs.getdbt.com/reference/resource-configs/severity">dbt tests</a></td><td>Warn, fail or skip models built on bad rows.</td><td>Open-source dbt Core: free. Hosted Developer plan: free for one seat. Starter: $100 per user/month. <a href="https://www.getdbt.com/pricing">Source</a></td></tr>
+      <tr><td><a href="https://github.com/fivetran/great_expectations">Great Expectations</a></td><td>Python expectations and validation reports.</td><td>GX Core (Apache-2.0): free. GX Cloud hosted service was made unavailable to the public from 1 June 2026 (<a href="https://greatexpectations.io/blog/an-update-from-great-expectations">notice</a>).</td></tr>
+      <tr><td><a href="https://docs.soda.io/reference/contract-language-reference">Soda</a></td><td>Checks and data contracts over warehouse data.</td><td>Soda Cloud is sold by demo/quote; its pricing page shows no public amount. Third-party comparisons list a free tier and about $750/month for Team. <a href="https://www.soda.io/pricing">Source</a></td></tr>
+      <tr><td><a href="https://docs.aws.amazon.com/glue/latest/dg/dqdl-rule-types-DatasetMatch.html">AWS Glue Data Quality</a></td><td>Rules on catalog tables and ETL jobs.</td><td>$0.44 per DPU-hour; a 5-DPU, 20-minute check lists at $0.73, plus S3 and catalog charges. <a href="https://aws.amazon.com/glue/pricing/">Source</a></td></tr>
+      <tr><td><b>Wrong by One</b></td><td>Exact number, range or no number, with source rows, SQL and approvals.</td><td><b>$0.</b> Python's standard library and SQLite. No account, cloud, API or token cost; code and evidence are public. <a href="https://github.com/thribhuvan003/wrong-by-one">Source</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="after">Prices change; free open-source tools still need setup, compute and engineering time. The comparison is about what each tool tells you, not only its price.</p>
+  </details>
 </section>
 
 <section id="limits">
@@ -247,6 +300,14 @@ WHERE run_id = :run AND NOT EXISTS (
     <div><h3>Simulated</h3><ul><li>The delivery company, its parcels, lists and notices</li><li>The download: pages come from local files, not a network</li><li>The approver: a typed name, with no login</li></ul></div>
     <div><h3>Not built</h3><ul><li>Any data other than deliveries</li><li>Schedules, alerts and several users</li><li>Use by any company</li></ul></div>
   </div>
+  <details class="after"><summary>Threats to validity</summary>
+    <ul class="steps">
+      <li><b>Synthetic data.</b> All parcels are generated. The 1-million-record run is a generated stress test, not real customer records.</li>
+      <li><b>AI-authored damage.</b> Separate AI agents wrote the damage sets. They are not a random sample of real incidents, and every kind counts equally.</li>
+      <li><b>One small machine.</b> Timings come from one Windows laptop; at one million parcels the checked report ranged from 45 to 104 seconds. I killed processes, not the power.</li>
+      <li><b>The baseline ties.</b> Strict SQL with ranges matched the program on all 120 files of the newest set. The range idea is old; the stored evidence and approval path are the difference.</li>
+      <li><b>The Claude comparison is small.</b> 24 files and a different task from the 120-file benchmark. Treat it as a signal, not benchmark parity.</li>
+    </ul></details>
 </section>
 
 <section id="run">

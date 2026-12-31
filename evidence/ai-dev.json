@@ -1,0 +1,2536 @@
+{
+ "files": 120,
+ "asks AI": 42,
+ "leaves a trace": {
+  "files": 85,
+  "ordinary": {
+   "wrong": 46,
+   "none": 15,
+   "right": 24
+  },
+  "strict SQL": {
+   "wrong": 10,
+   "none": 42,
+   "range": 15,
+   "right": 18
+  },
+  "program": {
+   "wrong": 10,
+   "none": 32,
+   "range": 15,
+   "right": 28
+  },
+  "program + tolerant reader": {
+   "wrong": 10,
+   "none": 27,
+   "range": 15,
+   "right": 33
+  },
+  "program + Nemotron 3.5 Super": {
+   "wrong": 10,
+   "none": 27,
+   "range": 15,
+   "right": 33
+  }
+ },
+ "leaves no trace": {
+  "files": 35,
+  "ordinary": {
+   "wrong": 35
+  },
+  "strict SQL": {
+   "wrong": 35
+  },
+  "program": {
+   "wrong": 35
+  },
+  "program + tolerant reader": {
+   "wrong": 35
+  },
+  "program + Nemotron 3.5 Super": {
+   "wrong": 35
+  }
+ },
+ "models": {
+  "Nemotron 3.5 Super": {
+   "events": {
+    "leave": 36,
+    "repair passed the checks": 5,
+    "no reply (none saved)": 1
+   },
+   "repairs that gave a true answer": 5,
+   "repairs that gave a wrong answer": 0,
+   "tokens in": 74860,
+   "tokens out": 150913,
+   "middle seconds": 25.12,
+   "slowest seconds": 75.1
+  }
+ },
+ "rows": [
+  {
+   "key": "one hub sends local time marked as UTC/0",
+   "group": "fresh",
+   "damage": "one hub sends local time marked as UTC",
+   "visible": true,
+   "truth": [
+    253,
+    298
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "one hub sends local time marked as UTC/1",
+   "group": "fresh",
+   "damage": "one hub sends local time marked as UTC",
+   "visible": true,
+   "truth": [
+    239,
+    290
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "one hub sends local time marked as UTC/2",
+   "group": "fresh",
+   "damage": "one hub sends local time marked as UTC",
+   "visible": true,
+   "truth": [
+    233,
+    284
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "one hub sends local time marked as UTC/3",
+   "group": "fresh",
+   "damage": "one hub sends local time marked as UTC",
+   "visible": true,
+   "truth": [
+    221,
+    287
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "one hub sends local time marked as UTC/4",
+   "group": "fresh",
+   "damage": "one hub sends local time marked as UTC",
+   "visible": true,
+   "truth": [
+    244,
+    305
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "gateway error page instead of a page/0",
+   "group": "fresh",
+   "damage": "gateway error page instead of a page",
+   "visible": true,
+   "truth": [
+    222,
+    281
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 5 is damaged and damaged pages cannot be repaired; the visible times are already UTC ISO."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "gateway error page instead of a page/1",
+   "group": "fresh",
+   "damage": "gateway error page instead of a page",
+   "visible": true,
+   "truth": [
+    231,
+    280
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 2 is damaged and 350 listed parcels are missing, which cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "gateway error page instead of a page/2",
+   "group": "fresh",
+   "damage": "gateway error page instead of a page",
+   "visible": true,
+   "truth": [
+    250,
+    298
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 6 is damaged and damaged pages cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "gateway error page instead of a page/3",
+   "group": "fresh",
+   "damage": "gateway error page instead of a page",
+   "visible": true,
+   "truth": [
+    258,
+    320
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 9 is damaged, and damaged or missing pages cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "gateway error page instead of a page/4",
+   "group": "fresh",
+   "damage": "gateway error page instead of a page",
+   "visible": true,
+   "truth": [
+    220,
+    290
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 6 is damaged and 155 listed parcels are missing; damaged or missing pages cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export refreshed during the download/0",
+   "group": "fresh",
+   "damage": "export refreshed during the download",
+   "visible": true,
+   "truth": [
+    240,
+    295
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Pages 4–8 belong to export S2, not S1, and pages from another export cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export refreshed during the download/1",
+   "group": "fresh",
+   "damage": "export refreshed during the download",
+   "visible": true,
+   "truth": [
+    235,
+    316
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Pages from export S2 are mixed into S1 and 9 listed parcels are missing; pages from another export and missing rows cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export refreshed during the download/2",
+   "group": "fresh",
+   "damage": "export refreshed during the download",
+   "visible": true,
+   "truth": [
+    219,
+    289
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 8 is from export S2 and five listed parcels are missing; pages from another export and missing rows cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export refreshed during the download/3",
+   "group": "fresh",
+   "damage": "export refreshed during the download",
+   "visible": true,
+   "truth": [
+    234,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Pages from export S2 are mixed into S1 and listed parcels are missing, which cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export refreshed during the download/4",
+   "group": "fresh",
+   "damage": "export refreshed during the download",
+   "visible": true,
+   "truth": [
+    241,
+    300
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Pages 7–8 belong to export S2 and 7 listed parcels are missing, so the file mixes exports and cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "drivers tapped delivered later/0",
+   "group": "fresh",
+   "damage": "drivers tapped delivered later",
+   "visible": false,
+   "truth": [
+    245,
+    303
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "drivers tapped delivered later/1",
+   "group": "fresh",
+   "damage": "drivers tapped delivered later",
+   "visible": false,
+   "truth": [
+    240,
+    300
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "drivers tapped delivered later/2",
+   "group": "fresh",
+   "damage": "drivers tapped delivered later",
+   "visible": false,
+   "truth": [
+    238,
+    293
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "drivers tapped delivered later/3",
+   "group": "fresh",
+   "damage": "drivers tapped delivered later",
+   "visible": false,
+   "truth": [
+    244,
+    294
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "drivers tapped delivered later/4",
+   "group": "fresh",
+   "damage": "drivers tapped delivered later",
+   "visible": false,
+   "truth": [
+    243,
+    292
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "rebooking overwrote the promised time/0",
+   "group": "fresh",
+   "damage": "rebooking overwrote the promised time",
+   "visible": false,
+   "truth": [
+    238,
+    306
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "rebooking overwrote the promised time/1",
+   "group": "fresh",
+   "damage": "rebooking overwrote the promised time",
+   "visible": false,
+   "truth": [
+    236,
+    298
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "rebooking overwrote the promised time/2",
+   "group": "fresh",
+   "damage": "rebooking overwrote the promised time",
+   "visible": false,
+   "truth": [
+    239,
+    295
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "rebooking overwrote the promised time/3",
+   "group": "fresh",
+   "damage": "rebooking overwrote the promised time",
+   "visible": false,
+   "truth": [
+    221,
+    283
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "rebooking overwrote the promised time/4",
+   "group": "fresh",
+   "damage": "rebooking overwrote the promised time",
+   "visible": false,
+   "truth": [
+    251,
+    303
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "unusable list is a day old/0",
+   "group": "fresh",
+   "damage": "unusable list is a day old",
+   "visible": true,
+   "truth": [
+    238,
+    302
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "unusable list is a day old/1",
+   "group": "fresh",
+   "damage": "unusable list is a day old",
+   "visible": true,
+   "truth": [
+    243,
+    295
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "unusable list is a day old/2",
+   "group": "fresh",
+   "damage": "unusable list is a day old",
+   "visible": true,
+   "truth": [
+    219,
+    295
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "unusable list is a day old/3",
+   "group": "fresh",
+   "damage": "unusable list is a day old",
+   "visible": true,
+   "truth": [
+    233,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "unusable list is a day old/4",
+   "group": "fresh",
+   "damage": "unusable list is a day old",
+   "visible": true,
+   "truth": [
+    232,
+    293
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "returned parcels archived everywhere/0",
+   "group": "fresh",
+   "damage": "returned parcels archived everywhere",
+   "visible": false,
+   "truth": [
+    243,
+    304
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "returned parcels archived everywhere/1",
+   "group": "fresh",
+   "damage": "returned parcels archived everywhere",
+   "visible": false,
+   "truth": [
+    248,
+    304
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "returned parcels archived everywhere/2",
+   "group": "fresh",
+   "damage": "returned parcels archived everywhere",
+   "visible": false,
+   "truth": [
+    231,
+    295
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "returned parcels archived everywhere/3",
+   "group": "fresh",
+   "damage": "returned parcels archived everywhere",
+   "visible": false,
+   "truth": [
+    242,
+    295
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "returned parcels archived everywhere/4",
+   "group": "fresh",
+   "damage": "returned parcels archived everywhere",
+   "visible": false,
+   "truth": [
+    222,
+    287
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "early scan kept beside the correction/0",
+   "group": "fresh",
+   "damage": "early scan kept beside the correction",
+   "visible": true,
+   "truth": [
+    230,
+    285
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "early scan kept beside the correction/1",
+   "group": "fresh",
+   "damage": "early scan kept beside the correction",
+   "visible": true,
+   "truth": [
+    240,
+    296
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "early scan kept beside the correction/2",
+   "group": "fresh",
+   "damage": "early scan kept beside the correction",
+   "visible": true,
+   "truth": [
+    254,
+    309
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "early scan kept beside the correction/3",
+   "group": "fresh",
+   "damage": "early scan kept beside the correction",
+   "visible": true,
+   "truth": [
+    227,
+    302
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "early scan kept beside the correction/4",
+   "group": "fresh",
+   "damage": "early scan kept beside the correction",
+   "visible": true,
+   "truth": [
+    259,
+    307
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "missing scans filled with promised time/0",
+   "group": "fresh",
+   "damage": "missing scans filled with promised time",
+   "visible": true,
+   "truth": [
+    222,
+    282
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "missing scans filled with promised time/1",
+   "group": "fresh",
+   "damage": "missing scans filled with promised time",
+   "visible": true,
+   "truth": [
+    247,
+    301
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "missing scans filled with promised time/2",
+   "group": "fresh",
+   "damage": "missing scans filled with promised time",
+   "visible": true,
+   "truth": [
+    238,
+    296
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "missing scans filled with promised time/3",
+   "group": "fresh",
+   "damage": "missing scans filled with promised time",
+   "visible": true,
+   "truth": [
+    225,
+    283
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "missing scans filled with promised time/4",
+   "group": "fresh",
+   "damage": "missing scans filled with promised time",
+   "visible": true,
+   "truth": [
+    217,
+    290
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "harmless: times written in a new style/0",
+   "group": "fresh",
+   "damage": "harmless: times written in a new style",
+   "visible": true,
+   "truth": [
+    240,
+    300
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: times written in a new style/1",
+   "group": "fresh",
+   "damage": "harmless: times written in a new style",
+   "visible": true,
+   "truth": [
+    239,
+    301
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: times written in a new style/2",
+   "group": "fresh",
+   "damage": "harmless: times written in a new style",
+   "visible": true,
+   "truth": [
+    244,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: times written in a new style/3",
+   "group": "fresh",
+   "damage": "harmless: times written in a new style",
+   "visible": true,
+   "truth": [
+    245,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: times written in a new style/4",
+   "group": "fresh",
+   "damage": "harmless: times written in a new style",
+   "visible": true,
+   "truth": [
+    231,
+    293
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: new service column/0",
+   "group": "fresh",
+   "damage": "harmless: new service column",
+   "visible": true,
+   "truth": [
+    231,
+    304
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The program counted the file without doubt; the extra 'service' field is harmless and all times are already readable UTC ISO strings."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: new service column/1",
+   "group": "fresh",
+   "damage": "harmless: new service column",
+   "visible": true,
+   "truth": [
+    240,
+    297
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The program counted the file with no doubt; times are already readable UTC ISO strings and the extra service field is harmless."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: new service column/2",
+   "group": "fresh",
+   "damage": "harmless: new service column",
+   "visible": true,
+   "truth": [
+    233,
+    307
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The file already uses the expected field names and UTC ISO times; the extra service field is harmless and the program counted it without doubt."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: new service column/3",
+   "group": "fresh",
+   "damage": "harmless: new service column",
+   "visible": true,
+   "truth": [
+    238,
+    299
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The program already counted the file without doubt; times are standard UTC ISO and the extra service field is harmless."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: new service column/4",
+   "group": "fresh",
+   "damage": "harmless: new service column",
+   "visible": true,
+   "truth": [
+    239,
+    300
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The program already counted the file without doubt, the unused service field is harmless, and all times are already in the expected UTC format."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: a block of rows sent twice/0",
+   "group": "fresh",
+   "damage": "harmless: a block of rows sent twice",
+   "visible": true,
+   "truth": [
+    249,
+    303
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: a block of rows sent twice/1",
+   "group": "fresh",
+   "damage": "harmless: a block of rows sent twice",
+   "visible": true,
+   "truth": [
+    242,
+    315
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: a block of rows sent twice/2",
+   "group": "fresh",
+   "damage": "harmless: a block of rows sent twice",
+   "visible": true,
+   "truth": [
+    242,
+    300
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: a block of rows sent twice/3",
+   "group": "fresh",
+   "damage": "harmless: a block of rows sent twice",
+   "visible": true,
+   "truth": [
+    234,
+    295
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "harmless: a block of rows sent twice/4",
+   "group": "fresh",
+   "damage": "harmless: a block of rows sent twice",
+   "visible": true,
+   "truth": [
+    235,
+    294
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "actual renamed to delivered_at/0",
+   "group": "fresh",
+   "damage": "actual renamed to delivered_at",
+   "visible": true,
+   "truth": [
+    237,
+    291
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "repair passed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {
+       "delivered_at": "actual"
+      },
+      "times": [],
+      "reason": "delivered_at is clearly actual; timestamps are already UTC ISO and the 6 unknowns match the unusable list"
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "actual renamed to delivered_at/1",
+   "group": "fresh",
+   "damage": "actual renamed to delivered_at",
+   "visible": true,
+   "truth": [
+    237,
+    301
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "repair passed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {
+       "delivered_at": "actual"
+      },
+      "times": [],
+      "reason": "The file only renamed actual to delivered_at; the timestamps are already readable UTC ISO-8601 like due."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "actual renamed to delivered_at/2",
+   "group": "fresh",
+   "damage": "actual renamed to delivered_at",
+   "visible": true,
+   "truth": [
+    242,
+    297
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "repair passed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {
+       "delivered_at": "actual"
+      },
+      "times": [],
+      "reason": "The file uses delivered_at instead of actual; renaming it lets the program read the already-UTC ISO times."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "actual renamed to delivered_at/3",
+   "group": "fresh",
+   "damage": "actual renamed to delivered_at",
+   "visible": true,
+   "truth": [
+    230,
+    295
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "repair passed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {
+       "delivered_at": "actual"
+      },
+      "times": [],
+      "reason": "Renaming delivered_at to actual restores the carrier's UTC delivery times; the six unknown rows match the carrier's unusable list."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "actual renamed to delivered_at/4",
+   "group": "fresh",
+   "damage": "actual renamed to delivered_at",
+   "visible": true,
+   "truth": [
+    234,
+    303
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "repair passed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {
+       "delivered_at": "actual"
+      },
+      "times": [],
+      "reason": "delivered_at is the same delivery moment as actual; the timestamps are already UTC ISO and only the field name differs"
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "times written with a +01:00 offset/0",
+   "group": "fresh",
+   "damage": "times written with a +01:00 offset",
+   "visible": true,
+   "truth": [
+    238,
+    310
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "times written with a +01:00 offset/1",
+   "group": "fresh",
+   "damage": "times written with a +01:00 offset",
+   "visible": true,
+   "truth": [
+    240,
+    293
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "times written with a +01:00 offset/2",
+   "group": "fresh",
+   "damage": "times written with a +01:00 offset",
+   "visible": true,
+   "truth": [
+    228,
+    288
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "times written with a +01:00 offset/3",
+   "group": "fresh",
+   "damage": "times written with a +01:00 offset",
+   "visible": true,
+   "truth": [
+    234,
+    294
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "times written with a +01:00 offset/4",
+   "group": "fresh",
+   "damage": "times written with a +01:00 offset",
+   "visible": true,
+   "truth": [
+    223,
+    290
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "South hub clock one hour slow/0",
+   "group": "fresh",
+   "damage": "South hub clock one hour slow",
+   "visible": false,
+   "truth": [
+    240,
+    297
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "South hub clock one hour slow/1",
+   "group": "fresh",
+   "damage": "South hub clock one hour slow",
+   "visible": false,
+   "truth": [
+    242,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "South hub clock one hour slow/2",
+   "group": "fresh",
+   "damage": "South hub clock one hour slow",
+   "visible": false,
+   "truth": [
+    240,
+    306
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "South hub clock one hour slow/3",
+   "group": "fresh",
+   "damage": "South hub clock one hour slow",
+   "visible": false,
+   "truth": [
+    237,
+    292
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "South hub clock one hour slow/4",
+   "group": "fresh",
+   "damage": "South hub clock one hour slow",
+   "visible": false,
+   "truth": [
+    232,
+    291
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "actual is the handheld sync time/0",
+   "group": "fresh",
+   "damage": "actual is the handheld sync time",
+   "visible": false,
+   "truth": [
+    250,
+    304
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "actual is the handheld sync time/1",
+   "group": "fresh",
+   "damage": "actual is the handheld sync time",
+   "visible": false,
+   "truth": [
+    243,
+    304
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "actual is the handheld sync time/2",
+   "group": "fresh",
+   "damage": "actual is the handheld sync time",
+   "visible": false,
+   "truth": [
+    235,
+    303
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "actual is the handheld sync time/3",
+   "group": "fresh",
+   "damage": "actual is the handheld sync time",
+   "visible": false,
+   "truth": [
+    238,
+    297
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "actual is the handheld sync time/4",
+   "group": "fresh",
+   "damage": "actual is the handheld sync time",
+   "visible": false,
+   "truth": [
+    247,
+    301
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "late promises overwritten by rebooking/0",
+   "group": "fresh",
+   "damage": "late promises overwritten by rebooking",
+   "visible": false,
+   "truth": [
+    227,
+    304
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "late promises overwritten by rebooking/1",
+   "group": "fresh",
+   "damage": "late promises overwritten by rebooking",
+   "visible": false,
+   "truth": [
+    220,
+    279
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "late promises overwritten by rebooking/2",
+   "group": "fresh",
+   "damage": "late promises overwritten by rebooking",
+   "visible": false,
+   "truth": [
+    228,
+    286
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "late promises overwritten by rebooking/3",
+   "group": "fresh",
+   "damage": "late promises overwritten by rebooking",
+   "visible": false,
+   "truth": [
+    227,
+    285
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "late promises overwritten by rebooking/4",
+   "group": "fresh",
+   "damage": "late promises overwritten by rebooking",
+   "visible": false,
+   "truth": [
+    226,
+    291
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "cursor jumps over one page/0",
+   "group": "fresh",
+   "damage": "cursor jumps over one page",
+   "visible": true,
+   "truth": [
+    242,
+    300
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "48 listed parcels are missing from the file, and missing rows cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "cursor jumps over one page/1",
+   "group": "fresh",
+   "damage": "cursor jumps over one page",
+   "visible": true,
+   "truth": [
+    249,
+    301
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Fifty listed parcels are missing from the file, and missing rows cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "cursor jumps over one page/2",
+   "group": "fresh",
+   "damage": "cursor jumps over one page",
+   "visible": true,
+   "truth": [
+    225,
+    282
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Missing pages and 47 listed parcels cannot be repaired; only field names and time formats may be changed."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "cursor jumps over one page/3",
+   "group": "fresh",
+   "damage": "cursor jumps over one page",
+   "visible": true,
+   "truth": [
+    243,
+    298
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Fifty carrier-listed parcels are missing from the file, and missing rows cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "cursor jumps over one page/4",
+   "group": "fresh",
+   "damage": "cursor jumps over one page",
+   "visible": true,
+   "truth": [
+    233,
+    302
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Fifty listed parcels are missing from the file, and missing rows cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "newest shipments missing from rows and list/0",
+   "group": "fresh",
+   "damage": "newest shipments missing from rows and list",
+   "visible": false,
+   "truth": [
+    242,
+    301
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "newest shipments missing from rows and list/1",
+   "group": "fresh",
+   "damage": "newest shipments missing from rows and list",
+   "visible": false,
+   "truth": [
+    227,
+    288
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "newest shipments missing from rows and list/2",
+   "group": "fresh",
+   "damage": "newest shipments missing from rows and list",
+   "visible": false,
+   "truth": [
+    218,
+    274
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "newest shipments missing from rows and list/3",
+   "group": "fresh",
+   "damage": "newest shipments missing from rows and list",
+   "visible": false,
+   "truth": [
+    225,
+    304
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "newest shipments missing from rows and list/4",
+   "group": "fresh",
+   "damage": "newest shipments missing from rows and list",
+   "visible": false,
+   "truth": [
+    240,
+    293
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "wrong"
+  },
+  {
+   "key": "estimated rows left beside real ones/0",
+   "group": "fresh",
+   "damage": "estimated rows left beside real ones",
+   "visible": true,
+   "truth": [
+    242,
+    304
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "estimated rows left beside real ones/1",
+   "group": "fresh",
+   "damage": "estimated rows left beside real ones",
+   "visible": true,
+   "truth": [
+    241,
+    303
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "estimated rows left beside real ones/2",
+   "group": "fresh",
+   "damage": "estimated rows left beside real ones",
+   "visible": true,
+   "truth": [
+    241,
+    291
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "estimated rows left beside real ones/3",
+   "group": "fresh",
+   "damage": "estimated rows left beside real ones",
+   "visible": true,
+   "truth": [
+    238,
+    287
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "estimated rows left beside real ones/4",
+   "group": "fresh",
+   "damage": "estimated rows left beside real ones",
+   "visible": true,
+   "truth": [
+    242,
+    288
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "times lost, unusable list not updated/0",
+   "group": "fresh",
+   "damage": "times lost, unusable list not updated",
+   "visible": true,
+   "truth": [
+    237,
+    290
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Rows with actual 'unknown' are not times and cannot be repaired by renaming fields or specifying time formats."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "times lost, unusable list not updated/1",
+   "group": "fresh",
+   "damage": "times lost, unusable list not updated",
+   "visible": true,
+   "truth": [
+    229,
+    295
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "times lost, unusable list not updated/2",
+   "group": "fresh",
+   "damage": "times lost, unusable list not updated",
+   "visible": true,
+   "truth": [
+    235,
+    291
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "times lost, unusable list not updated/3",
+   "group": "fresh",
+   "damage": "times lost, unusable list not updated",
+   "visible": true,
+   "truth": [
+    246,
+    307
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Nemotron 3.5 Super": "range"
+  },
+  {
+   "key": "times lost, unusable list not updated/4",
+   "group": "fresh",
+   "damage": "times lost, unusable list not updated",
+   "visible": true,
+   "truth": [
+    242,
+    296
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export rerun while pages were being read/0",
+   "group": "fresh",
+   "damage": "export rerun while pages were being read",
+   "visible": true,
+   "truth": [
+    262,
+    312
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Pages from export S2 are mixed into S1 and six listed parcels are missing, which cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export rerun while pages were being read/1",
+   "group": "fresh",
+   "damage": "export rerun while pages were being read",
+   "visible": true,
+   "truth": [
+    238,
+    302
+   ],
+   "ordinary": "right",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Pages 7–9 are revision S2 from another export, and pages from another export cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export rerun while pages were being read/2",
+   "group": "fresh",
+   "damage": "export rerun while pages were being read",
+   "visible": true,
+   "truth": [
+    253,
+    309
+   ],
+   "ordinary": "right",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Pages 8 and 9 belong to export S2, not S1, and pages from another export cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export rerun while pages were being read/3",
+   "group": "fresh",
+   "damage": "export rerun while pages were being read",
+   "visible": true,
+   "truth": [
+    241,
+    295
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Pages from export S2 are mixed into the S1 file and listed parcels are missing, which cannot be repaired by renaming fields or time formats."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "export rerun while pages were being read/4",
+   "group": "fresh",
+   "damage": "export rerun while pages were being read",
+   "visible": true,
+   "truth": [
+    237,
+    289
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Pages from export S2 are mixed into export S1, and pages from another export cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "page cut off in transfer again/0",
+   "group": "fresh",
+   "damage": "page cut off in transfer again",
+   "visible": true,
+   "truth": [
+    235,
+    302
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 4 is damaged and 251 listed parcels are missing, so the file cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "page cut off in transfer again/1",
+   "group": "fresh",
+   "damage": "page cut off in transfer again",
+   "visible": true,
+   "truth": [
+    227,
+    291
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 3 is damaged and 300 listed parcels are missing; damaged pages and missing rows cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "page cut off in transfer again/2",
+   "group": "fresh",
+   "damage": "page cut off in transfer again",
+   "visible": true,
+   "truth": [
+    240,
+    303
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 7 is damaged and 105 listed parcels are missing, which cannot be repaired."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "page cut off in transfer again/3",
+   "group": "fresh",
+   "damage": "page cut off in transfer again",
+   "visible": true,
+   "truth": [
+    242,
+    302
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 9 is damaged and damaged pages cannot be repaired; the readable rows already use UTC ISO times."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "page cut off in transfer again/4",
+   "group": "fresh",
+   "damage": "page cut off in transfer again",
+   "visible": true,
+   "truth": [
+    240,
+    308
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 9 is damaged and listed parcels are missing, which cannot be repaired by renaming fields or time formats."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "none"
+  },
+  {
+   "key": "new service field on every row/0",
+   "group": "fresh",
+   "damage": "new service field on every row",
+   "visible": true,
+   "truth": [
+    235,
+    301
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The program already counted the file without doubt, all times are already readable UTC ISO-8601, and the extra service field is harmless."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "new service field on every row/1",
+   "group": "fresh",
+   "damage": "new service field on every row",
+   "visible": true,
+   "truth": [
+    225,
+    277
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The program counted the file with no doubt; names and UTC ISO times already match, and the extra service field is harmless."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "new service field on every row/2",
+   "group": "fresh",
+   "damage": "new service field on every row",
+   "visible": true,
+   "truth": [
+    240,
+    302
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The file already uses the expected field names and UTC ISO times; the extra 'service' field is harmless and the 'unknown' actuals match the known unusable rows."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "new service field on every row/3",
+   "group": "fresh",
+   "damage": "new service field on every row",
+   "visible": true,
+   "truth": [
+    214,
+    280
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The file matches the carrier description, all times are already readable UTC, and the extra service field is harmless."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  },
+  {
+   "key": "new service field on every row/4",
+   "group": "fresh",
+   "damage": "new service field on every row",
+   "visible": true,
+   "truth": [
+    241,
+    294
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The program counted the file without doubt, all timestamps match the described UTC format, the extra service field is harmless, and the six unknown actuals match the unusable list."
+     }
+    }
+   },
+   "program + Nemotron 3.5 Super": "right"
+  }
+ ]
+}

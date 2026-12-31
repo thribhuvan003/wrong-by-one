@@ -71,7 +71,7 @@ class Site(unittest.TestCase):
         self.assertIn(f"{seen['program']['wrong']}, not {seen['ordinary']['wrong']} wrong numbers", words(HOME))
         self.assertIn(f"The ordinary report gave {seen['ordinary']['wrong']}. Wrong by One declined to score {seen['program']['none']}", words(HOME))
         self.assertIn(f"on {seen['files']} damaged files", words(HOME))
-        self.assertIn(f"{CRASH['before the import finished']} of {CRASH['recovered of those before it finished']} times I cut the program off", words(HOME))
+        self.assertIn(f"{CRASH['before the import finished']} of {CRASH['recovered of those before it finished']} interrupted imports", words(HOME))
         self.assertIn(f"Claude gave {alone['LLM']['wrong']} wrong numbers, Wrong by One {alone['checked']['wrong']}", words(HOME))
         self.assertIn(f"AI fixed {helper['repairs that gave a true answer']} files and broke {helper['repairs that gave a wrong answer']}", words(HOME))
         self.assertIn(f"Ordinary code fixed {seen['program']['none'] - seen['program + tolerant reader']['none']} and broke none", words(HOME))
@@ -95,6 +95,7 @@ class Site(unittest.TestCase):
             self.assertIn(bar(name, *(seen[key].get(k, 0) for k in OUTCOMES)), ENGINEERS)
         for name, key in (("Ordinary report", "ordinary"), ("Wrong by One", "checked"), ("Claude alone", "LLM")):
             self.assertIn(bar(name, *(alone[key].get(k, 0) for k in OUTCOMES)), ENGINEERS)
+        self.assertIn("Development re-score, not held-out.", words(ENGINEERS))
 
     def test_other_measurements(self):
         text = words(ENGINEERS)

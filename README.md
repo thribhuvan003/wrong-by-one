@@ -40,6 +40,10 @@ question: "then how wrong can the number be?"
 | [AWS Glue Data Quality](https://docs.aws.amazon.com/glue/latest/dg/dqdl-rule-types-DatasetMatch.html) | Compares with a second data set and gives the share of rows that match |
 | **Wrong by One** | Says how low and how high the on-time number can be, and names the parcels in doubt |
 
+Published prices checked 31 December 2026: dbt's hosted Developer plan is free for one seat and Starter is $100/user/month (dbt Core itself is open source);
+Great Expectations' GX Core is free and its hosted GX Cloud was made unavailable to the public in June 2026; Soda sells hosted plans by quote;
+AWS Glue Data Quality is $0.44 per DPU-hour. Wrong by One is free: Python's standard library and SQLite, with no account, API or per-row cost.
+
 I read their documentation and did not find one that turns doubtful rows into a range on the final number. I may have missed one.
 The mathematics is not new: economists have used worst-case ranges for missing answers since
 [Charles Manski's work](https://cran.r-project.org/web/packages/attrition/readme/README.html) in 1990, and
@@ -77,6 +81,17 @@ SQL checks, so the 2 points decided:
 - **Some damage breaks no rule.** In 35 more files every report was wrong on all 35.
 - The last two columns are experiments, not today's program.
 
+**Development re-score (not held-out).** The table above is still the first frozen run. After it I made the program read times that
+name their zone, and fixed the AI repair validator so a format with its own zone cannot also be shifted by a rule. Re-scoring the same
+120 files and saved replies ([`evidence/ai-dev.json`](evidence/ai-dev.json)) with today's code gives, on the same 85 files:
+
+| Re-scored with today's code (true / no number / wrong) | Strict SQL, with ranges | **Wrong by One** | + AI helper | + 37-line reader |
+|---|---|---|---|---|
+| 85 damaged files | 33 / 42 / 10 | 43 / 32 / 10 | 48 / 27 / 10 | 48 / 27 / 10 |
+
+The set is no longer held out, so the frozen table stays the benchmark number. In this re-score the AI helper adds 5 true answers
+and no new wrong answer, but matches the deterministic reader and costs about 25 seconds and 4,600 tokens per call.
+
 First results of the older sets, where the SQL checks could only give an exact number or nothing:
 
 | First results | Ordinary report | Strict SQL checks | **Wrong by One** |
@@ -101,7 +116,8 @@ not look for, such as 25 parcels delivered on the exact second they were promise
 
 **As a helper, no.** Nemotron 3.5 Super, on NVIDIA's free service, saw a short summary of each file the program refused and could
 fill in a small repair form. The program then checked the repaired file. 11 repairs were right. One passed every check and was wrong,
-because the AI's form gave the time zone twice and my code subtracted both. [37 lines of ordinary code](evaluation/tolerant.py) repaired 15 files and broke none in
+because the AI's form gave the time zone twice and my code subtracted both. I then fixed the validator so that contradictory form is
+rejected and gives no number, and added a test for it. [37 lines of ordinary code](evaluation/tolerant.py) repaired 15 files and broke none in
 that set. So the AI helper stayed an [experiment](evaluation/ai_repair.py), and the program learned to read any time that names its zone.
 
 Kimi K3.1 Pro, MiniMax M3.1 Flash and Nemotron Bolt never answered on the free service, so this does not compare models.
@@ -141,7 +157,7 @@ no longer match.
 ## Check it yourself
 
 ```powershell
-python -m unittest                                 # 110 tests, under a minute
+python -m unittest                                 # 115 tests, under a minute
 python -m evaluation.ai_test score fresh           # the newest set again, from the saved AI replies, no key needed
 python -m evaluation.benchmark accuracy            # all four sets with today's code, a few minutes
 python -m evaluation.benchmark speed               # 10,000 to 1,000,000 parcels, about 10 minutes, Windows only

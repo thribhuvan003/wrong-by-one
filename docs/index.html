@@ -24,8 +24,9 @@ h1{padding-top:26px;max-width:17em}
 .slip{position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;background:var(--panel);border:1px solid #b9bec8;border-radius:2px;transition:transform .45s ease-in-out,opacity .35s}
 #records .gone{border-color:var(--red)!important}
 .gone .slip{transform:translateY(26px) scale(.7);opacity:0}
-.gap{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;color:var(--red);font-weight:600;opacity:0;transition:opacity .3s}
-.gone .gap{opacity:1}
+.gap{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;color:var(--red);font-weight:600;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.gone .gap{opacity:1;visibility:visible;transition:opacity .3s}
+.video-slot{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;margin-top:22px;border:1px dashed #9aa39d;border-radius:6px;background:var(--panel);color:var(--muted);font-size:15px;padding:12px;text-align:center}
 button{display:block;margin:18px 0 0 calc(9.5em + 14px);font:600 17px var(--sans);cursor:pointer;color:#fff;background:var(--blue);border:0;border-radius:4px;padding:12px 20px;min-height:46px;min-width:15.5em}
 button:hover{background:#17347f}
 .answers{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:0 28px;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
@@ -59,9 +60,9 @@ button:hover{background:#17347f}
 <body>
 <header><div class="shell"><span class="brand">Wrong by One</span><nav><a href="engineers.html">For engineers</a></nav></div></header>
 <main class="shell">
-<h1>One missing record can make a report look better than it should.</h1>
-<p class="lead">Wrong by One checks a delivery company's file against its parcel list before scoring it. A shop could use it to judge the company.</p>
-<p class="by">A portfolio project by Thribhuvan P. No company uses it.</p>
+<h1>Can you trust the numbers in your report?</h1>
+<p class="lead">One missing record can make a report look better than it should. Wrong by One checks a delivery company's file against its parcel list, so a shop can judge whether the company met its promise.</p>
+<p class="by">Free project by Thribhuvan P. AI-assisted code. Python and SQLite. No company uses it.</p>
 
 <section class="try" aria-labelledby="try">
   <h2 id="try">Three parcels, one on time</h2>
@@ -81,30 +82,33 @@ button:hover{background:#17347f}
   <div class="answers" aria-live="polite">
     <div><h3>True score</h3><p class="n">33%</p><p>1 of 3 on time</p></div>
     <div><h3>Ordinary report</h3><p class="n red" id="plain">50%</p><p id="plain-why">1 of 2 on time</p></div>
-    <div><h3>Wrong by One</h3><p class="n blue" id="checked">No number</p><p id="checked-why">The company's list has 3 parcels, but only 2 records arrived. No score is safer than a wrong one.</p></div>
+    <div><h3>Wrong by One</h3><p class="n blue" id="checked">No number</p><p id="checked-why">The list has 3 parcels, but only 2 arrived. No score is safer than a wrong one.</p></div>
   </div>
 </section>
-<p class="note">If only 2 records of 400 are missing, it gives a range instead: 71.0% to 71.5%.</p>
-
-<!-- Demo video. Put demo.mp4 and demo.jpg, its first picture, in this folder. Then delete this line and the closing arrow below.
-<section id="video"><h2>Watch the demo</h2><video controls preload="none" src="demo.mp4" poster="demo.jpg"></video></section>
--->
+<p class="note">If 2 of 400 are missing, it gives a range instead: 71.0% to 71.5%. It cannot catch a believable wrong time with no trace.</p>
 
 <div class="more">
   <section><h2>Why I built it</h2>
-    <p>Real reports lose records. In 2020, <a href="https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases">15,841 COVID cases</a> were at first left out of official daily figures.</p>
-    <p><a href="https://www.uber.com/blog/chaperone-audit-kafka-messages/">Uber</a>, <a href="https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement">Stripe</a> and <a href="https://www.datadoghq.com/blog/engineering/data-pipeline-completeness/">Datadog</a> built systems to catch missing data. I built a small one with Python and SQLite to learn how.</p></section>
+    <p>Reports lose records. In 2020, <a href="https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases">15,841 COVID cases</a> were left out of official daily figures.</p>
+    <p><a href="https://www.uber.com/blog/chaperone-audit-kafka-messages/">Uber</a>, <a href="https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement">Stripe</a> and <a href="https://www.datadoghq.com/blog/engineering/data-pipeline-completeness/">Datadog</a> built systems for this; I built a small one.</p></section>
   <section class="results"><h2>What I measured</h2>
-    <dl><dt>10, not 46</dt><dd>wrong numbers on 85 damaged files. The ordinary report gave 46. Wrong by One declined to score 42.</dd>
-    <dt>255 of 255</dt><dd>times I cut the program off while it read a file, the next try gave the right number.</dd>
-    <dt>53 s</dt><dd>to check a million records. The ordinary report took 28.</dd></dl></section>
+    <dl><dt>10, not 46</dt><dd>wrong numbers on 85 damaged files in the first frozen run. The ordinary report gave 46. Wrong by One declined to score 42.</dd>
+    <dt>255 of 255</dt><dd>interrupted imports recovered on retry.</dd>
+    <dt>53 s</dt><dd>to check a million records. The ordinary report took 28.</dd>
+    <dt>115</dt><dd>automated tests; 191 of 215 mutants caught.</dd></dl></section>
   <section><h2>Would AI do better?</h2>
-    <p>Alone, yes. On 24 files Claude gave 2 wrong numbers, Wrong by One 9. But the program is free and always gives the same answer.</p>
+    <p>Alone, yes. On 24 files Claude gave 2 wrong numbers, Wrong by One 9. But it is free and repeatable.</p>
     <p>As a helper, AI fixed 11 files and broke 1. Ordinary code fixed 15 and broke none, so I left AI out.</p></section>
   <section><h2>Where else it could help</h2>
-    <p>Payments missing from a bank's books, or stock from a count. These are ideas. I built only deliveries, with made-up data.</p>
+    <p>Payments missing from a bank's books, or stock from a count. Ideas only; I built deliveries.</p>
     <p class="next"><a href="engineers.html">See how it works and where it fails</a></p></section>
 </div>
+<section id="video" aria-label="Demo video">
+  <div class="video-slot">Demo video coming soon</div>
+</section>
+<!-- When the video is ready, put demo.mp4 and demo.jpg in this folder and replace the placeholder above with:
+<section><video controls preload="none" src="demo.mp4" poster="demo.jpg"></video></section>
+-->
 </main>
 <footer><div class="shell"><span>Thribhuvan P</span><span><a href="https://github.com/thribhuvan003/wrong-by-one">GitHub</a><a href="https://thribhuvan0.vercel.app">Portfolio</a></span></div></footer>
 <script>
@@ -119,7 +123,7 @@ $("swap").onclick=()=>{
   $("plain").textContent=gone?"50%":"33%";$("plain").classList.toggle("red",gone);
   $("plain-why").textContent=gone?"1 of 2 on time":"1 of 3 on time";
   $("checked").textContent=gone?"No number":"33%";$("checked").classList.toggle("blue",gone);
-  $("checked-why").textContent=gone?"The company's list has 3 parcels, but only 2 records arrived. No score is safer than a wrong one.":"1 of 3 on time. All 3 records arrived.";
+  $("checked-why").textContent=gone?"The list has 3 parcels, but only 2 arrived. No score is safer than a wrong one.":"1 of 3 on time. All 3 records arrived.";
 };
 </script>
 </body>

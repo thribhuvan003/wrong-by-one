@@ -150,17 +150,25 @@ def apply(form, pages):
 
 
 def read_time(value, rule):
-    """The moment written the carrier's way, or the value itself if the rule does not fit it."""
+    """The moment written the carrier's way, or the value itself if the rule does not fit it.
+
+    A format that carries its own zone (`%z`) must not also be shifted by `minutes_ahead_of_utc`.
+    That would move the time twice, so the rule is rejected and the file stays in doubt.
+    """
     try:
         if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", str(value)):
             return value
         form = rule["format"]
+        minutes = float(rule.get("minutes_ahead_of_utc") or 0)
         if form in ("epoch_ms", "epoch_s"):
             moment = datetime.fromtimestamp(float(value) / (1000 if form == "epoch_ms" else 1), timezone.utc)
         else:
             moment = datetime.strptime(value, form)
-            moment = moment.astimezone(timezone.utc) if moment.tzinfo else moment
-        return (moment - timedelta(minutes=float(rule.get("minutes_ahead_of_utc") or 0))).strftime(UTC)
+            if moment.tzinfo is not None:
+                if minutes:
+                    return value  # the zone is already in the text; a second shift is a contradiction
+                moment = moment.astimezone(timezone.utc)
+        return (moment - timedelta(minutes=minutes)).strftime(UTC)
     except (KeyError, TypeError, ValueError, OverflowError, OSError):
         return value
 

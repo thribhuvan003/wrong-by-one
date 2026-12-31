@@ -12,7 +12,7 @@ def evidence(name):
 
 
 ONE, TWO, THREE = (evidence(f"{n}-run.json")["accuracy"] for n in ("first", "second", "third"))  # each set's first run, kept as it was
-NOW, CRASH, MUTANTS = evidence("benchmark.json"), evidence("crash.json"), evidence("mutants.json")
+NOW, CRASH, MUTANTS, DEV = evidence("benchmark.json"), evidence("crash.json"), evidence("mutants.json"), evidence("ai-dev.json")
 NEWEST = ("ordinary", "strict SQL", "program", "program + Nemotron 3.5 Super", "program + tolerant reader")
 
 
@@ -52,6 +52,17 @@ class Claims(unittest.TestCase):
         for name, kinds in (("True answer", ("right", "range")), ("No number", ("none",)), ("Wrong number", ("wrong",))):
             shown = next(line for line in table if line.startswith(f"| {name}")).replace("*", "").split("|")[2:7]
             self.assertEqual([int(cell) for cell in shown], [sum(row["visible"] and row[m] in kinds for row in rows) for m in NEWEST])
+
+    def test_dev_rescore_matches_readme(self):
+        seen = DEV["leaves a trace"]
+        def tri(key):
+            c = seen[key]
+            return f"{c.get('right', 0) + c.get('range', 0)} / {c.get('none', 0)} / {c.get('wrong', 0)}"
+        line = next(line for line in self.readme.splitlines() if line.startswith("| 85 damaged files"))
+        self.assertEqual([cell.strip() for cell in line.split("|")[2:6]],
+                         [tri(k) for k in ("strict SQL", "program", "program + Nemotron 3.5 Super", "program + tolerant reader")])
+        self.assertEqual(DEV["models"]["Nemotron 3.5 Super"]["repairs that gave a wrong answer"], 0)
+        self.assertIn("adds 5 true answers and no new wrong answer", self.text)
 
     def test_ai(self):
         helper = evidence("ai-fresh.json")["models"]["Nemotron 3.5 Super"]
