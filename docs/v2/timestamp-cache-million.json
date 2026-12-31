@@ -1,0 +1,30 @@
+{
+  "rows": 1000000,
+  "trials": 1,
+  "seed": 91,
+  "page_size": 1000,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sqlite": "3.55.0",
+  "scope": "Fixture generation excluded; full import + report, new SQLite DB each run, same generated file; cache cleared before each run. Minute-resolution timestamps repeat. Not a cross-machine comparison.",
+  "before": [
+    {
+      "seconds": 36.824700612000015,
+      "db_bytes": 358744064
+    }
+  ],
+  "after": [
+    {
+      "seconds": 28.771156467999845,
+      "db_bytes": 358744064
+    }
+  ],
+  "truth": [
+    593685,
+    742442
+  ],
+  "median_seconds": {
+    "before": 36.824700612000015,
+    "after": 28.771156467999845
+  }
+}

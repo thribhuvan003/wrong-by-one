@@ -5,6 +5,7 @@ Rows are written page by page and compared inside SQLite, so the whole file is n
 import hashlib
 import json
 import re
+from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 
 from .source import PageUnavailable
@@ -52,7 +53,15 @@ def _object(pairs):
 
 def parse_utc(text):
     """The moment in UTC, always written the same way, so that text can be compared in SQL. A time without a zone is refused, not guessed."""
-    if not isinstance(text, str) or not MOMENT.fullmatch(text):
+    if not isinstance(text, str):
+        raise RowError(f"not a whole second with a time zone: {text!r}")
+    return _parse_utc_text(text)
+
+
+@lru_cache(maxsize=8192)
+def _parse_utc_text(text):
+    # Bounded cache: telemetry/export timestamps often repeat. Invalid values are not cached.
+    if not MOMENT.fullmatch(text):
         raise RowError(f"not a whole second with a time zone: {text!r}")
     try:
         return datetime.fromisoformat(text).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

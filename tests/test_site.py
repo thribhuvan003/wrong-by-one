@@ -13,7 +13,7 @@ from tests.test_claims import CRASH, MUTANTS, NOW, evidence
 
 FRESH, BIG = evidence("ai-fresh.json"), NOW["speed"][-1]
 OUTCOMES = ("right", "range", "none", "wrong")
-HOME, ENGINEERS = ((ROOT / "docs" / name).read_text("utf-8") for name in ("index.html", "engineers.html"))
+HOME, ENGINEERS = ((ROOT / "docs" / name).read_text("utf-8") for name in ("legacy-index.html", "legacy-engineers.html"))
 
 
 class Words(HTMLParser):

@@ -1,0 +1,38 @@
+"""Cross-language parity and evidence checks for the new browser-local gate."""
+import json, shutil, subprocess, unittest
+from pathlib import Path
+from evaluation.gate_eval import cases
+from feedcheck.gate import check,run
+ROOT=Path(__file__).parents[1]
+WEB=ROOT/"docs/v2"
+class GateSite(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"),"Node required for browser gate parity")
+    def test_same_contract_all_cases(self):
+        fixtures=[];expected=[]
+        for _,kind,fault,seed,ids,rows,_ in cases():
+            fixtures.append([ids,rows,kind]);expected.append(check(ids,rows,kind))
+        script="const fs=require('node:fs'),g=require(process.argv[1]);const inputs=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(inputs.map(x=>g.check(...x))));"
+        result=subprocess.run(["node","-e",script,str(WEB/"gate.js")],input=json.dumps(fixtures),text=True,capture_output=True,check=True)
+        self.assertEqual(json.loads(result.stdout),expected)
+    @unittest.skipUnless(shutil.which("node"),"Node required")
+    def test_file_parsing_parity(self):
+        fixtures=[["id\na\nb","id,value\na,1\nb,0","rate"],["\ufeffid\r\nx\r\n","id,value\r\nx,2500\r\n","sum"],
+                  ["id\na","id,value\na,1,2","rate"],["id\na\na","id,value\na,1","rate"],["id\n","id,value\n","sum"]]
+        script="const fs=require('node:fs'),g=require(process.argv[1]);process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(x=>g.run(...x))));"
+        result=subprocess.run(["node","-e",script,str(WEB/"gate.js")],input=json.dumps(fixtures),text=True,capture_output=True,check=True)
+        self.assertEqual(json.loads(result.stdout),[run(*x) for x in fixtures])
+    def test_evidence_gate_and_benchmark(self):
+        e=json.loads((ROOT/"evidence/gate-v1.json").read_text())
+        table=e["cases_by_kind"]
+        self.assertEqual(sum(sum(x["gate"].values()) for x in table.values()),1600)
+        self.assertEqual(sum(table[k]["gate"]["withheld"] for k in ("missing","unknown","conflicting","invalid")),800)
+        self.assertTrue(all(x["gate"]==x["strict_sql"] for x in table.values()))
+        for name in ("gate-v1.json","timestamp-cache.json","timestamp-cache-million.json"):
+            self.assertEqual((ROOT/"evidence"/name).read_bytes(),(WEB/name).read_bytes())
+        home=(WEB/"index.html").read_text()
+        hundred=json.loads((ROOT/"evidence/timestamp-cache.json").read_text())
+        million=json.loads((ROOT/"evidence/timestamp-cache-million.json").read_text())
+        self.assertIn(f"{hundred['median_seconds']['before']:.2f} → {hundred['median_seconds']['after']:.2f} s",home)
+        self.assertIn(f"{million['median_seconds']['before']:.1f} s → {million['median_seconds']['after']:.1f} s",home)
+        self.assertIn("Strict SQL tied",home)
+        self.assertNotIn('type="range"',home)
