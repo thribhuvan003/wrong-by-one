@@ -150,8 +150,8 @@ python -m evaluation.mutate                        # puts small mistakes into th
 ```
 
 `python -m evaluation.ai_test run fresh` asks the model again. It reads the key from `NVIDIA_API_KEY` and never stores it. Times are the
-middle of five runs on an Intel i5-12450H laptop with 8 GB of memory, Windows 11. I published the code in one commit, so git cannot
-prove which results came first.
+middle of five runs on an Intel i5-12450H laptop with 8 GB of memory, Windows 11. I published the code and its results together, so git
+cannot prove which results came first.
 
 ## Credit
 
