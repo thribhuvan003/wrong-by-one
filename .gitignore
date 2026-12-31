@@ -5,3 +5,6 @@ handoff-*.md
 memory/
 private/
 .claude/
+
+# Rust local output
+rust-utc/target/

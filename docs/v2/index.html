@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrong by One — Know when not to trust a report</title><meta name="description" content="A free, local data reliability demo. Compare what should arrive with what actually arrived before trusting a report."><link rel="icon" href="data:,"><link rel="stylesheet" href="site.css"></head>
+<body>
+<header><div class="shell"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Wrong by One</a><nav aria-label="Main navigation"><a href="#lab">Try it</a><a href="#benchmarks" class="desktop-only">Benchmarks</a><a href="#alternatives" class="desktop-only">Alternatives</a><a href="engineers.html">Engineering</a></nav></div></header>
+<main class="shell">
+<section class="hero"><h1>A missing record can change the whole report.</h1><p>Wrong by One is a data reliability engine. It compares what <b>should have arrived</b> with what <b>actually arrived</b> before calculating a business report.</p></section>
+<section class="lab" id="lab" aria-label="Interactive data reliability checker">
+<div class="lab-top"><div class="tabs" id="scenarios" role="group" aria-label="Choose a business example"></div><button class="button secondary" id="open-editor" type="button">Check your own CSVs</button></div>
+<div class="lab-story"><h2 id="question">Did our delivery partner meet its promise?</h2><span class="small" id="person">Operations team · Synthetic example</span></div>
+<div class="results" aria-live="polite" aria-atomic="true">
+<div class="result ordinary" id="plain-card"><span class="label">Ordinary report</span><strong class="number" id="plain">50%</strong><p class="why" id="plain-why">Counts only the rows that arrived.</p></div>
+<div class="result checked"><span class="label">Wrong by One</span><strong class="number blocked" id="checked">NO NUMBER</strong><p class="why" id="checked-why">Missing parcel detected: D03</p></div>
+</div>
+<div class="truth" id="truth"><b>Actual: 33.3%</b> · Known only because this is a simulated example.</div>
+<div class="inputs">
+<div><div class="input-head"><h3>Expected list</h3><span id="expected-count">3 IDs</span></div><ul class="list" id="expected-list"></ul></div>
+<div><div class="input-head"><h3>Received file</h3><span id="received-count">2 rows</span></div><ul class="list" id="received-list"></ul></div>
+<div class="input-action"><h3 id="problem">One late delivery disappeared from the report.</h3><p id="explanation">The list tells us D03 should exist. It does not tell us whether it arrived on time.</p><button class="button" type="button" id="restore">Restore missing parcel</button></div>
+</div>
+<div class="issue-line" id="evidence" aria-live="polite"><strong>Missing:</strong> D03 — expected list, line 4.</div>
+<details class="editor" id="editor"><summary>Edit or upload two CSV files</summary><div class="editor-body">
+<p class="small muted">The checker runs here in your browser. Files never leave it. Expected file: <code>id</code>. Reported file: <code>id,value</code>. IDs are letters, digits, dots, dashes, colons or underscores; values are nonnegative integers. No quoted CSV fields. Limit: 50,000 rows and 2 MB per file.</p>
+<div class="editor-grid"><div><label for="expected-input">Expected IDs</label><textarea id="expected-input" spellcheck="false"></textarea><label for="expected-file">Upload expected CSV</label><input id="expected-file" type="file" accept=".csv,text/csv"></div>
+<div><label for="received-input">Received records</label><textarea id="received-input" spellcheck="false"></textarea><label for="received-file">Upload received CSV</label><input id="received-file" type="file" accept=".csv,text/csv"></div></div>
+<div class="editor-actions"><label for="metric-kind">Metric</label><select id="metric-kind"><option value="rate">Rate: 1 or 0</option><option value="sum">Sum: integer units</option></select><button type="button" id="run-check" class="button">Check files</button><button type="button" id="reset" class="button secondary">Reset example</button></div>
+<p class="small muted" id="meaning">1 = on time, 0 = late</p><p id="error" class="error" role="alert"></p>
+</div></details>
+<noscript><p class="issue-line">Enable JavaScript to run the checker in this browser.</p></noscript>
+</section>
+<section class="section" id="benchmarks"><h2>Measured, not promised.</h2><div class="facts">
+<div class="fact"><strong>1,600</strong><p>Constructed test cases across 4 synthetic workflows. 800 detectable damaged files blocked; 400 clean or harmless-repeat cases answered correctly.</p></div>
+<div class="fact"><strong>3.30 → 2.44 s</strong><p>100,000 parcels, median of 3 runs per version. Existing Python + SQLite importer, same data and result, after a bounded timestamp cache.</p></div>
+<div class="fact"><strong>1 million</strong><p>36.8 s → 28.8 s in one paired import experiment. Not a stable median or a Rust speedup.</p></div>
+</div><p class="note">Strict SQL tied the new checker. Both missed all 400 undetectable cases. These are designed tests, not real customer data. <a href="engineers.html#measurements">See full evidence and limitations.</a></p></section>
+<section class="section" id="how"><div class="split"><div><h2>Same problem. Different businesses.</h2><p>When a payment, parcel or session goes missing, the calculation can still look perfectly reasonable. The checker needs a trustworthy list of expected IDs.</p><p class="source">Real workflows: <a href="https://support.stripe.com/questions/find-what-transactions-were-included-in-or-impacted-a-payout-amount">Stripe payment exports</a>, <a href="https://help.shopify.com/en/manual/inventory-and-locations/setup/inventory-csv">Shopify inventory files</a>, and <a href="https://www.uber.com/blog/chaperone-audit-kafka-messages/">Uber data-loss auditing</a>. These are simulations, not integrations or claims of adoption.</p></div><div><h3>How it works</h3><div class="flow"><article><h3>Compare</h3><p>Expected IDs versus received rows</p></article><span class="connector" aria-hidden="true">›</span><article><h3>Check</h3><p>Missing, extra, invalid, conflicting</p></article><span class="connector" aria-hidden="true">›</span><article><h3>Decide</h3><p>Report or stop, with evidence</p></article></div></div></div></section>
+<section class="section" id="alternatives"><h2>What already exists?</h2><div class="table-wrap" tabindex="0"><table><thead><tr><th>Tool</th><th>What it is good for</th><th>Pricing</th></tr></thead><tbody><tr><td>SQL / spreadsheet</td><td>Compare IDs when files are small or checks already live in your database.</td><td>Use your existing tools</td></tr><tr><td><a href="https://www.getdbt.com/pricing">dbt</a></td><td>Data warehouse transformations and tests.</td><td>Free Developer; Starter $100/user/month</td></tr><tr><td><a href="https://aws.amazon.com/glue/pricing/">AWS Glue</a></td><td>Managed data-quality jobs and pipelines.</td><td>Usage-based; official example $0.73 for one evaluation</td></tr><tr><td>Wrong by One</td><td>Local completeness checks; inspect the precise reason for a blocked answer.</td><td>$0 paid-service / API fees</td></tr></tbody></table></div><p class="source">Pricing checked 31 Dec 2026. Different products and workloads, not a like-for-like cost benchmark. This demo isn't a replacement for those platforms.</p></section>
+</main><footer class="footer"><div class="shell"><span>Built by Thribhuvan P</span><span><a href="https://github.com/thribhuvan003/wrong-by-one">GitHub (original project)</a><a href="https://thribhuvan0.vercel.app">Portfolio</a></span></div></footer>
+<script src="gate.js"></script><script src="examples.js"></script><script src="app.js"></script></body></html>

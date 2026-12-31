@@ -1,0 +1,93 @@
+{
+  "scope": "1600 synthetic cases; 4 domains x 8 fault types x 50 fixed seeds; 100 original records/case. Cases were designed to exercise known rules, not independent real incidents. Ordinary counts valid received rows. Gate checks an expected ID list and refuses detectable faults. Strict SQL uses set differences, valid values and group-by conflict checks. Its comparator assumes valid ID formats in these fixtures. Same duplicate is benign for strict SQL and gate. No range.",
+  "cases_by_kind": {
+    "clean": {
+      "ordinary": {
+        "right": 200
+      },
+      "strict_sql": {
+        "right": 200
+      },
+      "gate": {
+        "right": 200
+      }
+    },
+    "same_duplicate": {
+      "ordinary": {
+        "wrong": 200
+      },
+      "strict_sql": {
+        "right": 200
+      },
+      "gate": {
+        "right": 200
+      }
+    },
+    "missing": {
+      "ordinary": {
+        "wrong": 200
+      },
+      "strict_sql": {
+        "withheld": 200
+      },
+      "gate": {
+        "withheld": 200
+      }
+    },
+    "unknown": {
+      "ordinary": {
+        "wrong": 200
+      },
+      "strict_sql": {
+        "withheld": 200
+      },
+      "gate": {
+        "withheld": 200
+      }
+    },
+    "conflicting": {
+      "ordinary": {
+        "wrong": 200
+      },
+      "strict_sql": {
+        "withheld": 200
+      },
+      "gate": {
+        "withheld": 200
+      }
+    },
+    "invalid": {
+      "ordinary": {
+        "wrong": 200
+      },
+      "strict_sql": {
+        "withheld": 200
+      },
+      "gate": {
+        "withheld": 200
+      }
+    },
+    "missing_both": {
+      "ordinary": {
+        "wrong": 200
+      },
+      "strict_sql": {
+        "wrong": 200
+      },
+      "gate": {
+        "wrong": 200
+      }
+    },
+    "plausible_wrong": {
+      "ordinary": {
+        "wrong": 200
+      },
+      "strict_sql": {
+        "wrong": 200
+      },
+      "gate": {
+        "wrong": 200
+      }
+    }
+  }
+}

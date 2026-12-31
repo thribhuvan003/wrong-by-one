@@ -12,7 +12,7 @@ from feedcheck.plain import QUERY
 from feedcheck.report import report
 from feedcheck.store import connect
 
-PAGE = Path(__file__).resolve().parent.parent / "docs" / "engineers.html"
+PAGE = Path(__file__).resolve().parent.parent / "docs" / "legacy-engineers.html"
 BLOCK = re.compile(r'(<script type="application/json" id="recorded">\n)(.*?)(\n</script>)', re.S)
 REVIEWER = "A. Reviewer"
 LABELS = {"none": "Nothing wrong", "lost": "Missing parcel", "twice": "Two different times", "stranger": "Swapped parcel", "garbled": "Unreadable time",

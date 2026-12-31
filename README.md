@@ -1,5 +1,18 @@
 # Wrong by One
 
+**A local data reliability gate that checks expected records against received records before a report is trusted.**
+
+[Try the live checker](https://thribhuvan003.github.io/wrong-by-one/) · [Engineering and evidence](https://thribhuvan003.github.io/wrong-by-one/v2/engineers.html) · [v2 implementation notes](docs/V2-UPDATE.md)
+
+- Four synthetic workflows: delivery, payments, inventory and telemetry. Upload or edit two normalized CSV files in the browser; your data stays local. No account or paid model.
+- Across 1,600 constructed cases, the strict gate and strict SQL baseline tied: 400 correct reports (clean or identical repeat), 800 blocked detectable faults and 400 wrong reports on silent damage. These are designed tests, not a production accuracy estimate.
+- Existing delivery importer: bounded timestamp cache reduced the median of three paired 100k-parcel runs from 3.30 s to 2.44 s. One paired million-parcel run: 36.8 s to 28.8 s. Linux workspace, repeated timestamps; not a Rust speedup.
+- Python CLI, browser JavaScript checker, and an **uncompiled, unmeasured** experimental Rust timestamp parser. See the implementation notes for limitations and reproducibility.
+
+The current product reports an exact number or no number; it does not display uncertainty ranges. The delivery-specific v1 project, prior benchmarks and methodology are preserved below, with its [historical introduction](docs/legacy-index.html) and [engineering page](docs/legacy-engineers.html).
+
+## Historical delivery-specific implementation (v1)
+
 **A tool that warns you when a delivery company's score looks better than it really is, because some parcel records are missing.**
 
 You order shoes and the app says "arriving by Tuesday". If they come on Tuesday, that is on time. If they come on Wednesday, that is
