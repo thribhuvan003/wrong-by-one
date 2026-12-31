@@ -1,0 +1,857 @@
+{
+ "accuracy": {
+  "delivery time mistyped": {
+   "group": "second",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "right": 21,
+    "wrong": 79
+   },
+   "SQL checks": {
+    "right": 21,
+    "wrong": 79
+   },
+   "checked": {
+    "right": 21,
+    "wrong": 79
+   }
+  },
+  "one hub in local time": {
+   "group": "second",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   }
+  },
+  "morning and afternoon mixed up": {
+   "group": "second",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "wrong": 73,
+    "right": 27
+   },
+   "SQL checks": {
+    "wrong": 73,
+    "right": 27
+   },
+   "checked": {
+    "wrong": 73,
+    "right": 27
+   }
+  },
+  "due and actual swapped": {
+   "group": "second",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "wrong": 84,
+    "right": 16
+   },
+   "SQL checks": {
+    "wrong": 84,
+    "right": 16
+   },
+   "checked": {
+    "wrong": 84,
+    "right": 16
+   }
+  },
+  "promise moved to next day": {
+   "group": "second",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "wrong": 96,
+    "right": 4
+   },
+   "SQL checks": {
+    "wrong": 96,
+    "right": 4
+   },
+   "checked": {
+    "wrong": 96,
+    "right": 4
+   }
+  },
+  "shipments purged everywhere": {
+   "group": "second",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "wrong": 94,
+    "right": 6
+   },
+   "SQL checks": {
+    "wrong": 94,
+    "right": 6
+   },
+   "checked": {
+    "wrong": 94,
+    "right": 6
+   }
+  },
+  "rows in another order": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   }
+  },
+  "pages overlap": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   }
+  },
+  "extra columns after upgrade": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "hub names recoded": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "one shipment left out": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.3,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.36,
+    0.36,
+    0.36,
+    0.36,
+    0.37
+   ],
+   "ordinary": {
+    "wrong": 76,
+    "right": 24
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 100
+   }
+  },
+  "page cut off in transfer": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "gateway error saved as page": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "earlier page sent again": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "two versions of a shipment": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.31,
+    0.31,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.62,
+    0.64,
+    0.64,
+    0.65,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.7,
+    0.7,
+    0.71
+   ],
+   "ordinary": {
+    "right": 96,
+    "wrong": 4
+   },
+   "SQL checks": {
+    "right": 89,
+    "none": 11
+   },
+   "checked": {
+    "range": 100
+   }
+  },
+  "shipment id retyped wrongly": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.63,
+    0.63,
+    0.64,
+    0.64,
+    0.64,
+    0.64,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.71,
+    0.71,
+    0.71,
+    0.72,
+    0.72
+   ],
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "none": 62,
+    "right": 38
+   },
+   "checked": {
+    "range": 100
+   }
+  },
+  "one page from a later export": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "ordinary": {
+    "right": 86,
+    "wrong": 14
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "delivery dated after the export": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.36,
+    0.36,
+    0.64,
+    0.65,
+    0.65,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.69,
+    0.69,
+    0.7,
+    0.7,
+    0.7
+   ],
+   "ordinary": {
+    "wrong": 72,
+    "right": 28
+   },
+   "SQL checks": {
+    "none": 87,
+    "right": 13
+   },
+   "checked": {
+    "range": 87,
+    "right": 13
+   }
+  },
+  "unusable list out of date": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.31,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.36,
+    0.36
+   ],
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "none": 79,
+    "right": 21
+   },
+   "checked": {
+    "range": 88,
+    "right": 12
+   }
+  },
+  "spreadsheet rewrote some times": {
+   "group": "second",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.68,
+    0.68,
+    0.69,
+    0.69,
+    0.69,
+    0.71,
+    0.97,
+    0.98,
+    0.98,
+    0.99,
+    0.99,
+    1.0,
+    1.01,
+    1.03,
+    1.3,
+    1.33,
+    1.33,
+    1.34,
+    1.36,
+    1.37
+   ],
+   "ordinary": {
+    "wrong": 97,
+    "right": 3
+   },
+   "SQL checks": {
+    "none": 97,
+    "right": 3
+   },
+   "checked": {
+    "range": 43,
+    "none": 54,
+    "right": 3
+   }
+  }
+ }
+}

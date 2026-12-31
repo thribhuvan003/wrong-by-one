@@ -1,0 +1,7 @@
+var/
+__pycache__/
+# private working notes, kept on this computer only
+handoff-*.md
+memory/
+private/
+.claude/

@@ -1,0 +1,694 @@
+{
+ "accuracy": {
+  "one random character changed": {
+   "group": "random",
+   "visible": true,
+   "files": 400,
+   "ordinary": {
+    "right": 116,
+    "none": 188,
+    "wrong": 96
+   },
+   "SQL checks": {
+    "none": 342,
+    "right": 57,
+    "wrong": 1
+   },
+   "checked": {
+    "range": 247,
+    "none": 134,
+    "wrong": 5,
+    "right": 14
+   }
+  },
+  "one shipment skipped at a page boundary": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "wrong": 77,
+    "right": 23
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 100
+   }
+  },
+  "one delivery after the export was taken": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "wrong": 77,
+    "right": 23
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 100
+   }
+  },
+  "one shipment corrected while the export ran": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 90,
+    "wrong": 10
+   },
+   "SQL checks": {
+    "right": 90,
+    "none": 10
+   },
+   "checked": {
+    "range": 100
+   }
+  },
+  "one delivery time defaulted to 1970": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 88,
+    "wrong": 12
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "right": 88,
+    "wrong": 12
+   }
+  },
+  "one ID lost its leading zeros": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 100
+   }
+  },
+  "a few delivery times in local time without a zone": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 54,
+    "none": 46
+   }
+  },
+  "one row with the delivery time written twice": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 95,
+    "wrong": 5
+   },
+   "SQL checks": {
+    "right": 95,
+    "wrong": 5
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "one late delivery recorded as just in time": {
+   "group": "unseen",
+   "visible": false,
+   "files": 100,
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   }
+  },
+  "one shipment filed a day early": {
+   "group": "unseen",
+   "visible": false,
+   "files": 100,
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   }
+  },
+  "one lost, one repeated and one blank": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 100
+   }
+  },
+  "good shipment on the unusable list": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 100
+   }
+  },
+  "unusable shipment not admitted": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 99,
+    "wrong": 1
+   },
+   "SQL checks": {
+    "right": 15,
+    "none": 85
+   },
+   "checked": {
+    "right": 15,
+    "range": 85
+   }
+  },
+  "newest shipments missing from pages and list": {
+   "group": "unseen",
+   "visible": false,
+   "files": 100,
+   "ordinary": {
+    "wrong": 87,
+    "right": 13
+   },
+   "SQL checks": {
+    "wrong": 87,
+    "right": 13
+   },
+   "checked": {
+    "wrong": 87,
+    "right": 13
+   }
+  },
+  "ID list older than the pages": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 91,
+    "range": 9
+   }
+  },
+  "paging stops early": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 94,
+    "range": 6
+   }
+  },
+  "page served twice in place of the next": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "wrong": 99,
+    "right": 1
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 12,
+    "none": 88
+   }
+  },
+  "one page from an older export": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 75,
+    "wrong": 25
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "one page cut off mid-text": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "error message in place of a page": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "next page points back to an earlier one": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "delivery field renamed from some page on": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 93,
+    "range": 7
+   }
+  },
+  "one page with times as milliseconds": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 86,
+    "range": 14
+   }
+  },
+  "one hub's deliveries in local time marked as UTC": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   }
+  },
+  "one page's deliveries filled in with the promise": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "wrong": 93,
+    "right": 7
+   },
+   "SQL checks": {
+    "wrong": 93,
+    "right": 7
+   },
+   "checked": {
+    "wrong": 93,
+    "right": 7
+   }
+  },
+  "one hub's clock a few minutes slow": {
+   "group": "unseen",
+   "visible": false,
+   "files": 100,
+   "ordinary": {
+    "right": 73,
+    "wrong": 27
+   },
+   "SQL checks": {
+    "right": 73,
+    "wrong": 27
+   },
+   "checked": {
+    "right": 73,
+    "wrong": 27
+   }
+  },
+  "two merged systems reuse the same IDs": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "wrong": 71,
+    "right": 29
+   },
+   "SQL checks": {
+    "none": 90,
+    "right": 10
+   },
+   "checked": {
+    "range": 41,
+    "none": 59
+   }
+  },
+  "new extra fields appear": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "none": 100
+   }
+  },
+  "rows in a different order": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   }
+  },
+  "times gain .000 from some page on": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 93,
+    "range": 7
+   }
+  },
+  "garbled space after some hub names": {
+   "group": "unseen",
+   "visible": true,
+   "files": 100,
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "range": 14,
+    "none": 86
+   }
+  },
+  "no damage": {
+   "group": "clean",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "right": 40
+   },
+   "SQL checks": {
+    "right": 40
+   },
+   "checked": {
+    "right": 40
+   }
+  },
+  "one parcel lost": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "wrong": 40
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "range": 40
+   }
+  },
+  "a middle page lost": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "wrong": 38,
+    "right": 2
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "none": 34,
+    "range": 6
+   }
+  },
+  "file stops early": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "wrong": 36,
+    "right": 4
+   },
+   "SQL checks": {
+    "none": 39,
+    "right": 1
+   },
+   "checked": {
+    "none": 33,
+    "range": 7
+   }
+  },
+  "pages never end": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "none": 40
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "none": 40
+   }
+  },
+  "page from another export": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "right": 40
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "none": 40
+   }
+  },
+  "parcel sent twice, two times": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "wrong": 40
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "range": 40
+   }
+  },
+  "parcel swapped for a stranger": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "right": 40
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "range": 40
+   }
+  },
+  "unreadable delivery time": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "wrong": 40
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "range": 40
+   }
+  },
+  "unreadable promise time": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "wrong": 40
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "range": 40
+   }
+  },
+  "delivery time after the export": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "wrong": 33,
+    "right": 7
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "range": 40
+   }
+  },
+  "delivery field renamed": {
+   "group": "damaged",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "none": 40
+   },
+   "SQL checks": {
+    "none": 40
+   },
+   "checked": {
+    "none": 40
+   }
+  },
+  "believable wrong time": {
+   "group": "undetectable",
+   "visible": false,
+   "files": 40,
+   "ordinary": {
+    "wrong": 40
+   },
+   "SQL checks": {
+    "wrong": 40
+   },
+   "checked": {
+    "wrong": 40
+   }
+  },
+  "lost from the file and the list": {
+   "group": "undetectable",
+   "visible": false,
+   "files": 40,
+   "ordinary": {
+    "wrong": 40
+   },
+   "SQL checks": {
+    "wrong": 40
+   },
+   "checked": {
+    "wrong": 40
+   }
+  },
+  "harmless new field": {
+   "group": "harmless",
+   "visible": true,
+   "files": 40,
+   "ordinary": {
+    "right": 40
+   },
+   "SQL checks": {
+    "right": 40
+   },
+   "checked": {
+    "none": 40
+   }
+  }
+ }
+}

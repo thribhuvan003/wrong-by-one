@@ -1,0 +1,45 @@
+survived nothing removed (control)
+caught   missing parcels not noticed
+caught   strangers not noticed
+caught   bad rows not noticed
+caught   admitted bad row may arrive usable
+caught   any amount of doubt accepted
+caught   doubt hidden behind an exact number
+caught   doubt counted as late only
+caught   doubtful rows counted as sure
+caught   default dates such as 1970
+caught   endless pages
+caught   missing fields
+caught   delivery time under two names
+caught   new field not recorded
+caught   new hub not recorded
+caught   new names not shown
+caught   page without its parts
+caught   two versions of a parcel
+caught   copies not compared
+caught   page from another export
+caught   export changed after publishing
+caught   export changed after review
+caught   field sent twice in a row
+caught   delivery after the export
+caught   hub that is not text
+caught   unsupported feed
+caught   row limit
+caught   rejected repairs used
+caught   approval outlives its document
+caught   no rollback after a crash
+caught   deadline is strict
+caught   next midnight included
+caught   first midnight left out
+caught   retired rule used
+caught   conflicting rules ignored
+caught   older figure not labelled
+caught   blocked copy not mentioned
+caught   report can write
+caught   stale evidence approved
+caught   reviewed evidence not compared
+caught   second decision
+caught   two proposals at once
+caught   document not read
+caught   nameless reviewer
+caught   other websites accepted

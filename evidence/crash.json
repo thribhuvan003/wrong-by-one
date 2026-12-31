@@ -1,0 +1,12 @@
+{
+ "kills": 1000,
+ "recovered": 1000,
+ "stages": {
+  "comparing with the list": 258,
+  "killed from outside": 500,
+  "storing the carrier's list": 63,
+  "reading pages": 175,
+  "judging": 4
+ },
+ "already finished": 301
+}

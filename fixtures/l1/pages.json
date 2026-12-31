@@ -1,0 +1,23 @@
+{
+  "S1": [
+    {"cursor": null, "body": {"revision": "S1", "items": [
+      {"id": "L01", "hub": "North", "due": "2026-12-15T10:00:00Z", "actual": "2026-12-15T09:55:00Z"},
+      {"id": "L02", "hub": "South", "due": "2026-12-15T12:00:00Z", "actual": "2026-12-15T12:30:00Z"}
+    ], "next": "s1b"}},
+    {"cursor": "s1b", "body": {"revision": "S1", "items": [
+      {"id": "L02", "hub": "South", "due": "2026-12-15T12:00:00Z", "actual": "2026-12-15T12:30:00Z"},
+      {"id": "L03", "hub": "South", "due": "2026-12-15T14:00:00Z", "actual": "bad-time"}
+    ], "next": null}}
+  ],
+  "S2": [
+    {"cursor": null, "body": {"revision": "S2", "items": [
+      {"id": "L01", "hub": "North", "due": "2026-12-15T10:00:00Z", "delivered_at": "2026-12-15T09:55:00Z"},
+      {"id": "L02", "hub": "South", "due": "2026-12-15T12:00:00Z", "delivered_at": "2026-12-15T12:30:00Z"}
+    ], "next": "s2b"}},
+    {"cursor": "s2b", "body": {"revision": "S2", "items": [
+      {"id": "L02", "hub": "South", "due": "2026-12-15T12:00:00Z", "delivered_at": "2026-12-15T12:30:00Z"},
+      {"id": "L03", "hub": "South", "due": "2026-12-15T14:00:00Z", "delivered_at": "bad-time"},
+      {"id": "L04", "hub": "North", "due": "2026-12-15T15:00:00Z", "delivered_at": "2026-12-15T15:20:00Z"}
+    ], "next": null}}
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "S1": {"revision": "S1", "exported_at": "2026-12-16T00:00:00Z", "advertised_ids": ["L01", "L02", "L03"], "permitted_reject_ids": ["L03"]},
+  "S2": {"revision": "S2", "exported_at": "2026-12-16T06:00:00Z", "advertised_ids": ["L01", "L02", "L03", "L04"], "permitted_reject_ids": ["L03"]}
+}

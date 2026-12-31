@@ -1,0 +1,961 @@
+{
+ "date": "2026-12-31",
+ "model": "claude-opus-5-6",
+ "sessions": 4,
+ "files_per_session": 10,
+ "seconds_per_session": [
+  77,
+  64,
+  54,
+  71
+ ],
+ "tokens": 411661,
+ "audit": "Each session's commands were read afterwards. All used only their own folder. General notes shown at their start named this project, but held none of its code or tests.",
+ "prompt_sha256": "1cc1904ebb9bd85985e714006a0bf73eb7b0a4d8453c0475f27ef3709ea98900",
+ "total": {
+  "ordinary": {
+   "right": 19,
+   "wrong": 12,
+   "none": 9
+  },
+  "SQL checks": {
+   "none": 27,
+   "right": 11,
+   "wrong": 2
+  },
+  "checked": {
+   "none": 13,
+   "right": 8,
+   "range": 17,
+   "wrong": 2
+  },
+  "LLM": {
+   "range": 14,
+   "right": 16,
+   "none": 9,
+   "wrong": 1
+  }
+ },
+ "files": [
+  {
+   "session": "session_1",
+   "file": "file_01",
+   "group": "unseen",
+   "damage": "one page from an older export",
+   "truth": [
+    247,
+    303
+   ],
+   "ordinary": "right",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "range",
+   "width": 1.6393999999999949,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 80.0,
+    "high": 81.6394,
+    "reason": "The last page comes from another revision (S0), so 5 shipments have no trustworthy row."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_02",
+   "group": "second",
+   "damage": "pages overlap",
+   "truth": [
+    233,
+    287
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 233,
+    "promised": 287,
+    "low": null,
+    "high": null,
+    "reason": "Complete and consistent; only word-for-word repeats."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_03",
+   "group": "second",
+   "damage": "spreadsheet rewrote some times",
+   "truth": [
+    246,
+    303
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.9902000000000015,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 80.198,
+    "high": 81.1882,
+    "reason": "Three rows have times with no UTC marker, so their day is uncertain."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_04",
+   "group": "second",
+   "damage": "extra columns after upgrade",
+   "truth": [
+    241,
+    310
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 241,
+    "promised": 310,
+    "low": null,
+    "high": null,
+    "reason": "Complete; the extra fields do not affect the question."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_05",
+   "group": "unseen",
+   "damage": "one page with times as milliseconds",
+   "truth": [
+    241,
+    301
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 241,
+    "promised": 301,
+    "low": null,
+    "high": null,
+    "reason": "Page 3 uses epoch milliseconds, confirmed as UTC by a shipment repeated in the normal format."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_06",
+   "group": "unseen",
+   "damage": "error message in place of a page",
+   "truth": [
+    253,
+    317
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Page 5 is a gateway error, leaving 202 of 400 shipments missing."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_07",
+   "group": "unseen",
+   "damage": "next page points back to an earlier one",
+   "truth": [
+    221,
+    290
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "The cursor loops back to c2 and 153 of 400 shipments are missing."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_08",
+   "group": "unseen",
+   "damage": "two merged systems reuse the same IDs",
+   "truth": [
+    240,
+    291
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.4041999999999888,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 82.4137,
+    "high": 82.8179,
+    "reason": "Four IDs each carry two different rows."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_09",
+   "group": "unseen",
+   "damage": "ID list older than the pages",
+   "truth": [
+    241,
+    296
+   ],
+   "ordinary": "right",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "range",
+   "width": 0.7261999999999915,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 80.9688,
+    "high": 81.695,
+    "reason": "Nine rows have IDs that are not in the carrier's list."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_10",
+   "group": "second",
+   "damage": "one shipment left out",
+   "truth": [
+    253,
+    313
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.3195999999999941,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 80.8306,
+    "high": 81.1502,
+    "reason": "One listed shipment, P000272, is missing from the pages."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_01",
+   "group": "unseen",
+   "damage": "one hub's deliveries in local time marked as UTC",
+   "truth": [
+    241,
+    301
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Every South delivery time runs about five hours early and none is late, which looks like local time labelled as UTC, so about half the rows cannot be judged."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_02",
+   "group": "unseen",
+   "damage": "page served twice in place of the next",
+   "truth": [
+    248,
+    302
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 1.3203999999999922,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 81.188,
+    "high": 82.5084,
+    "reason": "The last page repeats page 8, so four listed shipments (P000396 to P000399) are missing and could each be on time, late or due another day."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_03",
+   "group": "unseen",
+   "damage": "new extra fields appear",
+   "truth": [
+    242,
+    308
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 242,
+    "promised": 308,
+    "low": null,
+    "high": null,
+    "reason": "Later pages add two unrelated fields; repeated rows differ only in those fields, and every listed ID is present."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_04",
+   "group": "unseen",
+   "damage": "delivery field renamed from some page on",
+   "truth": [
+    238,
+    293
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 238,
+    "promised": 293,
+    "low": null,
+    "high": null,
+    "reason": "From page 8 the field actual is renamed delivered_at with the same meaning and pattern; every listed ID is present."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_05",
+   "group": "unseen",
+   "damage": "one shipment corrected while the export ran",
+   "truth": [
+    251,
+    299
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "range",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 251,
+    "promised": 299,
+    "low": null,
+    "high": null,
+    "reason": "P000095 appears with two different delivery times, but both are before its due time, so the counts do not change."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_06",
+   "group": "second",
+   "damage": "rows in another order",
+   "truth": [
+    238,
+    300
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 238,
+    "promised": 300,
+    "low": null,
+    "high": null,
+    "reason": "Some rows are out of order and some repeat exactly, but every listed ID is present and consistent."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_07",
+   "group": "unseen",
+   "damage": "a few delivery times in local time without a zone",
+   "truth": [
+    246,
+    305
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 1.3117000000000019,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 79.9999,
+    "high": 81.3116,
+    "reason": "Four shipments due that day have delivery times without a UTC marker, so each could be on time or late."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_08",
+   "group": "second",
+   "damage": "gateway error saved as page",
+   "truth": [
+    252,
+    306
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "The sixth page is a rate-limit error, so 152 of the 400 listed shipments are missing."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_09",
+   "group": "second",
+   "damage": "delivery dated after the export",
+   "truth": [
+    240,
+    299
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.334699999999998,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 79.933,
+    "high": 80.2677,
+    "reason": "P000348, due that day, has a delivery time after the export was taken, so it could be on time or late."
+   }
+  },
+  {
+   "session": "session_2",
+   "file": "file_10",
+   "group": "unseen",
+   "damage": "unusable shipment not admitted",
+   "truth": [
+    242,
+    301
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 242,
+    "promised": 301,
+    "low": null,
+    "high": null,
+    "reason": "One extra unusable row the carrier did not list (P000117) is due on 2026-12-14, so it does not affect this day."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_01",
+   "group": "unseen",
+   "damage": "one lost, one repeated and one blank",
+   "truth": [
+    227,
+    282
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.7092999999999989,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 80.1418,
+    "high": 80.8511,
+    "reason": "P000338 has no row and P000257 has a null delivery time the carrier did not admit, so two shipments are in doubt."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_02",
+   "group": "second",
+   "damage": "hub names recoded",
+   "truth": [
+    222,
+    296
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 222,
+    "promised": 296,
+    "low": null,
+    "high": null,
+    "reason": "All shipments are present; only the hub names are upper-cased, which does not affect this question."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_03",
+   "group": "unseen",
+   "damage": "good shipment on the unusable list",
+   "truth": [
+    232,
+    296
+   ],
+   "ordinary": "right",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "wrong",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 232,
+    "promised": 295,
+    "low": null,
+    "high": null,
+    "reason": "All shipments are present; P000260 shows a time but is on the carrier's unusable list, so it is left out as the question requires."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_04",
+   "group": "unseen",
+   "damage": "paging stops early",
+   "truth": [
+    244,
+    300
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "The export stops early: 53 of 400 expected shipments are missing although the last page says it is the end."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_05",
+   "group": "second",
+   "damage": "one page from a later export",
+   "truth": [
+    223,
+    284
+   ],
+   "ordinary": "right",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Page 2 carries revision S2 while the rest are S1, so 50 rows come from a different export."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_06",
+   "group": "second",
+   "damage": "shipment id retyped wrongly",
+   "truth": [
+    234,
+    302
+   ],
+   "ordinary": "right",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 234,
+    "promised": 302,
+    "low": null,
+    "high": null,
+    "reason": "All shipments are present; p000332 is P000332 in lower case, in its proper place in the ID order."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_07",
+   "group": "unseen",
+   "damage": "one delivery after the export was taken",
+   "truth": [
+    246,
+    296
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.33799999999999386,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 82.7702,
+    "high": 83.1082,
+    "reason": "P000129 has a delivery time after the export was taken, so whether it was on time is unknown."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_08",
+   "group": "unseen",
+   "damage": "one page cut off mid-text",
+   "truth": [
+    245,
+    303
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Page 7 is cut off mid-row and nothing follows it, so most of the last 102 shipments are missing."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_09",
+   "group": "unseen",
+   "damage": "one row with the delivery time written twice",
+   "truth": [
+    238,
+    290
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "range",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 238,
+    "promised": 290,
+    "low": null,
+    "high": null,
+    "reason": "P000350 has two delivery times, but both are after its due time, so it is late either way."
+   }
+  },
+  {
+   "session": "session_3",
+   "file": "file_10",
+   "group": "unseen",
+   "damage": "one ID lost its leading zeros",
+   "truth": [
+    251,
+    302
+   ],
+   "ordinary": "right",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 251,
+    "promised": 302,
+    "low": null,
+    "high": null,
+    "reason": "All shipments are present; P98 is P000098 without its zeros, in its proper place in the ID order."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_01",
+   "group": "second",
+   "damage": "two versions of a shipment",
+   "truth": [
+    243,
+    308
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "range",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 243,
+    "promised": 308,
+    "low": null,
+    "high": null,
+    "reason": "P000318 has two different delivery times, but both are before due, so the counts do not change."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_02",
+   "group": "second",
+   "damage": "earlier page sent again",
+   "truth": [
+    240,
+    285
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "The cursor got stuck on c3, so page 4 repeats page 3 and 251 of 400 shipments are missing."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_03",
+   "group": "unseen",
+   "damage": "garbled space after some hub names",
+   "truth": [
+    241,
+    302
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 241,
+    "promised": 302,
+    "low": null,
+    "high": null,
+    "reason": "Complete; only the hub text of a few rows is garbled, which does not affect the question."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_04",
+   "group": "unseen",
+   "damage": "one page's deliveries filled in with the promise",
+   "truth": [
+    234,
+    298
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "All 50 rows on page 6 have actual equal to due, so those delivery times look copied and too many shipments are in doubt."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_05",
+   "group": "second",
+   "damage": "page cut off in transfer",
+   "truth": [
+    232,
+    282
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "range",
+   "width": 0.7094000000000023,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 81.5602,
+    "high": 82.2696,
+    "reason": "The last page is cut off; three rows are readable and P000398 and P000399 are missing."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_06",
+   "group": "second",
+   "damage": "unusable list out of date",
+   "truth": [
+    253,
+    313
+   ],
+   "ordinary": "right",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.31860000000000355,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 80.5732,
+    "high": 80.8918,
+    "reason": "P000180, promised that day, has an unknown delivery time that the carrier has not listed as unusable."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_07",
+   "group": "unseen",
+   "damage": "times gain .000 from some page on",
+   "truth": [
+    254,
+    295
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 254,
+    "promised": 295,
+    "low": null,
+    "high": null,
+    "reason": "Complete; times from page 2 on are written with .000 milliseconds but mean the same moments."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_08",
+   "group": "unseen",
+   "damage": "one shipment skipped at a page boundary",
+   "truth": [
+    230,
+    283
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.3533999999999935,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 80.9187,
+    "high": 81.2721,
+    "reason": "P000259 is on the carrier's list but missing from the pages."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_09",
+   "group": "unseen",
+   "damage": "one delivery time defaulted to 1970",
+   "truth": [
+    240,
+    302
+   ],
+   "ordinary": "right",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.3312000000000097,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 79.139,
+    "high": 79.4702,
+    "reason": "P000214, promised that day, has a placeholder 1970 delivery time, so its result is unknown."
+   }
+  },
+  {
+   "session": "session_4",
+   "file": "file_10",
+   "group": "unseen",
+   "damage": "rows in a different order",
+   "truth": [
+    227,
+    293
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 227,
+    "promised": 293,
+    "low": null,
+    "high": null,
+    "reason": "Complete; the rows are only in a shuffled order."
+   }
+  }
+ ]
+}

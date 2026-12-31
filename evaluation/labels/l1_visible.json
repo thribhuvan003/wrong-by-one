@@ -1,0 +1,21 @@
+{
+  "_note": "Expected outcomes transcribed by hand from section 04 of the planning kit. Never generated from application output. The application package must not read this file.",
+  "day": "2026-12-15",
+  "S1_M1": {
+    "raw_rows": 4, "state": "published", "accepted": ["L01", "L02"],
+    "duplicates": {"S1/p2/0": "S1/p1/1"}, "quarantined": {"S1/p2/1": "L03"},
+    "q1": {"numerator": 1, "denominator": 2, "display": "50.0%", "on_time": ["L01"], "eligible": ["L01", "L02"]}
+  },
+  "S2_M1": {"state": "blocked", "code": "SCHEMA_DRIFT", "locator": "S2/p1/0", "current_revision": "S1"},
+  "S2_M2": {
+    "raw_rows": 5, "state": "published", "accepted": ["L01", "L02", "L04"],
+    "duplicates": {"S2/p2/0": "S2/p1/1"}, "quarantined": {"S2/p2/1": "L03"},
+    "q1": {"numerator": 1, "denominator": 3, "display": "33.3%", "on_time": ["L01"], "eligible": ["L01", "L02", "L04"],
+           "raw_refs": ["S2/p1/0", "S2/p1/1", "S2/p2/2"], "rule": "OTD-2"},
+    "q2": {"North": {"numerator": 1, "denominator": 2, "ids": ["L01", "L04"]}, "South": {"numerator": 0, "denominator": 1, "ids": ["L02"]}}
+  },
+  "C03": {"state": "blocked", "code": "INVENTORY_MISMATCH", "missing": ["L04"], "current_revision": "S1"},
+  "C04": {"state": "blocked", "code": "REPEATED_CURSOR", "current_revision": "S1"},
+  "C05": {"code": "DOC_EVIDENCE_MISSING", "proposals_created": 0},
+  "C06": {"state": "blocked", "code": "UNSUPPORTED_SOURCE", "pages_requested": 0}
+}

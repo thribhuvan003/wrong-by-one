@@ -1,0 +1,8 @@
+[
+  {"id": "OTD-1", "metric": "delivery", "from": null, "until": "2026-12-01", "executable": false,
+   "text": "On-time delivery counts accepted shipments delivered up to 30 minutes after the promise. Cohort is the promised day."},
+  {"id": "OTD-2", "metric": "delivery", "from": "2026-12-01", "until": null, "executable": true,
+   "text": "On-time delivery rate, OTD or delivered by promise. Count distinct accepted shipments promised on the requested UTC day. Include delivery at or before the promise in the numerator. Exclude quarantined rows. Split by hub on request."},
+  {"id": "DSP-1", "metric": "dispatch", "from": "2026-12-01", "until": null, "executable": false,
+   "text": "On-time dispatch measures handoff to the carrier by dispatch deadline. This feed lacks dispatch times."}
+]

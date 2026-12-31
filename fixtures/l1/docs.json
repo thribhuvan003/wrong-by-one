@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "D1.transport": "Read GET /shipments. Omit cursor on the first request. Pass next as cursor until next is null. Each page contains revision, items and next. Shipment IDs are stable. An identical row can recur across pages.",
+    "D1.delivery": "id is the shipment identifier. hub is North or South. due is the promised instant. actual is the observed delivery instant. Times are UTC.",
+    "D2.transport": "Retain D1.transport in the active bundle.",
+    "D2.delivery": "From S2 the observed delivery instant is delivered_at, replacing actual. id, hub and due retain their prior meanings. Times are UTC."
+  },
+  "active": {
+    "S1": ["D1.transport", "D1.delivery"],
+    "S2": ["D1.transport", "D2.transport", "D2.delivery"]
+  }
+}
