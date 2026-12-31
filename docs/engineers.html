@@ -69,7 +69,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:ew-resi
 .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--muted);list-style:none;padding:0;margin-bottom:14px}
 .key i{display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--green)}
 .key li:nth-child(2) i{background:#a9cdb5}.key li:nth-child(3) i{background:#d0d2c6}.key li:nth-child(4) i{background:var(--red)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;margin-top:26px}
 .pair>div>*+*{margin-top:10px}
 .pair table td{white-space:normal}
 .limits{padding-left:20px}.limits li+li{margin-top:8px}
@@ -108,7 +108,7 @@ pre{margin-top:10px}td{vertical-align:baseline!important}
 <main class="shell">
 <h1 style="padding-top:22px">For engineers</h1>
 <p class="lead">Wrong by One reads a delivery company's file, compares it with the company's own parcel list, and works out the share delivered on time. It answers with an exact number, a range, or no number.</p>
-<p class="lead">It is about 880 lines of Python on SQLite, with no other dependencies. This page does not run it. The answers in the two demos were saved from the real program by <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evaluation/record_site.py">a script</a>, and a test fails if they no longer match.</p>
+<p class="lead">It is about 900 lines of Python on SQLite, with no other dependencies. This page does not run it. The answers in the two demos were saved from the real program by <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evaluation/record_site.py">a script</a>, and a test fails if they no longer match.</p>
 <nav class="jump" aria-label="On this page"><a href="#flow">How it works</a><a href="#break">Break the file</a><a href="#range">The range</a><a href="#decisions">Decisions</a><a href="#tests">Results</a><a href="#method">Method</a><a href="#simpler">Simpler options</a><a href="#limits">Limits</a><a href="#run">Run it</a></nav>
 
 <section id="flow">
@@ -196,7 +196,11 @@ WHERE run_id = :run AND NOT EXISTS (
       <p>It noticed odd patterns, such as 25 parcels delivered on the exact second they were promised. The program has no such check. Real data is messier than mine, so the patterns may be harder to see there.</p>
       <p>It used 119,899 tokens. On 40 older files it gave 30 true answers and 1 wrong, against 25 and 2.</p></div>
     <div><h3>It is slower than the ordinary report</h3>
-      <p>It checks more and writes every page to disk. I am measuring the speed again with the newest code, so there is no final number yet. The ordinary report works in memory.</p></div>
+      <p>Middle of five runs in shuffled order: import, checks and one report. An Intel i5-12450H laptop with 8 GB and Windows 11. Other programs were open and little memory was free, so the times at one million parcels vary a lot.</p>
+      <svg viewBox="0 0 460 226" role="img" aria-label="Time against file size for three reports. All grow in step with the file." style="width:100%;height:auto;font:13px var(--sans)"><path d="M46 166H350" stroke="#dcdfe4"/><text x="38" y="170" text-anchor="end" fill="#555">0.1 s</text><path d="M46 117H350" stroke="#dcdfe4"/><text x="38" y="121" text-anchor="end" fill="#555">1 s</text><path d="M46 69H350" stroke="#dcdfe4"/><text x="38" y="73" text-anchor="end" fill="#555">10 s</text><path d="M46 20H350" stroke="#dcdfe4"/><text x="38" y="24" text-anchor="end" fill="#555">100 s</text><text x="46" y="214" text-anchor="middle" fill="#555">10,000</text><text x="196" y="214" text-anchor="middle" fill="#555">100,000</text><text x="346" y="214" text-anchor="middle" fill="#555">1 million</text><polyline fill="none" stroke="#6b6f78" stroke-width="2" points="46,170.4 196,121.6 346,47.2"/><circle cx="46" cy="170.4" r="4" fill="#6b6f78"/><circle cx="196" cy="121.6" r="4" fill="#6b6f78"/><circle cx="346" cy="47.2" r="4" fill="#6b6f78"/><polyline fill="none" stroke="#8a5a00" stroke-width="2" points="46,163.7 196,115.9 346,46.7"/><circle cx="46" cy="163.7" r="4" fill="#8a5a00"/><circle cx="196" cy="115.9" r="4" fill="#8a5a00"/><circle cx="346" cy="46.7" r="4" fill="#8a5a00"/><polyline fill="none" stroke="#1f45b0" stroke-width="2" points="46,149.1 196,103.7 346,33.5"/><circle cx="46" cy="149.1" r="4" fill="#1f45b0"/><circle cx="196" cy="103.7" r="4" fill="#1f45b0"/><circle cx="346" cy="33.5" r="4" fill="#1f45b0"/><text x="358" y="37" fill="#1f45b0" font-weight="600">Wrong by One</text><text x="358" y="53" fill="#8a5a00" font-weight="600">Strict SQL</text><text x="358" y="69" fill="#6b6f78" font-weight="600">Ordinary</text></svg>
+      <div tabindex="0" style="overflow-x:auto"><table><thead><tr><th>Report</th><th>10,000</th><th>100,000</th><th>1 million</th><th>Fastest to slowest</th><th>Memory</th></tr></thead><tbody>
+        <tr><td>Ordinary report</td><td>0.1&nbsp;s</td><td>0.8&nbsp;s</td><td>27.5&nbsp;s</td><td>21 to 48&nbsp;s</td><td>180&nbsp;MB</td></tr><tr><td>Strict SQL checks</td><td>0.1&nbsp;s</td><td>1.1&nbsp;s</td><td>28.3&nbsp;s</td><td>15 to 56&nbsp;s</td><td>73&nbsp;MB</td></tr><tr><td><b>Wrong by One</b></td><td>0.2&nbsp;s</td><td>1.9&nbsp;s</td><td>52.8&nbsp;s</td><td>45 to 104&nbsp;s</td><td>123&nbsp;MB</td></tr></tbody></table></div>
+      <p>At one million parcels that is 19,000 parcels a second. Wrong by One used 342 MB for one million parcels, against 206 MB for the strict SQL checks. The ordinary report works in memory. The other two write to disk.</p></div>
     <div><h3>A killed import leaves nothing behind</h3>
       <p>I killed the program 400 times, 255 of them before the import finished. In 222 cases the database file was left half changed. Every time the earlier file was untouched and the next try gave the right number. I did not cut the power.</p>
       <h3>The tests notice most mistakes</h3>

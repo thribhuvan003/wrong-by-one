@@ -6001,5 +6001,465 @@
     "right": 40
    }
   }
+ },
+ "speed": [
+  {
+   "parcels": 10000,
+   "ordinary": [
+    {
+     "seconds": 0.08,
+     "cpu": 0.08,
+     "extra_mb": 3.09,
+     "peak_mb": 26.27,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.08,
+     "cpu": 0.08,
+     "extra_mb": 2.43,
+     "peak_mb": 25.67,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.09,
+     "cpu": 0.09,
+     "extra_mb": 2.77,
+     "peak_mb": 25.81,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.08,
+     "cpu": 0.09,
+     "extra_mb": 2.7,
+     "peak_mb": 25.76,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.09,
+     "cpu": 0.09,
+     "extra_mb": 2.63,
+     "peak_mb": 25.82,
+     "disk_mb": 0
+    }
+   ],
+   "SQL checks": [
+    {
+     "seconds": 0.11,
+     "cpu": 0.11,
+     "extra_mb": 4.63,
+     "peak_mb": 27.88,
+     "disk_mb": 2.07
+    },
+    {
+     "seconds": 0.1,
+     "cpu": 0.11,
+     "extra_mb": 4.56,
+     "peak_mb": 27.83,
+     "disk_mb": 2.07
+    },
+    {
+     "seconds": 0.11,
+     "cpu": 0.12,
+     "extra_mb": 4.35,
+     "peak_mb": 27.62,
+     "disk_mb": 2.07
+    },
+    {
+     "seconds": 0.11,
+     "cpu": 0.11,
+     "extra_mb": 4.73,
+     "peak_mb": 27.84,
+     "disk_mb": 2.07
+    },
+    {
+     "seconds": 0.1,
+     "cpu": 0.09,
+     "extra_mb": 4.6,
+     "peak_mb": 27.72,
+     "disk_mb": 2.07
+    }
+   ],
+   "checked": [
+    {
+     "seconds": 0.22,
+     "cpu": 0.19,
+     "extra_mb": 6.97,
+     "peak_mb": 30.24,
+     "disk_mb": 3.41
+    },
+    {
+     "seconds": 0.22,
+     "cpu": 0.19,
+     "extra_mb": 7.13,
+     "peak_mb": 30.41,
+     "disk_mb": 3.41
+    },
+    {
+     "seconds": 0.22,
+     "cpu": 0.2,
+     "extra_mb": 7.19,
+     "peak_mb": 30.39,
+     "disk_mb": 3.41
+    },
+    {
+     "seconds": 0.22,
+     "cpu": 0.2,
+     "extra_mb": 7.14,
+     "peak_mb": 30.34,
+     "disk_mb": 3.41
+    },
+    {
+     "seconds": 0.22,
+     "cpu": 0.19,
+     "extra_mb": 7.64,
+     "peak_mb": 30.61,
+     "disk_mb": 3.41
+    }
+   ],
+   "small script": [
+    {
+     "seconds": 0.25,
+     "cpu": 0.08,
+     "extra_mb": 2.92,
+     "peak_mb": 26.15,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.1,
+     "cpu": 0.09,
+     "extra_mb": 2.98,
+     "peak_mb": 26.0,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.11,
+     "cpu": 0.12,
+     "extra_mb": 2.8,
+     "peak_mb": 26.11,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.1,
+     "cpu": 0.11,
+     "extra_mb": 2.85,
+     "peak_mb": 25.96,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.1,
+     "cpu": 0.11,
+     "extra_mb": 2.91,
+     "peak_mb": 25.95,
+     "disk_mb": 0
+    }
+   ]
+  },
+  {
+   "parcels": 100000,
+   "ordinary": [
+    {
+     "seconds": 0.87,
+     "cpu": 0.84,
+     "extra_mb": 19.78,
+     "peak_mb": 42.87,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.79,
+     "cpu": 0.77,
+     "extra_mb": 19.9,
+     "peak_mb": 43.03,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.78,
+     "cpu": 0.75,
+     "extra_mb": 20.2,
+     "peak_mb": 43.13,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.83,
+     "cpu": 0.83,
+     "extra_mb": 19.98,
+     "peak_mb": 43.35,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.81,
+     "cpu": 0.78,
+     "extra_mb": 20.12,
+     "peak_mb": 43.18,
+     "disk_mb": 0
+    }
+   ],
+   "SQL checks": [
+    {
+     "seconds": 2.11,
+     "cpu": 1.17,
+     "extra_mb": 26.94,
+     "peak_mb": 50.22,
+     "disk_mb": 20.57
+    },
+    {
+     "seconds": 1.04,
+     "cpu": 1.0,
+     "extra_mb": 27.09,
+     "peak_mb": 50.3,
+     "disk_mb": 20.57
+    },
+    {
+     "seconds": 1.04,
+     "cpu": 1.05,
+     "extra_mb": 27.04,
+     "peak_mb": 50.14,
+     "disk_mb": 20.57
+    },
+    {
+     "seconds": 1.06,
+     "cpu": 1.06,
+     "extra_mb": 26.85,
+     "peak_mb": 49.98,
+     "disk_mb": 20.57
+    },
+    {
+     "seconds": 1.1,
+     "cpu": 1.09,
+     "extra_mb": 26.95,
+     "peak_mb": 50.2,
+     "disk_mb": 20.57
+    }
+   ],
+   "checked": [
+    {
+     "seconds": 2.02,
+     "cpu": 1.91,
+     "extra_mb": 40.8,
+     "peak_mb": 63.99,
+     "disk_mb": 33.9
+    },
+    {
+     "seconds": 1.9,
+     "cpu": 1.86,
+     "extra_mb": 45.94,
+     "peak_mb": 69.01,
+     "disk_mb": 33.9
+    },
+    {
+     "seconds": 1.83,
+     "cpu": 1.8,
+     "extra_mb": 45.36,
+     "peak_mb": 68.59,
+     "disk_mb": 33.9
+    },
+    {
+     "seconds": 1.88,
+     "cpu": 1.77,
+     "extra_mb": 45.86,
+     "peak_mb": 68.79,
+     "disk_mb": 33.9
+    },
+    {
+     "seconds": 1.89,
+     "cpu": 1.86,
+     "extra_mb": 45.65,
+     "peak_mb": 68.76,
+     "disk_mb": 33.9
+    }
+   ],
+   "small script": [
+    {
+     "seconds": 0.96,
+     "cpu": 0.95,
+     "extra_mb": 20.9,
+     "peak_mb": 44.14,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.94,
+     "cpu": 0.94,
+     "extra_mb": 20.79,
+     "peak_mb": 43.89,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.91,
+     "cpu": 0.91,
+     "extra_mb": 21.12,
+     "peak_mb": 44.16,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.94,
+     "cpu": 0.94,
+     "extra_mb": 21.12,
+     "peak_mb": 43.95,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 0.94,
+     "cpu": 0.92,
+     "extra_mb": 20.88,
+     "peak_mb": 43.98,
+     "disk_mb": 0
+    }
+   ]
+  },
+  {
+   "parcels": 1000000,
+   "ordinary": [
+    {
+     "seconds": 20.65,
+     "cpu": 9.75,
+     "extra_mb": 187.07,
+     "peak_mb": 210.5,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 25.35,
+     "cpu": 24.06,
+     "extra_mb": 179.86,
+     "peak_mb": 203.22,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 27.51,
+     "cpu": 26.25,
+     "extra_mb": 189.33,
+     "peak_mb": 212.46,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 47.54,
+     "cpu": 45.7,
+     "extra_mb": 178.46,
+     "peak_mb": 201.54,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 37.1,
+     "cpu": 34.28,
+     "extra_mb": 177.24,
+     "peak_mb": 200.92,
+     "disk_mb": 0
+    }
+   ],
+   "SQL checks": [
+    {
+     "seconds": 15.1,
+     "cpu": 14.67,
+     "extra_mb": 74.84,
+     "peak_mb": 97.99,
+     "disk_mb": 205.65
+    },
+    {
+     "seconds": 28.26,
+     "cpu": 27.19,
+     "extra_mb": 73.06,
+     "peak_mb": 96.24,
+     "disk_mb": 205.65
+    },
+    {
+     "seconds": 27.4,
+     "cpu": 25.73,
+     "extra_mb": 74.23,
+     "peak_mb": 97.57,
+     "disk_mb": 205.65
+    },
+    {
+     "seconds": 53.48,
+     "cpu": 52.03,
+     "extra_mb": 72.68,
+     "peak_mb": 95.7,
+     "disk_mb": 205.65
+    },
+    {
+     "seconds": 55.62,
+     "cpu": 52.56,
+     "extra_mb": 72.64,
+     "peak_mb": 95.98,
+     "disk_mb": 205.65
+    }
+   ],
+   "checked": [
+    {
+     "seconds": 52.76,
+     "cpu": 47.84,
+     "extra_mb": 119.18,
+     "peak_mb": 142.24,
+     "disk_mb": 342.12
+    },
+    {
+     "seconds": 44.57,
+     "cpu": 41.42,
+     "extra_mb": 123.09,
+     "peak_mb": 146.3,
+     "disk_mb": 342.12
+    },
+    {
+     "seconds": 53.71,
+     "cpu": 49.67,
+     "extra_mb": 121.1,
+     "peak_mb": 144.39,
+     "disk_mb": 342.12
+    },
+    {
+     "seconds": 51.63,
+     "cpu": 48.73,
+     "extra_mb": 123.74,
+     "peak_mb": 146.82,
+     "disk_mb": 342.12
+    },
+    {
+     "seconds": 103.93,
+     "cpu": 97.84,
+     "extra_mb": 123.74,
+     "peak_mb": 147.12,
+     "disk_mb": 342.12
+    }
+   ],
+   "small script": [
+    {
+     "seconds": 27.98,
+     "cpu": 26.36,
+     "extra_mb": 189.37,
+     "peak_mb": 212.75,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 29.09,
+     "cpu": 28.09,
+     "extra_mb": 199.9,
+     "peak_mb": 223.26,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 30.19,
+     "cpu": 28.62,
+     "extra_mb": 182.57,
+     "peak_mb": 205.69,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 33.22,
+     "cpu": 31.69,
+     "extra_mb": 191.05,
+     "peak_mb": 213.77,
+     "disk_mb": 0
+    },
+    {
+     "seconds": 46.38,
+     "cpu": 43.89,
+     "extra_mb": 188.83,
+     "peak_mb": 212.02,
+     "disk_mb": 0
+    }
+   ]
+  }
+ ],
+ "speed on": {
+  "python": "3.13.7",
+  "sqlite": "3.50.4",
+  "date": "2026-12-31"
  }
 }

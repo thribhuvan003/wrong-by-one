@@ -89,7 +89,7 @@ Most true answers of this program are ranges. The ordinary report gives more exa
 
 | Other tests | Result |
 |---|---|
-| One million parcels | Being measured again with the newest code. No final number yet |
+| One million parcels | Wrong by One took 53 seconds. Strict SQL checks: 28. Ordinary report: 28. Extra memory was 123 MB, and it wrote 342 MB of disk; the ordinary report worked in memory |
 | Program killed 400 times | 255 kills landed before the import finished and 222 left the database file half changed. All 400 recovered, and the earlier file was untouched. The power was not cut |
 | Small mistakes put into the code, one at a time | The tests noticed 191 of 215. The missed ones are listed in `evidence/mutants.json` |
 
@@ -121,7 +121,7 @@ Kimi K3.1 Pro, MiniMax M3.1 Flash and Nemotron Bolt never answered on the free s
 
 ![The delivery file and the parcel list go through four steps in one SQLite transaction and come out as an exact number, a range or no number](docs/architecture.svg)
 
-The code is about 930 lines of Python in [`feedcheck/`](feedcheck) and one web page. Start with
+The code is about 900 lines of Python in [`feedcheck/`](feedcheck) and one web page. Start with
 [`importer.py`](feedcheck/importer.py), which reads and checks a file, then [`report.py`](feedcheck/report.py), which gives the answer.
 
 ## Try it
@@ -151,7 +151,8 @@ python -m evaluation.mutate                        # puts small mistakes into th
 
 `python -m evaluation.ai_test run fresh` asks the model again. It reads the key from `NVIDIA_API_KEY` and never stores it. Times are the
 middle of five runs on an Intel i5-12450H laptop with 8 GB of memory, Windows 11. I published the code and its results together, so git
-cannot prove which results came first.
+cannot prove which results came first. Little memory was free during the speed test, so checking one million parcels
+took between 45 and 104 seconds.
 
 ## Credit
 
