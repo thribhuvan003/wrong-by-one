@@ -107,6 +107,11 @@ class Blocking(Case):
         run = run_import(self.db, NoRequests(data), "S2")
         self.assertEqual((run["state"], run["reason"]["code"]), ("blocked", "UNSUPPORTED_SOURCE"))
 
+    def test_c06_right_address_without_a_cursor_is_refused_too(self):
+        data = load_l1()
+        data["docs"]["sections"]["D1.transport"] = "Send GET /shipments. Put the page number in the address."
+        self.assertEqual(run_import(self.db, FixtureSource(data), "S2")["reason"]["code"], "UNSUPPORTED_SOURCE")
+
     # Checks on the shape of the feed. The inputs were invented here, during development.
     def test_missing_next_key_is_not_treated_as_the_last_page(self):
         self.blocked("BAD_PAGE", lambda d: d["pages"]["S2"][1]["body"].pop("next"))
@@ -115,11 +120,13 @@ class Blocking(Case):
         self.blocked("REVISION_MIXED", lambda d: d["pages"]["S2"][1]["body"].update(revision="S1"))
 
     def test_same_id_with_different_content(self):
-        self.blocked("CONFLICTING_DUPLICATE", lambda d: items(d, "S2", 1)[0].update(hub="North"))
+        run = self.blocked("CONFLICTING_DUPLICATE", lambda d: items(d, "S2", 1)[0].update(hub="North"))
+        self.assertEqual(run["reason"]["message"], "L02 was sent twice with different details, at S2/p1/1 and S2/p2/0.")  # not a row of S1
 
     def test_reject_that_was_not_permitted(self):
         run = self.blocked("UNEXPECTED_REJECTS", lambda d: items(d, "S2", 1)[2].update(due="soon"))
         self.assertEqual(run["reason"]["rejected"], ["L03", "L04"])
+        self.assertEqual(run["reason"]["message"], "Unusable rows: L03, L04. Allowed: L03.")
 
     def test_delivery_recorded_after_the_export_was_taken(self):
         self.blocked("UNEXPECTED_REJECTS", lambda d: items(d, "S2", 1)[2].update(delivered_at="2027-06-01T00:00:00Z"))
@@ -196,9 +203,10 @@ class OldMapping(Case):
 
 
 class Timestamps(unittest.TestCase):
-    def test_only_whole_second_utc_instants(self):
-        self.assertEqual(parse_utc("2026-12-15T09:55:00Z"), "2026-12-15T09:55:00Z")
-        for bad in ("bad-time", "2026-12-15T09:55:00+00:00", "2026-12-15 09:55:00Z", "2026-02-30T09:55:00Z",
+    def test_only_whole_seconds_with_a_zone(self):
+        for good in ("2026-12-15T09:55:00Z", "2026-12-15T09:55:00+00:00", "2026-12-15T10:55:00+01:00", "2026-12-15T09:55:00.000Z"):
+            self.assertEqual(parse_utc(good), "2026-12-15T09:55:00Z")
+        for bad in ("bad-time", "2026-12-15T09:55:00", "2026-12-15 09:55:00Z", "2026-02-30T09:55:00Z", "0001-01-01T00:00:00+05:00",
                     "2026-12-15T09:55:00.5Z", "2026-12-15T09:55:00Z\n", None, 5):
             with self.assertRaises(RowError, msg=repr(bad)):
                 parse_utc(bad)

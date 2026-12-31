@@ -1,7 +1,7 @@
 """The numbers shown to people must be the numbers that were measured."""
 import json
-import re
 import unittest
+from statistics import median
 
 from evaluation.benchmark import DAMAGE, METHODS, UNSEEN
 from tests.helpers import ROOT
@@ -11,8 +11,9 @@ def evidence(name):
     return json.loads((ROOT / "evidence" / name).read_text("utf-8"))
 
 
-ONE, TWO = evidence("first-run.json")["accuracy"], evidence("second-run.json")["accuracy"]  # each set's first run, kept as it was
-NOW, CRASH = evidence("benchmark.json"), evidence("crash.json")
+ONE, TWO, THREE = (evidence(f"{n}-run.json")["accuracy"] for n in ("first", "second", "third"))  # each set's first run, kept as it was
+NOW, CRASH, MUTANTS = evidence("benchmark.json"), evidence("crash.json"), evidence("mutants.json")
+NEWEST = ("ordinary", "strict SQL", "program", "program + Nemotron 3.5 Super", "program + tolerant reader")
 
 
 def total(result, method, outcome, group="unseen", visible=True):
@@ -29,56 +30,55 @@ class Claims(unittest.TestCase):
     def setUp(self):
         self.page = (ROOT / "feedcheck" / "page.html").read_text("utf-8")
         self.readme = (ROOT / "README.md").read_text("utf-8")
+        self.text = " ".join(self.readme.replace("*", "").split())
 
-    def test_unseen_damage(self):
-        one, two = answers(ONE, "unseen"), answers(TWO, "second")
-        for true, none, wrong in one:
-            self.assertIn(f'<i style="flex:{true}">{true:,}</i><i style="flex:{none}">{none:,}</i><i style="flex:{wrong}">{wrong:,}</i>', self.page)
-            self.assertIn(f"{true:,} true answers, {none:,} with no number, {wrong:,} wrong", self.page)
-        for counts, files in ((one, 2600), (two, 1400)):
+    def test_first_results(self):
+        sets = (ONE, "unseen", 2600), (TWO, "second", 1400), (THREE, "third", 1600)
+        for (result, group, files), line in zip(sets, ("Set one", "Set two", "Set three")):
+            counts = answers(result, group)
             self.assertEqual([sum(row) for row in counts], [files] * 3)
-            table = self.readme.split(f"{files:,} files |")[1].split("\n\n")[0].splitlines()
-            for name, row in zip(("True answer", "No number", "Wrong number"), zip(*counts)):
-                shown = next(line for line in table if line.startswith(f"| {name}")).replace("*", "").split("|")[2:5]
-                self.assertEqual([cell.strip() for cell in shown], [f"{n:,} ({100 * n / files:.0f}%)" if n else "0" for n in row])
+            shown = next(row for row in self.readme.splitlines() if row.startswith(f"| {line}"))
+            self.assertIn(f"{files:,} files", shown)
+            self.assertEqual([cell.strip() for cell in shown.split("|")[2:5]], [" / ".join(f"{n:,}" for n in row) for row in counts])
+        for true, none, wrong in answers(ONE, "unseen"):
+            self.assertIn(f"{true:,} true answers, {none:,} with no number, {wrong:,} wrong", self.page)
 
-    def test_llm(self):
-        total = evidence("llm-run.json")["total"]
-        table = self.readme.split("| The same 40 files |")[1].split("\n\n")[0].splitlines()
-        for name, keys in (("True answer", ("right", "range")), ("No number", ("none",)), ("Wrong number", ("wrong",))):
-            shown = next(line for line in table if line.startswith(f"| {name}")).split("|")[2:6]
-            self.assertEqual([int(cell) for cell in shown], [sum(total[m].get(k, 0) for k in keys) for m in (*METHODS, "LLM")])
+    def test_newest_set(self):
+        rows = evidence("ai-fresh.json")["rows"]
+        self.assertEqual(len(rows), 120)
+        self.assertTrue(all(row["strict SQL"] == row["program"] for row in rows))
+        self.assertTrue(all(row["program"] == "wrong" for row in rows if not row["visible"]))
+        table = self.readme.split("| 85 new damaged files |")[1].split("\n\n")[0].splitlines()
+        for name, kinds in (("True answer", ("right", "range")), ("No number", ("none",)), ("Wrong number", ("wrong",))):
+            shown = next(line for line in table if line.startswith(f"| {name}")).replace("*", "").split("|")[2:7]
+            self.assertEqual([int(cell) for cell in shown], [sum(row["visible"] and row[m] in kinds for row in rows) for m in NEWEST])
 
-    def test_todays_code_on_files_already_seen(self):
-        table = self.readme.split("Today's code, files already seen |")[1].split("\n\n")[0].splitlines()
-        now = answers(NOW["accuracy"], "unseen")[2], answers(NOW["accuracy"], "second")[2]
-        for name, counts in zip(("True answer", "No number", "Wrong number"), zip(*now)):
-            shown = next(line for line in table if line.startswith(f"| {name}")).split("|")[2:4]
-            self.assertEqual([cell.strip() for cell in shown], [f"{n:,} ({100 * n / files:.0f}%)" if n else "0" for n, files in zip(counts, (2600, 1400))])
+    def test_ai(self):
+        helper = evidence("ai-fresh.json")["models"]["Nemotron 3.5 Super"]
+        self.assertEqual((helper["repairs that gave a true answer"], helper["repairs that gave a wrong answer"]), (11, 1))
+        self.assertIn("11 repairs were right. One passed every check and was wrong", self.text)
+        for name, said in (("llm-fresh.json", "It gave {} true answers and {} wrong ones. This program gave {} and {}."), ("llm-run.json", "it was {} and {} against {} and {}")):
+            total = evidence(name)["total"]
+            numbers = [n for m in ("LLM", "checked") for n in (total[m].get("right", 0) + total[m].get("range", 0), total[m]["wrong"])]
+            self.assertIn(said.format(*numbers), self.text)
 
-    def test_limits(self):
-        self.assertEqual([total(ONE, method, "wrong", visible=False) for method in METHODS], [314] * 3)
-        self.assertEqual([total(TWO, method, "wrong", "second", visible=False) for method in METHODS], [526] * 3)
-        self.assertIn("526 of 600 in round two", self.readme)
-        for text in (self.page, self.readme):
-            self.assertIn("wrong on 314 of those 400 files", " ".join(text.split()))
+    def test_other_tests(self):
+        row = next(row for row in NOW["speed"] if row["parcels"] == 1_000_000)
+        middle = {m: median(run["seconds"] for run in row[m]) for m in METHODS}
+        self.assertIn(f"{middle['checked']:.0f} seconds. Strict SQL checks: {middle['SQL checks']:.0f}. Ordinary report: {middle['ordinary']:.0f}", self.text)
+        self.assertEqual(CRASH["kills"], CRASH["recovered"])
+        self.assertIn(f"{CRASH['before the import finished']} kills landed before the import finished and {CRASH['file half changed']} left", self.text)
+        self.assertIn(f"noticed {MUTANTS['caught']} of {MUTANTS['tried']}", self.text)
+
+    def test_no_damage_is_never_refused(self):
         self.assertEqual([total(NOW["accuracy"], method, "right", "clean") for method in METHODS], [40] * 3)
         self.assertEqual([total(NOW["accuracy"], method, "none", "harmless") for method in METHODS], [0, 0, 0])
-
-    def test_speed_and_crashes(self):
-        row = next(row for row in NOW["speed"] if row["parcels"] == 1_000_000)
-        seconds, memory = round(row["checked"]["seconds"]), round(row["checked"]["extra_mb"])
-        self.assertRegex(" ".join(self.readme.split()), rf"{seconds} seconds.{{0,20}} {memory} MB")
-        self.assertEqual((CRASH["kills"], CRASH["recovered"]), (1000, 1000))
-        self.assertIn(f"{1000 - CRASH['already finished']} kills landed", self.readme)
-        removed = len(re.findall(r"^caught ", (ROOT / "evidence" / "removed-checks.txt").read_text("utf-8"), re.M))
-        self.assertIn(f"The tests noticed all {removed}", self.readme)
 
     def test_every_damage_was_measured(self):
         typo = "one random character changed"
         self.assertEqual(set(ONE), {*DAMAGE, *UNSEEN["unseen"], typo})
-        self.assertEqual(set(TWO), set(UNSEEN["second"]))
-        self.assertEqual(set(NOW["accuracy"]), {*DAMAGE, *UNSEEN["unseen"], *UNSEEN["second"], typo})
+        self.assertEqual((set(TWO), set(THREE)), (set(UNSEEN["second"]), set(UNSEEN["third"])))
+        self.assertEqual(set(NOW["accuracy"]), {*DAMAGE, typo, *(name for faults in UNSEEN.values() for name in faults)})
 
 
 if __name__ == "__main__":

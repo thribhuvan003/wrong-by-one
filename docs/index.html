@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrong by One</title>
+<meta name="description" content="One missing record can make a report look better than it should. Try it with three made-up parcels.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
+<style>
+h1{padding-top:26px;max-width:17em}
+.lead{margin:14px 0 4px;font-size:20px;max-width:44em}
+.by{color:var(--muted);margin-bottom:26px}
+
+/* The one example: what happened, which records arrived, what each report says */
+.try{border:2px solid var(--ink);border-radius:6px;padding:20px 24px}
+.line{display:grid;grid-template-columns:9.5em repeat(3,1fr);gap:0 14px;align-items:center;list-style:none;padding:0}
+.line>:first-child{color:var(--muted)}
+#happened{margin-top:14px}
+#happened li:not(:first-child){display:flex;align-items:center;gap:12px;padding:8px 0;line-height:1.3}
+#happened b,#happened span{display:block}
+.box{flex:none;width:42px;height:34px;border:2px solid #5d4a2f;background:linear-gradient(#a97f42,#a97f42) 50% 0/9px 14px no-repeat,#e8c27a}
+.ok{color:var(--green)}
+#records li:not(:first-child){height:54px;border:2px dashed transparent;border-radius:3px;position:relative;transition:border-color .3s}
+.slip{position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;background:var(--panel);border:1px solid #b9bec8;border-radius:2px;transition:transform .45s ease-in-out,opacity .35s}
+#records .gone{border-color:var(--red)!important}
+.gone .slip{transform:translateY(26px) scale(.7);opacity:0}
+.gap{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;color:var(--red);font-weight:600;opacity:0;transition:opacity .3s}
+.gone .gap{opacity:1}
+button{display:block;margin:18px 0 0 calc(9.5em + 14px);font:600 17px var(--sans);cursor:pointer;color:#fff;background:var(--blue);border:0;border-radius:4px;padding:12px 20px;min-height:46px;min-width:15.5em}
+button:hover{background:#17347f}
+.answers{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:0 28px;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.answers h3{font-size:17px}
+.n{font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.2;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.answers p:last-child{min-height:3.1em}
+.note{margin-top:12px}
+
+#video{margin-top:44px}#video video{display:block;width:100%;margin-top:12px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:44px}
+.more h2+*{margin-top:10px}.more p+p{margin-top:12px}
+.results dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:baseline}
+.results dt{font-size:1.55rem;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.results dd{margin:0}
+.more .next{margin-top:14px;font-size:19px;font-weight:600}
+@media(max-width:700px){
+  h1{padding-top:10px}.lead{font-size:17px;margin:10px 0 2px}.by{font-size:15px;margin-bottom:14px}
+  .try{padding:12px 14px}.try h2{font-size:1.15rem}
+  .line{grid-template-columns:repeat(3,1fr);gap:0 8px}.line>:first-child{grid-column:1/-1;font-size:15px}
+  #happened{margin-top:6px}#happened li:not(:first-child){gap:8px;font-size:15px;padding:4px 0 8px}.box{width:26px;height:22px;background-size:6px 9px,auto}
+  #records li:not(:first-child){height:44px}.slip,.gap{padding:0 8px;font-size:14px;line-height:1.2}
+  button{margin:12px 0 0;width:100%}
+  .answers{grid-template-columns:1fr;margin-top:12px;padding-top:0}
+  .answers>div{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .answers p:last-child{font-size:15px;line-height:1.4;min-height:0}.answers>div:last-child p:last-child{min-height:2.8em}
+  .n{grid-area:1/2/3/3;font-size:2rem}.answers>div:last-child .n{grid-row:1}.answers>div:last-child p:last-child{grid-column:1/-1}.answers>div:last-child{border:0;padding-bottom:0;align-items:center}
+  .more{grid-template-columns:1fr;margin-top:34px;gap:32px}
+}
+</style>
+</head>
+<body>
+<header><div class="shell"><span class="brand">Wrong by One</span><nav><a href="engineers.html">For engineers</a></nav></div></header>
+<main class="shell">
+<h1>One missing record can make a report look better than it should.</h1>
+<p class="lead">Wrong by One checks a delivery company's file against its parcel list before it gives an on-time score. A shop could use it to judge that company.</p>
+<p class="by">A free portfolio project by Thribhuvan P. No company uses it.</p>
+
+<section class="try" aria-labelledby="try">
+  <h2 id="try">Three parcels, one on time</h2>
+  <ul class="line" id="happened">
+    <li>What happened</li>
+    <li><i class="box" aria-hidden="true"></i><div><b>Parcel 1</b><span class="ok">On time</span></div></li>
+    <li><i class="box" aria-hidden="true"></i><div><b>Parcel 2</b><span>Late</span></div></li>
+    <li><i class="box" aria-hidden="true"></i><div><b>Parcel 3</b><span>Late</span></div></li>
+  </ul>
+  <ul class="line" id="records">
+    <li>Records received</li>
+    <li><span class="slip">On time</span></li>
+    <li><span class="slip">Late</span></li>
+    <li id="third" class="gone"><span class="slip" id="slip" aria-hidden="true">Late</span><span class="gap" id="gap">Missing</span></li>
+  </ul>
+  <button type="button" id="swap">Put the missing record back</button>
+  <div class="answers" aria-live="polite">
+    <div><h3>True score</h3><p class="n">33%</p><p>1 of 3 on time</p></div>
+    <div><h3>Ordinary report</h3><p class="n red" id="plain">50%</p><p id="plain-why">1 of 2 on time</p></div>
+    <div><h3>Wrong by One</h3><p class="n blue" id="checked">No number</p><p id="checked-why">The company's list has 3 parcels, but only 2 records arrived. No score is safer than a wrong one.</p></div>
+  </div>
+</section>
+<p class="note">If only 2 records of 400 are missing, it gives a range instead: 71.0% to 71.5%.</p>
+
+<!-- Demo video. Put demo.mp4 and demo.jpg, its first picture, in this folder. Then delete this line and the closing arrow below.
+<section id="video"><h2>Watch the demo</h2><video controls preload="none" src="demo.mp4" poster="demo.jpg"></video></section>
+-->
+
+<div class="more">
+  <section><h2>Why I built it</h2>
+    <p>Real reports lose records. In 2020, <a href="https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases">15,841 COVID cases</a> were at first left out of official daily figures.</p>
+    <p><a href="https://www.uber.com/blog/chaperone-audit-kafka-messages/">Uber</a>, <a href="https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement">Stripe</a> and <a href="https://www.datadoghq.com/blog/engineering/data-pipeline-completeness/">Datadog</a> built systems to catch missing data. I built a small one with Python and SQLite to learn how.</p></section>
+  <section class="results"><h2>What I measured</h2>
+    <dl><dt>10, not 46</dt><dd>wrong numbers on 85 damaged files. The ordinary report gave 46. Wrong by One declined to score 42.</dd>
+    <dt>255 of 255</dt><dd>times I cut the program off while it read a file, the next try gave the right number.</dd></dl></section>
+  <section><h2>Would AI do better?</h2>
+    <p>Alone, yes. On 24 files Claude gave 2 wrong numbers, Wrong by One 9. But the program is free to run and always gives the same answer.</p>
+    <p>As a helper, AI fixed 11 files and broke 1. Ordinary code fixed 15 and broke none, so I left AI out.</p></section>
+  <section><h2>Where else it could help</h2>
+    <p>Payments missing from a bank's books, or stock from a count. These are ideas. I built only deliveries, with made-up data.</p>
+    <p class="next"><a href="engineers.html">See how it works and where it fails</a></p></section>
+</div>
+</main>
+<footer><div class="shell"><span>Thribhuvan P</span><span><a href="https://github.com/thribhuvan003/wrong-by-one">GitHub</a><a href="https://thribhuvan0.vercel.app">Portfolio</a></span></div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let gone=true;
+$("swap").onclick=()=>{
+  gone=!gone;
+  $("third").classList.toggle("gone",gone);
+  $("slip").setAttribute("aria-hidden",gone);$("gap").setAttribute("aria-hidden",!gone);
+  $("swap").textContent=gone?"Put the missing record back":"Lose the record again";
+  $("plain").textContent=gone?"50%":"33%";$("plain").classList.toggle("red",gone);
+  $("plain-why").textContent=gone?"1 of 2 on time":"1 of 3 on time";
+  $("checked").textContent=gone?"No number":"33%";$("checked").classList.toggle("blue",gone);
+  $("checked-why").textContent=gone?"The company's list has 3 parcels, but only 2 records arrived. No score is safer than a wrong one.":"1 of 3 on time. All 3 records arrived.";
+};
+</script>
+</body>
+</html>

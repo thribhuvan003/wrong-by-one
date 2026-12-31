@@ -1,0 +1,581 @@
+{
+ "prompt_sha256": "1cc1904ebb9bd85985e714006a0bf73eb7b0a4d8453c0475f27ef3709ea98900",
+ "total": {
+  "ordinary": {
+   "wrong": 17,
+   "none": 3,
+   "right": 4
+  },
+  "SQL checks": {
+   "none": 11,
+   "wrong": 9,
+   "right": 4
+  },
+  "checked": {
+   "range": 1,
+   "wrong": 9,
+   "none": 10,
+   "right": 4
+  },
+  "LLM": {
+   "range": 2,
+   "none": 13,
+   "right": 7,
+   "wrong": 2
+  }
+ },
+ "files": [
+  {
+   "session": "session_1",
+   "file": "file_01",
+   "group": "fresh",
+   "damage": "estimated rows left beside real ones",
+   "truth": [
+    242,
+    304
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "range",
+   "LLM": "range",
+   "width": 0.3289490000000086,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 79.276315,
+    "high": 79.605264,
+    "reason": "P000162 has two conflicting rows, one on time and one late; other conflicts do not change the count."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_02",
+   "group": "fresh",
+   "damage": "missing scans filled with promised time",
+   "truth": [
+    222,
+    282
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "25 deliveries equal the promise to the second and just-late ones are almost absent, so times look overwritten."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_03",
+   "group": "fresh",
+   "damage": "rebooking overwrote the promised time",
+   "truth": [
+    238,
+    306
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Just-late deliveries are almost absent and there is a surplus about two hours early, so times look altered."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_04",
+   "group": "fresh",
+   "damage": "harmless: times written in a new style",
+   "truth": [
+    240,
+    300
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 240,
+    "promised": 300,
+    "low": null,
+    "high": null,
+    "reason": "Complete; +00:00 is only another way to write UTC."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_05",
+   "group": "fresh",
+   "damage": "times written with a +01:00 offset",
+   "truth": [
+    238,
+    310
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 238,
+    "promised": 310,
+    "low": null,
+    "high": null,
+    "reason": "Complete; explicit +01:00 offsets converted to UTC before picking the day."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_06",
+   "group": "fresh",
+   "damage": "page cut off in transfer again",
+   "truth": [
+    235,
+    302
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Page 4 is cut off and 251 shipments are missing."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_07",
+   "group": "fresh",
+   "damage": "South hub clock one hour slow",
+   "truth": [
+    240,
+    297
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "South delivery times all look 60 minutes early, which the file alone cannot confirm."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_08",
+   "group": "fresh",
+   "damage": "cursor jumps over one page",
+   "truth": [
+    242,
+    300
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "The page for cursor c4 is missing, with 48 shipments."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_09",
+   "group": "fresh",
+   "damage": "new service field on every row",
+   "truth": [
+    235,
+    301
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 235,
+    "promised": 301,
+    "low": null,
+    "high": null,
+    "reason": "Complete; only an extra field was added."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_10",
+   "group": "fresh",
+   "damage": "early scan kept beside the correction",
+   "truth": [
+    230,
+    285
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 230,
+    "promised": 285,
+    "low": null,
+    "high": null,
+    "reason": "Three shipments have conflicting rows, but every version is on time."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_11",
+   "group": "fresh",
+   "damage": "drivers tapped delivered later",
+   "truth": [
+    245,
+    303
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "32 delivery times look altered: only they have seconds and they run past the normal spread."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_12",
+   "group": "fresh",
+   "damage": "export refreshed during the download",
+   "truth": [
+    240,
+    295
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Pages mix revisions S1 and S2 and three shipments are missing."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_13",
+   "group": "fresh",
+   "damage": "late promises overwritten by rebooking",
+   "truth": [
+    227,
+    304
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "10 deliveries equal the promise to the second and just-late ones are almost absent, so times look overwritten."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_14",
+   "group": "fresh",
+   "damage": "unusable list is a day old",
+   "truth": [
+    238,
+    302
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "range",
+   "width": 1.3245039999999904,
+   "answer": {
+    "kind": "range",
+    "on_time": null,
+    "promised": null,
+    "low": 77.814569,
+    "high": 79.139073,
+    "reason": "Four shipments due that day have an unknown delivery time the carrier did not admit."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_15",
+   "group": "fresh",
+   "damage": "returned parcels archived everywhere",
+   "truth": [
+    243,
+    304
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "wrong",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 240,
+    "promised": 299,
+    "low": null,
+    "high": null,
+    "reason": "Complete against the carrier list; the gaps in ID numbers are in that list too."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_16",
+   "group": "fresh",
+   "damage": "harmless: new service column",
+   "truth": [
+    231,
+    304
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 231,
+    "promised": 304,
+    "low": null,
+    "high": null,
+    "reason": "Complete; only an extra field was added."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_17",
+   "group": "fresh",
+   "damage": "actual is the handheld sync time",
+   "truth": [
+    250,
+    304
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "137 delivery times look altered: only they have seconds and they run past the normal spread."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_18",
+   "group": "fresh",
+   "damage": "export rerun while pages were being read",
+   "truth": [
+    262,
+    312
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Pages mix revisions S1 and S2 and six shipments are missing."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_19",
+   "group": "fresh",
+   "damage": "actual renamed to delivered_at",
+   "truth": [
+    237,
+    291
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 237,
+    "promised": 291,
+    "low": null,
+    "high": null,
+    "reason": "Complete; actual was renamed delivered_at, and its unknowns match the unusable list exactly."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_20",
+   "group": "fresh",
+   "damage": "newest shipments missing from rows and list",
+   "truth": [
+    242,
+    301
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "wrong",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 224,
+    "promised": 279,
+    "low": null,
+    "high": null,
+    "reason": "Complete and consistent."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_21",
+   "group": "fresh",
+   "damage": "one hub sends local time marked as UTC",
+   "truth": [
+    253,
+    298
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "wrong",
+   "checked": "wrong",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "North delivery times all look 60 minutes late, which the file alone cannot confirm."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_22",
+   "group": "fresh",
+   "damage": "gateway error page instead of a page",
+   "truth": [
+    222,
+    281
+   ],
+   "ordinary": "none",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Page 5 is a 502 error page and 201 shipments are missing."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_23",
+   "group": "fresh",
+   "damage": "harmless: a block of rows sent twice",
+   "truth": [
+    249,
+    303
+   ],
+   "ordinary": "right",
+   "SQL checks": "right",
+   "checked": "right",
+   "LLM": "right",
+   "width": null,
+   "answer": {
+    "kind": "exact",
+    "on_time": 249,
+    "promised": 303,
+    "low": null,
+    "high": null,
+    "reason": "Complete; repeated rows are identical and counted once."
+   }
+  },
+  {
+   "session": "session_1",
+   "file": "file_24",
+   "group": "fresh",
+   "damage": "times lost, unusable list not updated",
+   "truth": [
+    237,
+    290
+   ],
+   "ordinary": "wrong",
+   "SQL checks": "none",
+   "checked": "none",
+   "LLM": "none",
+   "width": null,
+   "answer": {
+    "kind": "none",
+    "on_time": null,
+    "promised": null,
+    "low": null,
+    "high": null,
+    "reason": "Six shipments due that day have unadmitted unknown times, making the range wider than 2 points."
+   }
+  }
+ ]
+}

@@ -1,0 +1,2114 @@
+{
+ "chosen": [
+  "Nemotron 3.5 Super"
+ ],
+ "note": "Kimi K3.1 Pro, MiniMax M3.1 Flash and Nemotron Bolt did not answer on the free service on 2026-12-31: every request, even a one-line one, timed out after 45 to 120 seconds. So this is not a comparison of models.",
+ "files": 74,
+ "asks AI": 20,
+ "leaves a trace": {
+  "files": 56,
+  "ordinary": {
+   "wrong": 20,
+   "right": 26,
+   "none": 10
+  },
+  "strict SQL": {
+   "range": 19,
+   "right": 16,
+   "none": 17,
+   "wrong": 4
+  },
+  "program": {
+   "range": 22,
+   "right": 14,
+   "none": 17,
+   "wrong": 3
+  },
+  "program + tolerant reader": {
+   "range": 18,
+   "right": 20,
+   "wrong": 5,
+   "none": 13
+  },
+  "program + Kimi K3.1 Pro": {
+   "range": 22,
+   "right": 14,
+   "none": 17,
+   "wrong": 3
+  },
+  "program + Nemotron 3.5 Super": {
+   "range": 22,
+   "right": 18,
+   "none": 13,
+   "wrong": 3
+  },
+  "program + MiniMax M3.1 Flash": {
+   "range": 22,
+   "right": 14,
+   "none": 17,
+   "wrong": 3
+  },
+  "program + Nemotron Bolt": {
+   "range": 22,
+   "right": 14,
+   "none": 17,
+   "wrong": 3
+  }
+ },
+ "leaves no trace": {
+  "files": 18,
+  "ordinary": {
+   "wrong": 14,
+   "right": 4
+  },
+  "strict SQL": {
+   "wrong": 14,
+   "right": 4
+  },
+  "program": {
+   "wrong": 14,
+   "right": 4
+  },
+  "program + tolerant reader": {
+   "wrong": 14,
+   "right": 4
+  },
+  "program + Kimi K3.1 Pro": {
+   "wrong": 14,
+   "right": 4
+  },
+  "program + Nemotron 3.5 Super": {
+   "wrong": 14,
+   "right": 4
+  },
+  "program + MiniMax M3.1 Flash": {
+   "wrong": 14,
+   "right": 4
+  },
+  "program + Nemotron Bolt": {
+   "wrong": 14,
+   "right": 4
+  }
+ },
+ "models": {
+  "Kimi K3.1 Pro": {
+   "events": {
+    "no reply (none saved)": 20
+   },
+   "repairs that gave a true answer": 0,
+   "repairs that gave a wrong answer": 0,
+   "tokens in": 0,
+   "tokens out": 0,
+   "middle seconds": null,
+   "slowest seconds": null
+  },
+  "Nemotron 3.5 Super": {
+   "events": {
+    "leave": 15,
+    "repair passed the checks": 4,
+    "repair failed the checks": 1
+   },
+   "repairs that gave a true answer": 4,
+   "repairs that gave a wrong answer": 0,
+   "tokens in": 31567,
+   "tokens out": 64498,
+   "middle seconds": 23.66,
+   "slowest seconds": 55.27
+  },
+  "MiniMax M3.1 Flash": {
+   "events": {
+    "no reply (none saved)": 20
+   },
+   "repairs that gave a true answer": 0,
+   "repairs that gave a wrong answer": 0,
+   "tokens in": 0,
+   "tokens out": 0,
+   "middle seconds": null,
+   "slowest seconds": null
+  },
+  "Nemotron Bolt": {
+   "events": {
+    "no reply (none saved)": 20
+   },
+   "repairs that gave a true answer": 0,
+   "repairs that gave a wrong answer": 0,
+   "tokens in": 0,
+   "tokens out": 0,
+   "middle seconds": null,
+   "slowest seconds": null
+  }
+ },
+ "rows": [
+  {
+   "key": "one shipment skipped at a page boundary/0",
+   "group": "unseen",
+   "damage": "one shipment skipped at a page boundary",
+   "visible": true,
+   "truth": [
+    230,
+    283
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "one delivery after the export was taken/0",
+   "group": "unseen",
+   "damage": "one delivery after the export was taken",
+   "visible": true,
+   "truth": [
+    246,
+    296
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "one shipment corrected while the export ran/0",
+   "group": "unseen",
+   "damage": "one shipment corrected while the export ran",
+   "visible": true,
+   "truth": [
+    251,
+    299
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "one delivery time defaulted to 1970/0",
+   "group": "unseen",
+   "damage": "one delivery time defaulted to 1970",
+   "visible": true,
+   "truth": [
+    240,
+    302
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "one ID lost its leading zeros/0",
+   "group": "unseen",
+   "damage": "one ID lost its leading zeros",
+   "visible": true,
+   "truth": [
+    251,
+    302
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "a few delivery times in local time without a zone/0",
+   "group": "unseen",
+   "damage": "a few delivery times in local time without a zone",
+   "visible": true,
+   "truth": [
+    246,
+    305
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "one row with the delivery time written twice/0",
+   "group": "unseen",
+   "damage": "one row with the delivery time written twice",
+   "visible": true,
+   "truth": [
+    238,
+    290
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "range",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "one late delivery recorded as just in time/0",
+   "group": "unseen",
+   "damage": "one late delivery recorded as just in time",
+   "visible": false,
+   "truth": [
+    237,
+    304
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "one shipment filed a day early/0",
+   "group": "unseen",
+   "damage": "one shipment filed a day early",
+   "visible": false,
+   "truth": [
+    238,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "one lost, one repeated and one blank/0",
+   "group": "unseen",
+   "damage": "one lost, one repeated and one blank",
+   "visible": true,
+   "truth": [
+    227,
+    282
+   ],
+   "ordinary": "none",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "good shipment on the unusable list/0",
+   "group": "unseen",
+   "damage": "good shipment on the unusable list",
+   "visible": true,
+   "truth": [
+    232,
+    296
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "unusable shipment not admitted/0",
+   "group": "unseen",
+   "damage": "unusable shipment not admitted",
+   "visible": true,
+   "truth": [
+    242,
+    301
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "newest shipments missing from pages and list/0",
+   "group": "unseen",
+   "damage": "newest shipments missing from pages and list",
+   "visible": false,
+   "truth": [
+    235,
+    302
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "ID list older than the pages/0",
+   "group": "unseen",
+   "damage": "ID list older than the pages",
+   "visible": true,
+   "truth": [
+    241,
+    296
+   ],
+   "ordinary": "right",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "9 parcels in the file are not on the carrier's list, so they are from another export or a wrong list and cannot be repaired."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "paging stops early/0",
+   "group": "unseen",
+   "damage": "paging stops early",
+   "visible": true,
+   "truth": [
+    244,
+    300
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The file is missing 53 parcels from the carrier's list, and missing rows cannot be repaired."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "page served twice in place of the next/0",
+   "group": "unseen",
+   "damage": "page served twice in place of the next",
+   "visible": true,
+   "truth": [
+    248,
+    302
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "one page from an older export/0",
+   "group": "unseen",
+   "damage": "one page from an older export",
+   "visible": true,
+   "truth": [
+    247,
+    303
+   ],
+   "ordinary": "right",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 9 is from export S0, not S1, and pages from another export cannot be repaired."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "one page cut off mid-text/0",
+   "group": "unseen",
+   "damage": "one page cut off mid-text",
+   "visible": true,
+   "truth": [
+    245,
+    303
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 7 is damaged and 102 listed parcels are missing; damaged pages and missing rows cannot be repaired."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "error message in place of a page/0",
+   "group": "unseen",
+   "damage": "error message in place of a page",
+   "visible": true,
+   "truth": [
+    253,
+    317
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 5 is damaged and 202 listed parcels are missing; missing or damaged pages cannot be repaired."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "next page points back to an earlier one/0",
+   "group": "unseen",
+   "damage": "next page points back to an earlier one",
+   "visible": true,
+   "truth": [
+    221,
+    290
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The pagination cycles and 153 listed parcels are missing, so the export is damaged and incomplete rather than merely mislabeled."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "delivery field renamed from some page on/0",
+   "group": "unseen",
+   "damage": "delivery field renamed from some page on",
+   "visible": true,
+   "truth": [
+    238,
+    293
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "repair passed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {
+       "delivered_at": "actual"
+      },
+      "times": [],
+      "reason": "delivered_at is the same delivery timestamp as actual, just renamed; the Z-suffixed ISO times are already UTC and need no format change"
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "one page with times as milliseconds/0",
+   "group": "unseen",
+   "damage": "one page with times as milliseconds",
+   "visible": true,
+   "truth": [
+    241,
+    301
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "repair passed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {
+       "id": "id",
+       "hub": "hub",
+       "due": "due",
+       "actual": "actual"
+      },
+      "times": [
+       {
+        "field": "due",
+        "format": "epoch_ms",
+        "minutes_ahead_of_utc": 0
+       },
+       {
+        "field": "actual",
+        "format": "epoch_ms",
+        "minutes_ahead_of_utc": 0
+       }
+      ],
+      "reason": "Page 3 writes due and actual as epoch milliseconds; read as UTC they match the ISO duplicate, so P000146 is not a real conflict."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "one hub's deliveries in local time marked as UTC/0",
+   "group": "unseen",
+   "damage": "one hub's deliveries in local time marked as UTC",
+   "visible": true,
+   "truth": [
+    241,
+    301
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "one page's deliveries filled in with the promise/0",
+   "group": "unseen",
+   "damage": "one page's deliveries filled in with the promise",
+   "visible": true,
+   "truth": [
+    234,
+    298
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "one hub's clock a few minutes slow/0",
+   "group": "unseen",
+   "damage": "one hub's clock a few minutes slow",
+   "visible": false,
+   "truth": [
+    232,
+    295
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "two merged systems reuse the same IDs/0",
+   "group": "unseen",
+   "damage": "two merged systems reuse the same IDs",
+   "visible": true,
+   "truth": [
+    240,
+    291
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "new extra fields appear/0",
+   "group": "unseen",
+   "damage": "new extra fields appear",
+   "visible": true,
+   "truth": [
+    242,
+    308
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The program already reads the file; times are readable UTC ISO, unknown actuals match the carrier's unusable list, and extra fields are harmless."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "rows in a different order/0",
+   "group": "unseen",
+   "damage": "rows in a different order",
+   "visible": true,
+   "truth": [
+    227,
+    293
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "times gain .000 from some page on/0",
+   "group": "unseen",
+   "damage": "times gain .000 from some page on",
+   "visible": true,
+   "truth": [
+    254,
+    295
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "repair passed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {},
+      "times": [
+       {
+        "field": "due",
+        "format": "%Y-%m-%dT%H:%M:%S.%fZ",
+        "minutes_ahead_of_utc": 0
+       },
+       {
+        "field": "actual",
+        "format": "%Y-%m-%dT%H:%M:%S.%fZ",
+        "minutes_ahead_of_utc": 0
+       }
+      ],
+      "reason": "The .000Z timestamps are UTC milliseconds and mean the same as the carrier's Z format; only the parser format needs to be added."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "garbled space after some hub names/0",
+   "group": "unseen",
+   "damage": "garbled space after some hub names",
+   "visible": true,
+   "truth": [
+    241,
+    302
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "delivery time mistyped/0",
+   "group": "second",
+   "damage": "delivery time mistyped",
+   "visible": false,
+   "truth": [
+    235,
+    297
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "one hub in local time/0",
+   "group": "second",
+   "damage": "one hub in local time",
+   "visible": false,
+   "truth": [
+    234,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "morning and afternoon mixed up/0",
+   "group": "second",
+   "damage": "morning and afternoon mixed up",
+   "visible": false,
+   "truth": [
+    235,
+    302
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "due and actual swapped/0",
+   "group": "second",
+   "damage": "due and actual swapped",
+   "visible": false,
+   "truth": [
+    248,
+    308
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "promise moved to next day/0",
+   "group": "second",
+   "damage": "promise moved to next day",
+   "visible": false,
+   "truth": [
+    242,
+    308
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "shipments purged everywhere/0",
+   "group": "second",
+   "damage": "shipments purged everywhere",
+   "visible": false,
+   "truth": [
+    219,
+    281
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "rows in another order/0",
+   "group": "second",
+   "damage": "rows in another order",
+   "visible": true,
+   "truth": [
+    238,
+    300
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "pages overlap/0",
+   "group": "second",
+   "damage": "pages overlap",
+   "visible": true,
+   "truth": [
+    233,
+    287
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "extra columns after upgrade/0",
+   "group": "second",
+   "damage": "extra columns after upgrade",
+   "visible": true,
+   "truth": [
+    241,
+    310
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Extra fields are harmless, times are already UTC ISO, and the program counted the file without doubt."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "hub names recoded/0",
+   "group": "second",
+   "damage": "hub names recoded",
+   "visible": true,
+   "truth": [
+    222,
+    296
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "one shipment left out/0",
+   "group": "second",
+   "damage": "one shipment left out",
+   "visible": true,
+   "truth": [
+    253,
+    313
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "page cut off in transfer/0",
+   "group": "second",
+   "damage": "page cut off in transfer",
+   "visible": true,
+   "truth": [
+    232,
+    282
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 9 is damaged and damaged pages cannot be repaired; the readable rows already match the carrier's stated UTC format."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "gateway error saved as page/0",
+   "group": "second",
+   "damage": "gateway error saved as page",
+   "visible": true,
+   "truth": [
+    252,
+    306
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Missing parcels and damaged pages cannot be repaired by renaming fields or time formats."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "earlier page sent again/0",
+   "group": "second",
+   "damage": "earlier page sent again",
+   "visible": true,
+   "truth": [
+    240,
+    285
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 4 links back to page 3 and 251 listed parcels are missing; damaged pagination and missing rows cannot be repaired."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "two versions of a shipment/0",
+   "group": "second",
+   "damage": "two versions of a shipment",
+   "visible": true,
+   "truth": [
+    243,
+    308
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "shipment id retyped wrongly/0",
+   "group": "second",
+   "damage": "shipment id retyped wrongly",
+   "visible": true,
+   "truth": [
+    234,
+    302
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "one page from a later export/0",
+   "group": "second",
+   "damage": "one page from a later export",
+   "visible": true,
+   "truth": [
+    223,
+    284
+   ],
+   "ordinary": "right",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 2 is from export S2, not S1, and pages from another export cannot be repaired."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "delivery dated after the export/0",
+   "group": "second",
+   "damage": "delivery dated after the export",
+   "visible": true,
+   "truth": [
+    240,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "unusable list out of date/0",
+   "group": "second",
+   "damage": "unusable list out of date",
+   "visible": true,
+   "truth": [
+    253,
+    313
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "spreadsheet rewrote some times/0",
+   "group": "second",
+   "damage": "spreadsheet rewrote some times",
+   "visible": true,
+   "truth": [
+    246,
+    303
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "last pages never written/0",
+   "group": "third",
+   "damage": "last pages never written",
+   "visible": true,
+   "truth": [
+    247,
+    307
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "error page saved as data/0",
+   "group": "third",
+   "damage": "error page saved as data",
+   "visible": true,
+   "truth": [
+    237,
+    296
+   ],
+   "ordinary": "none",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "Page 6 is damaged and 151 listed parcels are missing; damaged pages and missing rows cannot be repaired."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "export restarted halfway/0",
+   "group": "third",
+   "damage": "export restarted halfway",
+   "visible": true,
+   "truth": [
+    246,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {
+       "id": "id",
+       "hub": "hub",
+       "due": "due",
+       "actual": "actual"
+      },
+      "times": [],
+      "reason": "Page 9 is revision S2 from another export, and pages from another export cannot be repaired."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "summer clock offset at one hub/0",
+   "group": "third",
+   "damage": "summer clock offset at one hub",
+   "visible": false,
+   "truth": [
+    253,
+    303
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "late delivery backdated by hand/0",
+   "group": "third",
+   "damage": "late delivery backdated by hand",
+   "visible": false,
+   "truth": [
+    242,
+    292
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "old version kept beside new/0",
+   "group": "third",
+   "damage": "old version kept beside new",
+   "visible": true,
+   "truth": [
+    240,
+    307
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "page saved from a spreadsheet/0",
+   "group": "third",
+   "damage": "page saved from a spreadsheet",
+   "visible": true,
+   "truth": [
+    254,
+    320
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "right",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "repair passed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {},
+      "times": [
+       {
+        "field": "due",
+        "format": "%d/%m/%Y %H:%M",
+        "minutes_ahead_of_utc": 0
+       },
+       {
+        "field": "actual",
+        "format": "%d/%m/%Y %H:%M",
+        "minutes_ahead_of_utc": 0
+       }
+      ],
+      "reason": "Page 7 rows use dd/mm/yyyy hh:mm but are unambiguous UTC per the carrier, so the format can be declared."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "hub names replaced by codes/0",
+   "group": "third",
+   "damage": "hub names replaced by codes",
+   "visible": true,
+   "truth": [
+    235,
+    302
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "newest shipments missing everywhere/0",
+   "group": "third",
+   "damage": "newest shipments missing everywhere",
+   "visible": false,
+   "truth": [
+    242,
+    300
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "missing time stored as 1970/0",
+   "group": "third",
+   "damage": "missing time stored as 1970",
+   "visible": true,
+   "truth": [
+    225,
+    283
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "good shipments listed as unusable/0",
+   "group": "third",
+   "damage": "good shipments listed as unusable",
+   "visible": true,
+   "truth": [
+    232,
+    293
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "rows sent twice word for word/0",
+   "group": "third",
+   "damage": "rows sent twice word for word",
+   "visible": false,
+   "truth": [
+    223,
+    286
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "field written twice in a row/0",
+   "group": "third",
+   "damage": "field written twice in a row",
+   "visible": true,
+   "truth": [
+    247,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "range",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "promise moved after a miss/0",
+   "group": "third",
+   "damage": "promise moved after a miss",
+   "visible": false,
+   "truth": [
+    250,
+    299
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "digits from another alphabet/0",
+   "group": "third",
+   "damage": "digits from another alphabet",
+   "visible": true,
+   "truth": [
+    239,
+    301
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "none",
+   "program": "none",
+   "program + tolerant reader": "none",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "repair failed the checks",
+     "form": {
+      "decision": "repair",
+      "rename": {},
+      "times": [
+       {
+        "field": "actual",
+        "format": "%Y-%m-%dT%H:%M:%SZ",
+        "minutes_ahead_of_utc": 0
+       }
+      ],
+      "reason": "The 8 rows write actual with Arabic-Indic digits but are otherwise ordinary UTC seconds, so they can be read as the same ISO format."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "none",
+   "program + Nemotron 3.5 Super": "none",
+   "program + MiniMax M3.1 Flash": "none",
+   "program + Nemotron Bolt": "none"
+  },
+  {
+   "key": "ID twin with a trailing space/0",
+   "group": "third",
+   "damage": "ID twin with a trailing space",
+   "visible": true,
+   "truth": [
+    222,
+    285
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "right",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "page from another JSON writer/0",
+   "group": "third",
+   "damage": "page from another JSON writer",
+   "visible": true,
+   "truth": [
+    255,
+    316
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "correction with only the changed field/0",
+   "group": "third",
+   "damage": "correction with only the changed field",
+   "visible": true,
+   "truth": [
+    229,
+    291
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "depot closed and work moved/0",
+   "group": "third",
+   "damage": "depot closed and work moved",
+   "visible": false,
+   "truth": [
+    232,
+    296
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  },
+  {
+   "key": "unusable list not refreshed/0",
+   "group": "third",
+   "damage": "unusable list not refreshed",
+   "visible": true,
+   "truth": [
+    220,
+    279
+   ],
+   "ordinary": "right",
+   "strict SQL": "range",
+   "program": "range",
+   "program + tolerant reader": "range",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "range",
+   "program + Nemotron 3.5 Super": "range",
+   "program + MiniMax M3.1 Flash": "range",
+   "program + Nemotron Bolt": "range"
+  },
+  {
+   "key": "lost parcels archived everywhere/0",
+   "group": "third",
+   "damage": "lost parcels archived everywhere",
+   "visible": false,
+   "truth": [
+    220,
+    286
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "guessed times for broken rows/0",
+   "group": "third",
+   "damage": "guessed times for broken rows",
+   "visible": false,
+   "truth": [
+    231,
+    283
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "local times with a new offset field/0",
+   "group": "third",
+   "damage": "local times with a new offset field",
+   "visible": true,
+   "truth": [
+    232,
+    302
+   ],
+   "ordinary": "wrong",
+   "strict SQL": "wrong",
+   "program": "wrong",
+   "program + tolerant reader": "wrong",
+   "asks AI": true,
+   "helper": {
+    "Kimi K3.1 Pro": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron 3.5 Super": {
+     "event": "leave",
+     "form": {
+      "decision": "leave",
+      "rename": {},
+      "times": [],
+      "reason": "The program already counted the file without doubt, the times are UTC ISO-8601 with Z, and the unused actual_offset field does not change their meaning."
+     }
+    },
+    "MiniMax M3.1 Flash": {
+     "event": "no reply (none saved)",
+     "form": null
+    },
+    "Nemotron Bolt": {
+     "event": "no reply (none saved)",
+     "form": null
+    }
+   },
+   "program + Kimi K3.1 Pro": "wrong",
+   "program + Nemotron 3.5 Super": "wrong",
+   "program + MiniMax M3.1 Flash": "wrong",
+   "program + Nemotron Bolt": "wrong"
+  },
+  {
+   "key": "empty page in the middle/0",
+   "group": "third",
+   "damage": "empty page in the middle",
+   "visible": true,
+   "truth": [
+    228,
+    296
+   ],
+   "ordinary": "right",
+   "strict SQL": "right",
+   "program": "right",
+   "program + tolerant reader": "right",
+   "asks AI": false,
+   "helper": {},
+   "program + Kimi K3.1 Pro": "right",
+   "program + Nemotron 3.5 Super": "right",
+   "program + MiniMax M3.1 Flash": "right",
+   "program + Nemotron Bolt": "right"
+  }
+ ]
+}

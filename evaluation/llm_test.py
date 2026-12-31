@@ -1,10 +1,11 @@
 """Give a large language model the same damaged files and score it like the other reports.
 
-python -m evaluation.llm_test write folder    makes four folders of ten files, each with a task.md to give to a separate model session
-python -m evaluation.llm_test score folder output.json    reads the answers.json each session left and compares them with the truth
+python -m evaluation.llm_test write folder [fresh]    makes folders of files, each with a task.md to give to a separate model session
+python -m evaluation.llm_test score folder output.json [fresh]    reads the answers.json each session left and compares them with the truth
 
 The rules below were fixed before any answer was seen:
-- One file for each of the 40 kinds of damage that leave a trace, always the first one (seed 0). Nothing is picked by hand.
+- One file for each of the 40 kinds of damage in the first two sets that leave a trace, always the first one (seed 0). Nothing is
+  picked by hand. `fresh` is the later set, one file for each of its 24 kinds, also those that leave no trace, in one session.
 - The model gets the pages, both lists, the export time and the feed description. It may write and run Python. It is told that a
   file may be damaged and what the three kinds of answer mean. It does not see this program, and is not told what the damage is.
 - Each session judges ten files, mixed by a fixed shuffle, so it can reuse its own code from one file to the next.
@@ -93,22 +94,24 @@ def score(answer, truth):
     return "range" if low - ROUNDING <= 100 * truth[0] / truth[1] <= high + ROUNDING else "wrong", high - low
 
 
-def jobs():
+def jobs(which="known"):
     """Session, file, group and kind of damage, in a fixed shuffled order."""
-    kinds = [(group, name) for group, faults in benchmark.UNSEEN.items() for name, (_, visible) in faults.items() if visible]
+    groups, sessions = (("fresh",), 1) if which == "fresh" else (("unseen", "second"), SESSIONS)
+    kinds = [(group, name) for group in groups for name, (_, visible) in benchmark.UNSEEN[group].items() if visible or which == "fresh"]
     random.Random("sessions").shuffle(kinds)
-    size = len(kinds) // SESSIONS
+    size = len(kinds) // sessions
     return [(f"session_{n // size + 1}", f"file_{n % size + 1:02}", *kind) for n, kind in enumerate(kinds)]
 
 
-def main(part, folder, output=None):
+def main(part, folder, *rest):
+    which, output = "fresh" if "fresh" in rest else "known", next((r for r in rest if r != "fresh"), None)
     folder, rows = Path(folder), []
-    for session, file, group, name in jobs():
+    for session, file, group, name in jobs(which):
         files, truth = damaged(name, group)
         if part == "write":
             (folder / session / file).mkdir(parents=True)
             write(folder / session / file, files)
-            (folder / session / "task.md").write_text(PROMPT, "utf-8")
+            (folder / session / "task.md").write_text(PROMPT.replace("ten exports, file_01 to file_10", "24 exports, file_01 to file_24") if which == "fresh" else PROMPT, "utf-8")
             continue
         path = folder / session / "answers.json"
         answer = json.loads(path.read_text("utf-8")).get(file) if path.exists() else None
@@ -124,4 +127,4 @@ def main(part, folder, output=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

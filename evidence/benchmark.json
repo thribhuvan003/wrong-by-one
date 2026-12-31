@@ -237,6 +237,13 @@
     1.44,
     1.47
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 77,
+    "checked": 3,
+    "small script": 0,
+    "SQL range": 3
+   },
    "ordinary": {
     "right": 116,
     "none": 188,
@@ -252,6 +259,18 @@
     "none": 134,
     "right": 31,
     "wrong": 4
+   },
+   "small script": {
+    "right": 92,
+    "none": 177,
+    "wrong": 44,
+    "range": 87
+   },
+   "SQL range": {
+    "range": 208,
+    "none": 134,
+    "right": 57,
+    "wrong": 1
    }
   },
   "one shipment skipped at a page boundary": {
@@ -360,6 +379,13 @@
     0.35,
     0.36
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 23,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 77,
     "right": 23
@@ -368,6 +394,12 @@
     "none": 100
    },
    "checked": {
+    "range": 100
+   },
+   "small script": {
+    "range": 100
+   },
+   "SQL range": {
     "range": 100
    }
   },
@@ -477,6 +509,13 @@
     0.36,
     0.36
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 23,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 77,
     "right": 23
@@ -486,6 +525,13 @@
    },
    "checked": {
     "range": 100
+   },
+   "small script": {
+    "wrong": 77,
+    "right": 23
+   },
+   "SQL range": {
+    "range": 100
    }
   },
   "one shipment corrected while the export ran": {
@@ -493,38 +539,6 @@
    "visible": true,
    "files": 100,
    "range_widths": [
-    0.31,
-    0.32,
-    0.32,
-    0.32,
-    0.32,
-    0.32,
-    0.32,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
     0.33,
     0.33,
     0.33,
@@ -536,64 +550,15 @@
     0.34,
     0.34,
     0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.36,
-    0.37
+    0.34
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 90,
     "wrong": 10
@@ -603,7 +568,16 @@
     "none": 10
    },
    "checked": {
-    "range": 100
+    "right": 88,
+    "range": 12
+   },
+   "small script": {
+    "right": 90,
+    "wrong": 10
+   },
+   "SQL range": {
+    "right": 90,
+    "range": 10
    }
   },
   "one delivery time defaulted to 1970": {
@@ -712,6 +686,13 @@
     0.36,
     0.36
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 88,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 88,
     "wrong": 12
@@ -720,6 +701,13 @@
     "none": 100
    },
    "checked": {
+    "range": 100
+   },
+   "small script": {
+    "right": 88,
+    "wrong": 12
+   },
+   "SQL range": {
     "range": 100
    }
   },
@@ -829,6 +817,13 @@
     0.72,
     0.72
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 100,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -836,6 +831,12 @@
     "none": 100
    },
    "checked": {
+    "range": 100
+   },
+   "small script": {
+    "range": 100
+   },
+   "SQL range": {
     "range": 100
    }
   },
@@ -899,6 +900,13 @@
     1.4,
     1.41
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 100
    },
@@ -906,6 +914,14 @@
     "none": 100
    },
    "checked": {
+    "range": 54,
+    "none": 46
+   },
+   "small script": {
+    "range": 54,
+    "none": 46
+   },
+   "SQL range": {
     "range": 54,
     "none": 46
    }
@@ -1016,6 +1032,13 @@
     0.36,
     0.36
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 95,
     "wrong": 5
@@ -1026,6 +1049,14 @@
    },
    "checked": {
     "range": 100
+   },
+   "small script": {
+    "right": 95,
+    "wrong": 5
+   },
+   "SQL range": {
+    "right": 95,
+    "wrong": 5
    }
   },
   "one late delivery recorded as just in time": {
@@ -1033,6 +1064,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 100
    },
@@ -1040,6 +1078,12 @@
     "wrong": 100
    },
    "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
     "wrong": 100
    }
   },
@@ -1048,6 +1092,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 100
    },
@@ -1055,6 +1106,12 @@
     "wrong": 100
    },
    "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
     "wrong": 100
    }
   },
@@ -1164,6 +1221,13 @@
     0.71,
     0.71
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 100
    },
@@ -1171,6 +1235,12 @@
     "none": 100
    },
    "checked": {
+    "range": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
     "range": 100
    }
   },
@@ -1280,6 +1350,13 @@
     0.36,
     0.36
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 100,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -1287,6 +1364,12 @@
     "none": 100
    },
    "checked": {
+    "range": 100
+   },
+   "small script": {
+    "range": 100
+   },
+   "SQL range": {
     "range": 100
    }
   },
@@ -1381,6 +1464,13 @@
     0.36,
     0.36
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 84,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 99,
     "wrong": 1
@@ -1392,6 +1482,13 @@
    "checked": {
     "right": 15,
     "range": 85
+   },
+   "small script": {
+    "range": 100
+   },
+   "SQL range": {
+    "right": 15,
+    "range": 85
    }
   },
   "newest shipments missing from pages and list": {
@@ -1399,6 +1496,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 87,
     "right": 13
@@ -1408,6 +1512,14 @@
     "right": 13
    },
    "checked": {
+    "wrong": 87,
+    "right": 13
+   },
+   "small script": {
+    "wrong": 87,
+    "right": 13
+   },
+   "SQL range": {
     "wrong": 87,
     "right": 13
    }
@@ -1427,6 +1539,13 @@
     1.06,
     1.07
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 100,
+    "checked": 91,
+    "small script": 91,
+    "SQL range": 81
+   },
    "ordinary": {
     "right": 100
    },
@@ -1436,6 +1555,14 @@
    "checked": {
     "none": 91,
     "range": 9
+   },
+   "small script": {
+    "none": 91,
+    "range": 9
+   },
+   "SQL range": {
+    "none": 81,
+    "range": 19
    }
   },
   "paging stops early": {
@@ -1450,6 +1577,13 @@
     1.28,
     1.36
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 100
    },
@@ -1457,6 +1591,14 @@
     "none": 100
    },
    "checked": {
+    "none": 94,
+    "range": 6
+   },
+   "small script": {
+    "none": 94,
+    "range": 6
+   },
+   "SQL range": {
     "none": 94,
     "range": 6
    }
@@ -1479,6 +1621,13 @@
     1.39,
     1.43
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 1,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 99,
     "right": 1
@@ -1489,6 +1638,14 @@
    "checked": {
     "range": 12,
     "none": 88
+   },
+   "small script": {
+    "range": 12,
+    "none": 88
+   },
+   "SQL range": {
+    "range": 12,
+    "none": 88
    }
   },
   "one page from an older export": {
@@ -1496,6 +1653,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 75,
+    "checked": 75,
+    "small script": 0,
+    "SQL range": 75
+   },
    "ordinary": {
     "right": 75,
     "wrong": 25
@@ -1505,6 +1669,13 @@
    },
    "checked": {
     "none": 100
+   },
+   "small script": {
+    "right": 75,
+    "wrong": 25
+   },
+   "SQL range": {
+    "none": 100
    }
   },
   "one page cut off mid-text": {
@@ -1512,6 +1683,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 100
    },
@@ -1519,6 +1697,12 @@
     "none": 100
    },
    "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
     "none": 100
    }
   },
@@ -1527,6 +1711,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 100
    },
@@ -1534,6 +1725,12 @@
     "none": 100
    },
    "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
     "none": 100
    }
   },
@@ -1542,6 +1739,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 100
    },
@@ -1549,6 +1753,12 @@
     "none": 100
    },
    "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
     "none": 100
    }
   },
@@ -1565,6 +1775,13 @@
     1.39,
     1.4
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 100
    },
@@ -1574,6 +1791,13 @@
    "checked": {
     "none": 93,
     "range": 7
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 91,
+    "range": 9
    }
   },
   "one page with times as milliseconds": {
@@ -1596,6 +1820,13 @@
     1.38,
     1.4
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 100
    },
@@ -1605,6 +1836,13 @@
    "checked": {
     "none": 86,
     "range": 14
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 86,
+    "range": 14
    }
   },
   "one hub's deliveries in local time marked as UTC": {
@@ -1612,6 +1850,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 100
    },
@@ -1619,6 +1864,12 @@
     "wrong": 100
    },
    "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
     "wrong": 100
    }
   },
@@ -1627,6 +1878,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 93,
     "right": 7
@@ -1636,6 +1894,14 @@
     "right": 7
    },
    "checked": {
+    "wrong": 93,
+    "right": 7
+   },
+   "small script": {
+    "wrong": 93,
+    "right": 7
+   },
+   "SQL range": {
     "wrong": 93,
     "right": 7
    }
@@ -1645,6 +1911,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 73,
     "wrong": 27
@@ -1654,6 +1927,14 @@
     "wrong": 27
    },
    "checked": {
+    "right": 73,
+    "wrong": 27
+   },
+   "small script": {
+    "right": 73,
+    "wrong": 27
+   },
+   "SQL range": {
     "right": 73,
     "wrong": 27
    }
@@ -1705,6 +1986,13 @@
     1.38,
     1.38
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 19,
+    "checked": 12,
+    "small script": 0,
+    "SQL range": 2
+   },
    "ordinary": {
     "wrong": 71,
     "right": 29
@@ -1716,6 +2004,15 @@
    "checked": {
     "range": 41,
     "none": 59
+   },
+   "small script": {
+    "wrong": 71,
+    "right": 29
+   },
+   "SQL range": {
+    "range": 82,
+    "none": 8,
+    "right": 10
    }
   },
   "new extra fields appear": {
@@ -1725,6 +2022,13 @@
    "range_widths": [
     0.64
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -1734,6 +2038,12 @@
    "checked": {
     "right": 99,
     "range": 1
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
+    "right": 100
    }
   },
   "rows in a different order": {
@@ -1741,6 +2051,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -1748,6 +2065,12 @@
     "right": 100
    },
    "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
     "right": 100
    }
   },
@@ -1755,15 +2078,14 @@
    "group": "unseen",
    "visible": true,
    "files": 100,
-   "range_widths": [
-    0.65,
-    0.67,
-    0.68,
-    1.02,
-    1.03,
-    1.06,
-    1.37
-   ],
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 100
    },
@@ -1771,6 +2093,13 @@
     "none": 100
    },
    "checked": {
+    "right": 100
+   },
+   "small script": {
+    "none": 93,
+    "range": 7
+   },
+   "SQL range": {
     "none": 93,
     "range": 7
    }
@@ -1780,6 +2109,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -1787,6 +2123,12 @@
     "right": 100
    },
    "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
     "right": 100
    }
   },
@@ -1795,6 +2137,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 21,
     "wrong": 79
@@ -1804,6 +2153,14 @@
     "wrong": 79
    },
    "checked": {
+    "right": 21,
+    "wrong": 79
+   },
+   "small script": {
+    "right": 21,
+    "wrong": 79
+   },
+   "SQL range": {
     "right": 21,
     "wrong": 79
    }
@@ -1813,6 +2170,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 100
    },
@@ -1820,6 +2184,12 @@
     "wrong": 100
    },
    "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
     "wrong": 100
    }
   },
@@ -1828,6 +2198,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 73,
     "right": 27
@@ -1837,6 +2214,14 @@
     "right": 27
    },
    "checked": {
+    "wrong": 73,
+    "right": 27
+   },
+   "small script": {
+    "wrong": 73,
+    "right": 27
+   },
+   "SQL range": {
     "wrong": 73,
     "right": 27
    }
@@ -1846,6 +2231,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 84,
     "right": 16
@@ -1855,6 +2247,14 @@
     "right": 16
    },
    "checked": {
+    "wrong": 84,
+    "right": 16
+   },
+   "small script": {
+    "wrong": 84,
+    "right": 16
+   },
+   "SQL range": {
     "wrong": 84,
     "right": 16
    }
@@ -1864,6 +2264,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 96,
     "right": 4
@@ -1873,6 +2280,14 @@
     "right": 4
    },
    "checked": {
+    "wrong": 96,
+    "right": 4
+   },
+   "small script": {
+    "wrong": 96,
+    "right": 4
+   },
+   "SQL range": {
     "wrong": 96,
     "right": 4
    }
@@ -1882,6 +2297,13 @@
    "visible": false,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 94,
     "right": 6
@@ -1891,6 +2313,14 @@
     "right": 6
    },
    "checked": {
+    "wrong": 94,
+    "right": 6
+   },
+   "small script": {
+    "wrong": 94,
+    "right": 6
+   },
+   "SQL range": {
     "wrong": 94,
     "right": 6
    }
@@ -1900,6 +2330,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -1907,6 +2344,12 @@
     "right": 100
    },
    "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
     "right": 100
    }
   },
@@ -1915,6 +2358,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -1922,6 +2372,12 @@
     "right": 100
    },
    "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
     "right": 100
    }
   },
@@ -1930,6 +2386,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -1937,6 +2400,12 @@
     "right": 100
    },
    "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
     "right": 100
    }
   },
@@ -1945,6 +2414,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -1952,6 +2428,12 @@
     "right": 100
    },
    "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
     "right": 100
    }
   },
@@ -2061,6 +2543,13 @@
     0.36,
     0.37
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 24,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 76,
     "right": 24
@@ -2070,6 +2559,12 @@
    },
    "checked": {
     "range": 100
+   },
+   "small script": {
+    "range": 100
+   },
+   "SQL range": {
+    "range": 100
    }
   },
   "page cut off in transfer": {
@@ -2077,6 +2572,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 100
    },
@@ -2084,6 +2586,12 @@
     "none": 100
    },
    "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
     "none": 100
    }
   },
@@ -2092,6 +2600,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 100
    },
@@ -2099,6 +2614,12 @@
     "none": 100
    },
    "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
     "none": 100
    }
   },
@@ -2107,6 +2628,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 100
    },
@@ -2115,6 +2643,12 @@
    },
    "checked": {
     "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 100
    }
   },
   "two versions of a shipment": {
@@ -2122,107 +2656,27 @@
    "visible": true,
    "files": 100,
    "range_widths": [
-    0.31,
-    0.31,
-    0.32,
-    0.32,
-    0.32,
-    0.32,
-    0.32,
-    0.32,
     0.32,
     0.32,
     0.32,
     0.33,
     0.33,
     0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.33,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
-    0.34,
     0.34,
     0.34,
     0.35,
     0.35,
     0.35,
     0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.35,
-    0.62,
-    0.64,
-    0.64,
-    0.65,
-    0.65,
-    0.66,
-    0.66,
-    0.66,
-    0.66,
-    0.66,
-    0.66,
-    0.66,
-    0.66,
-    0.66,
-    0.67,
-    0.67,
-    0.67,
-    0.67,
-    0.67,
-    0.67,
-    0.67,
-    0.67,
-    0.67,
-    0.67,
-    0.67,
-    0.67,
-    0.68,
-    0.68,
-    0.68,
-    0.68,
-    0.69,
-    0.69,
-    0.69,
-    0.69,
-    0.69,
-    0.69,
-    0.69,
-    0.69,
-    0.69,
-    0.69,
-    0.7,
-    0.7,
-    0.71
+    0.69
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 7,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 96,
     "wrong": 4
@@ -2232,7 +2686,16 @@
     "none": 11
    },
    "checked": {
-    "range": 100
+    "right": 87,
+    "range": 13
+   },
+   "small script": {
+    "right": 96,
+    "wrong": 4
+   },
+   "SQL range": {
+    "right": 89,
+    "range": 11
    }
   },
   "shipment id retyped wrongly": {
@@ -2341,6 +2804,13 @@
     0.72,
     0.72
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 62,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -2350,6 +2820,13 @@
    },
    "checked": {
     "range": 100
+   },
+   "small script": {
+    "range": 100
+   },
+   "SQL range": {
+    "range": 62,
+    "right": 38
    }
   },
   "one page from a later export": {
@@ -2357,6 +2834,13 @@
    "visible": true,
    "files": 100,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 86,
+    "checked": 86,
+    "small script": 0,
+    "SQL range": 86
+   },
    "ordinary": {
     "right": 86,
     "wrong": 14
@@ -2365,6 +2849,13 @@
     "none": 100
    },
    "checked": {
+    "none": 100
+   },
+   "small script": {
+    "right": 86,
+    "wrong": 14
+   },
+   "SQL range": {
     "none": 100
    }
   },
@@ -2461,6 +2952,13 @@
     0.7,
     0.7
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 15,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 72,
     "right": 28
@@ -2470,6 +2968,14 @@
     "right": 13
    },
    "checked": {
+    "range": 87,
+    "right": 13
+   },
+   "small script": {
+    "wrong": 72,
+    "right": 28
+   },
+   "SQL range": {
     "range": 87,
     "right": 13
    }
@@ -2568,6 +3074,13 @@
     0.36,
     0.36
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 79,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 100
    },
@@ -2578,6 +3091,13 @@
    "checked": {
     "range": 88,
     "right": 12
+   },
+   "small script": {
+    "range": 100
+   },
+   "SQL range": {
+    "range": 79,
+    "right": 21
    }
   },
   "spreadsheet rewrote some times": {
@@ -2629,6 +3149,13 @@
     1.36,
     1.37
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 97,
     "right": 3
@@ -2641,6 +3168,2143 @@
     "range": 43,
     "none": 54,
     "right": 3
+   },
+   "small script": {
+    "range": 46,
+    "none": 54
+   },
+   "SQL range": {
+    "range": 56,
+    "none": 41,
+    "right": 3
+   }
+  },
+  "last pages never written": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.35,
+    0.62,
+    0.65,
+    0.66,
+    0.67,
+    0.68,
+    0.69,
+    0.98,
+    0.99,
+    0.99,
+    1.02,
+    1.02,
+    1.03,
+    1.03,
+    1.04,
+    1.04,
+    1.32,
+    1.33,
+    1.38,
+    1.4
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 3,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 97,
+    "right": 3
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 25,
+    "none": 75
+   },
+   "small script": {
+    "range": 25,
+    "none": 75
+   },
+   "SQL range": {
+    "range": 25,
+    "none": 75
+   }
+  },
+  "error page saved as data": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "export restarted halfway": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 38,
+    "checked": 38,
+    "small script": 0,
+    "SQL range": 38
+   },
+   "ordinary": {
+    "wrong": 62,
+    "right": 38
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   },
+   "small script": {
+    "wrong": 62,
+    "right": 38
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "summer clock offset at one hub": {
+   "group": "third",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 99,
+    "right": 1
+   },
+   "SQL checks": {
+    "wrong": 99,
+    "right": 1
+   },
+   "checked": {
+    "wrong": 99,
+    "right": 1
+   },
+   "small script": {
+    "wrong": 99,
+    "right": 1
+   },
+   "SQL range": {
+    "wrong": 99,
+    "right": 1
+   }
+  },
+  "late delivery backdated by hand": {
+   "group": "third",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "old version kept beside new": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.32,
+    0.32,
+    0.32,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 8,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 90,
+    "wrong": 10
+   },
+   "SQL checks": {
+    "right": 82,
+    "none": 18
+   },
+   "checked": {
+    "right": 82,
+    "range": 18
+   },
+   "small script": {
+    "right": 90,
+    "wrong": 10
+   },
+   "SQL range": {
+    "right": 82,
+    "range": 18
+   }
+  },
+  "page saved from a spreadsheet": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.65,
+    0.66,
+    1.0,
+    1.01,
+    1.01
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 95,
+    "range": 5
+   },
+   "small script": {
+    "none": 95,
+    "range": 5
+   },
+   "SQL range": {
+    "none": 95,
+    "range": 5
+   }
+  },
+  "hub names replaced by codes": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
+    "right": 100
+   }
+  },
+  "newest shipments missing everywhere": {
+   "group": "third",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "missing time stored as 1970": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.32,
+    0.32,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.63,
+    0.64,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.69,
+    0.69,
+    0.7,
+    0.7,
+    0.7,
+    0.96,
+    0.98,
+    0.98,
+    0.98,
+    0.99,
+    0.99,
+    0.99,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.03,
+    1.03,
+    1.03,
+    1.04,
+    1.05,
+    1.05,
+    1.08,
+    1.27,
+    1.27,
+    1.29,
+    1.3,
+    1.31,
+    1.31,
+    1.32,
+    1.33,
+    1.34,
+    1.34,
+    1.34,
+    1.34,
+    1.35,
+    1.35,
+    1.36,
+    1.36,
+    1.36,
+    1.36,
+    1.36,
+    1.37,
+    1.39,
+    1.39,
+    1.39,
+    1.42,
+    1.46
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 55,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 55,
+    "wrong": 45
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 100
+   },
+   "small script": {
+    "right": 55,
+    "wrong": 45
+   },
+   "SQL range": {
+    "range": 100
+   }
+  },
+  "good shipments listed as unusable": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.98,
+    0.99,
+    0.99,
+    1.0,
+    1.01,
+    1.01,
+    1.02,
+    1.02,
+    1.03,
+    1.04,
+    1.05,
+    1.32,
+    1.32,
+    1.33,
+    1.33,
+    1.33,
+    1.33,
+    1.36,
+    1.36,
+    1.37,
+    1.37,
+    1.37,
+    1.37,
+    1.38,
+    1.4,
+    1.41,
+    1.41,
+    1.42
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 100,
+    "checked": 72,
+    "small script": 72,
+    "SQL range": 72
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 28,
+    "none": 72
+   },
+   "small script": {
+    "range": 28,
+    "none": 72
+   },
+   "SQL range": {
+    "range": 28,
+    "none": 72
+   }
+  },
+  "rows sent twice word for word": {
+   "group": "third",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
+    "right": 100
+   }
+  },
+  "field written twice in a row": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.31,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.36,
+    0.36,
+    0.36,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.69,
+    0.69,
+    0.7,
+    0.71,
+    0.72,
+    0.97,
+    0.99,
+    0.99,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.01,
+    1.01,
+    1.02,
+    1.02,
+    1.03,
+    1.03,
+    1.03,
+    1.03,
+    1.06,
+    1.06,
+    1.06,
+    1.06,
+    1.08,
+    1.28,
+    1.28,
+    1.28,
+    1.29,
+    1.3,
+    1.31,
+    1.33,
+    1.34,
+    1.34,
+    1.34,
+    1.34,
+    1.34,
+    1.34,
+    1.34,
+    1.34,
+    1.34,
+    1.35,
+    1.35,
+    1.36,
+    1.36,
+    1.36,
+    1.36,
+    1.37,
+    1.38,
+    1.39,
+    1.39,
+    1.4,
+    1.41,
+    1.42
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 87,
+    "right": 13
+   },
+   "SQL checks": {
+    "wrong": 87,
+    "right": 13
+   },
+   "checked": {
+    "range": 100
+   },
+   "small script": {
+    "wrong": 87,
+    "right": 13
+   },
+   "SQL range": {
+    "wrong": 87,
+    "right": 13
+   }
+  },
+  "promise moved after a miss": {
+   "group": "third",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "digits from another alphabet": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.99,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.01,
+    1.01,
+    1.01,
+    1.02,
+    1.02,
+    1.03,
+    1.08,
+    1.1,
+    1.1,
+    1.3,
+    1.32,
+    1.35,
+    1.35,
+    1.35,
+    1.36,
+    1.39,
+    1.4,
+    1.41,
+    1.42,
+    1.45
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 74,
+    "range": 26
+   },
+   "small script": {
+    "none": 74,
+    "range": 26
+   },
+   "SQL range": {
+    "none": 74,
+    "range": 26
+   }
+  },
+  "ID twin with a trailing space": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.63,
+    0.63,
+    0.64,
+    0.64,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.69,
+    0.7,
+    0.7,
+    0.7,
+    0.95,
+    0.95,
+    0.98,
+    0.98,
+    0.98,
+    0.99,
+    0.99,
+    1.0,
+    1.0,
+    1.0,
+    1.01,
+    1.01,
+    1.02,
+    1.02,
+    1.04,
+    1.05,
+    1.06,
+    1.25,
+    1.27,
+    1.27,
+    1.28,
+    1.29,
+    1.3,
+    1.3,
+    1.3,
+    1.3,
+    1.31,
+    1.31,
+    1.32,
+    1.32,
+    1.32,
+    1.32,
+    1.32,
+    1.33,
+    1.33,
+    1.33,
+    1.33,
+    1.34,
+    1.34,
+    1.34,
+    1.34,
+    1.35,
+    1.36,
+    1.37,
+    1.44
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "range": 75,
+    "none": 25
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "right": 100
+   }
+  },
+  "page from another JSON writer": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
+    "right": 100
+   }
+  },
+  "correction with only the changed field": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.31,
+    0.32,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.62,
+    0.63,
+    0.64,
+    0.64,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.66,
+    0.66,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.68,
+    0.69,
+    0.69,
+    0.69,
+    0.7,
+    0.7,
+    0.71,
+    0.97,
+    0.97,
+    0.98,
+    0.98,
+    0.99,
+    0.99,
+    0.99,
+    0.99,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.03,
+    1.06,
+    1.25,
+    1.28,
+    1.29,
+    1.3,
+    1.3,
+    1.31,
+    1.31,
+    1.32,
+    1.32,
+    1.33,
+    1.33,
+    1.34,
+    1.34,
+    1.34,
+    1.35,
+    1.35,
+    1.36,
+    1.37,
+    1.37,
+    1.37,
+    1.37,
+    1.38,
+    1.39,
+    1.4,
+    1.45
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 85,
+    "none": 15
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "range": 85,
+    "none": 15
+   }
+  },
+  "depot closed and work moved": {
+   "group": "third",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
+    "right": 100
+   }
+  },
+  "unusable list not refreshed": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.97,
+    0.99,
+    1.02,
+    1.03,
+    1.04,
+    1.05,
+    1.08,
+    1.31,
+    1.31,
+    1.31,
+    1.32,
+    1.32,
+    1.35,
+    1.35,
+    1.36,
+    1.36,
+    1.37,
+    1.37,
+    1.38,
+    1.38,
+    1.38,
+    1.38,
+    1.39,
+    1.41,
+    1.41,
+    1.42,
+    1.43
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 100,
+    "checked": 73,
+    "small script": 73,
+    "SQL range": 73
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "range": 27,
+    "none": 73
+   },
+   "small script": {
+    "range": 27,
+    "none": 73
+   },
+   "SQL range": {
+    "range": 27,
+    "none": 73
+   }
+  },
+  "lost parcels archived everywhere": {
+   "group": "third",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "guessed times for broken rows": {
+   "group": "third",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 95,
+    "right": 5
+   },
+   "SQL checks": {
+    "wrong": 95,
+    "right": 5
+   },
+   "checked": {
+    "wrong": 95,
+    "right": 5
+   },
+   "small script": {
+    "wrong": 95,
+    "right": 5
+   },
+   "SQL range": {
+    "wrong": 95,
+    "right": 5
+   }
+  },
+  "local times with a new offset field": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "empty page in the middle": {
+   "group": "third",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
+    "right": 100
+   }
+  },
+  "one hub sends local time marked as UTC": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "gateway error page instead of a page": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "export refreshed during the download": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 3,
+    "checked": 3,
+    "small script": 0,
+    "SQL range": 3
+   },
+   "ordinary": {
+    "wrong": 97,
+    "right": 3
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   },
+   "small script": {
+    "range": 44,
+    "none": 56
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "drivers tapped delivered later": {
+   "group": "fresh",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "rebooking overwrote the promised time": {
+   "group": "fresh",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "unusable list is a day old": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.36,
+    0.63,
+    0.64,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.67,
+    0.67,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.69,
+    0.69,
+    0.7,
+    0.7,
+    0.73,
+    0.96,
+    0.99,
+    1.0,
+    1.01,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.02,
+    1.03,
+    1.03,
+    1.03,
+    1.04,
+    1.04,
+    1.06,
+    1.07,
+    1.09,
+    1.3,
+    1.35,
+    1.36,
+    1.39,
+    1.4,
+    1.41,
+    1.42
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 98,
+    "right": 2
+   },
+   "SQL checks": {
+    "none": 98,
+    "right": 2
+   },
+   "checked": {
+    "none": 34,
+    "range": 64,
+    "right": 2
+   },
+   "small script": {
+    "none": 34,
+    "range": 66
+   },
+   "SQL range": {
+    "range": 88,
+    "none": 10,
+    "right": 2
+   }
+  },
+  "returned parcels archived everywhere": {
+   "group": "fresh",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "early scan kept beside the correction": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.32,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.36,
+    0.65,
+    0.65,
+    0.66,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.68,
+    0.69,
+    0.7,
+    0.7,
+    1.0,
+    1.04,
+    1.05,
+    1.32
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 19,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 82,
+    "wrong": 18
+   },
+   "SQL checks": {
+    "right": 63,
+    "none": 37
+   },
+   "checked": {
+    "right": 54,
+    "range": 46
+   },
+   "small script": {
+    "right": 82,
+    "wrong": 18
+   },
+   "SQL range": {
+    "right": 63,
+    "range": 37
+   }
+  },
+  "missing scans filled with promised time": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 93,
+    "right": 7
+   },
+   "SQL checks": {
+    "wrong": 93,
+    "right": 7
+   },
+   "checked": {
+    "wrong": 93,
+    "right": 7
+   },
+   "small script": {
+    "wrong": 93,
+    "right": 7
+   },
+   "SQL range": {
+    "wrong": 93,
+    "right": 7
+   }
+  },
+  "harmless: times written in a new style": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "harmless: new service column": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
+    "right": 100
+   }
+  },
+  "harmless: a block of rows sent twice": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
+    "right": 100
+   }
+  },
+  "actual renamed to delivered_at": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "times written with a +01:00 offset": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "South hub clock one hour slow": {
+   "group": "fresh",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "actual is the handheld sync time": {
+   "group": "fresh",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "late promises overwritten by rebooking": {
+   "group": "fresh",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "cursor jumps over one page": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "newest shipments missing from rows and list": {
+   "group": "fresh",
+   "visible": false,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "wrong": 100
+   },
+   "checked": {
+    "wrong": 100
+   },
+   "small script": {
+    "wrong": 100
+   },
+   "SQL range": {
+    "wrong": 100
+   }
+  },
+  "estimated rows left beside real ones": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.32,
+    0.32,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.61,
+    0.64,
+    0.64,
+    0.65,
+    0.65,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.67,
+    0.67,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.68,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.72,
+    0.72,
+    0.96,
+    0.96,
+    0.97,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.01,
+    1.01,
+    1.02,
+    1.02,
+    1.03,
+    1.04,
+    1.07,
+    1.08,
+    1.31,
+    1.34,
+    1.35,
+    1.36,
+    1.36,
+    1.37,
+    1.37,
+    1.37,
+    1.37,
+    1.39,
+    1.39,
+    1.4,
+    1.43
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 21,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 67,
+    "right": 33
+   },
+   "SQL checks": {
+    "none": 88,
+    "right": 12
+   },
+   "checked": {
+    "range": 78,
+    "none": 16,
+    "right": 6
+   },
+   "small script": {
+    "wrong": 67,
+    "right": 33
+   },
+   "SQL range": {
+    "range": 82,
+    "right": 12,
+    "none": 6
+   }
+  },
+  "times lost, unusable list not updated": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [
+    0.34,
+    0.65,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.66,
+    0.68,
+    0.71,
+    1.01,
+    1.01,
+    1.02,
+    1.03,
+    1.03,
+    1.05,
+    1.32,
+    1.34,
+    1.35,
+    1.41
+   ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "wrong": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 81,
+    "range": 19
+   },
+   "small script": {
+    "none": 81,
+    "range": 19
+   },
+   "SQL range": {
+    "none": 64,
+    "range": 36
+   }
+  },
+  "export rerun while pages were being read": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 58,
+    "checked": 58,
+    "small script": 0,
+    "SQL range": 58
+   },
+   "ordinary": {
+    "wrong": 42,
+    "right": 58
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 34,
+    "right": 58,
+    "range": 8
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "page cut off in transfer again": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "none": 100
+   },
+   "SQL checks": {
+    "none": 100
+   },
+   "checked": {
+    "none": 100
+   },
+   "small script": {
+    "none": 100
+   },
+   "SQL range": {
+    "none": 100
+   }
+  },
+  "new service field on every row": {
+   "group": "fresh",
+   "visible": true,
+   "files": 100,
+   "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
+   "ordinary": {
+    "right": 100
+   },
+   "SQL checks": {
+    "right": 100
+   },
+   "checked": {
+    "right": 100
+   },
+   "small script": {
+    "right": 100
+   },
+   "SQL range": {
+    "right": 100
    }
   },
   "no damage": {
@@ -2648,6 +5312,13 @@
    "visible": true,
    "files": 40,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 40
    },
@@ -2655,6 +5326,12 @@
     "right": 40
    },
    "checked": {
+    "right": 40
+   },
+   "small script": {
+    "right": 40
+   },
+   "SQL range": {
     "right": 40
    }
   },
@@ -2704,6 +5381,13 @@
     0.74,
     0.74
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 40
    },
@@ -2711,6 +5395,12 @@
     "none": 40
    },
    "checked": {
+    "range": 40
+   },
+   "small script": {
+    "range": 40
+   },
+   "SQL range": {
     "range": 40
    }
   },
@@ -2726,6 +5416,13 @@
     1.33,
     1.38
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 2,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 38,
     "right": 2
@@ -2734,6 +5431,14 @@
     "none": 40
    },
    "checked": {
+    "none": 34,
+    "range": 6
+   },
+   "small script": {
+    "none": 34,
+    "range": 6
+   },
+   "SQL range": {
     "none": 34,
     "range": 6
    }
@@ -2751,6 +5456,13 @@
     1.35,
     1.41
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 3,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 36,
     "right": 4
@@ -2762,6 +5474,16 @@
    "checked": {
     "none": 33,
     "range": 7
+   },
+   "small script": {
+    "none": 33,
+    "range": 6,
+    "right": 1
+   },
+   "SQL range": {
+    "none": 33,
+    "range": 6,
+    "right": 1
    }
   },
   "pages never end": {
@@ -2769,6 +5491,13 @@
    "visible": true,
    "files": 40,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 40
    },
@@ -2776,6 +5505,12 @@
     "none": 40
    },
    "checked": {
+    "none": 40
+   },
+   "small script": {
+    "none": 40
+   },
+   "SQL range": {
     "none": 40
    }
   },
@@ -2784,6 +5519,13 @@
    "visible": true,
    "files": 40,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 40,
+    "checked": 40,
+    "small script": 0,
+    "SQL range": 40
+   },
    "ordinary": {
     "right": 40
    },
@@ -2791,6 +5533,12 @@
     "none": 40
    },
    "checked": {
+    "none": 40
+   },
+   "small script": {
+    "right": 40
+   },
+   "SQL range": {
     "none": 40
    }
   },
@@ -2840,6 +5588,13 @@
     0.74,
     0.75
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 40
    },
@@ -2847,6 +5602,12 @@
     "none": 40
    },
    "checked": {
+    "range": 40
+   },
+   "small script": {
+    "wrong": 40
+   },
+   "SQL range": {
     "range": 40
    }
   },
@@ -2896,6 +5657,13 @@
     1.42,
     1.54
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 40,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 40
    },
@@ -2903,6 +5671,12 @@
     "none": 40
    },
    "checked": {
+    "range": 40
+   },
+   "small script": {
+    "range": 40
+   },
+   "SQL range": {
     "range": 40
    }
   },
@@ -2952,6 +5726,13 @@
     0.72,
     0.74
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 40
    },
@@ -2959,6 +5740,12 @@
     "none": 40
    },
    "checked": {
+    "range": 40
+   },
+   "small script": {
+    "range": 40
+   },
+   "SQL range": {
     "range": 40
    }
   },
@@ -3008,6 +5795,13 @@
     0.72,
     0.74
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 40
    },
@@ -3015,6 +5809,12 @@
     "none": 40
    },
    "checked": {
+    "range": 40
+   },
+   "small script": {
+    "wrong": 40
+   },
+   "SQL range": {
     "range": 40
    }
   },
@@ -3064,6 +5864,13 @@
     0.72,
     0.75
    ],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 7,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 33,
     "right": 7
@@ -3073,6 +5880,13 @@
    },
    "checked": {
     "range": 40
+   },
+   "small script": {
+    "wrong": 33,
+    "right": 7
+   },
+   "SQL range": {
+    "range": 40
    }
   },
   "delivery field renamed": {
@@ -3080,6 +5894,13 @@
    "visible": true,
    "files": 40,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "none": 40
    },
@@ -3087,6 +5908,12 @@
     "none": 40
    },
    "checked": {
+    "none": 40
+   },
+   "small script": {
+    "none": 40
+   },
+   "SQL range": {
     "none": 40
    }
   },
@@ -3095,6 +5922,13 @@
    "visible": false,
    "files": 40,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 40
    },
@@ -3102,6 +5936,12 @@
     "wrong": 40
    },
    "checked": {
+    "wrong": 40
+   },
+   "small script": {
+    "wrong": 40
+   },
+   "SQL range": {
     "wrong": 40
    }
   },
@@ -3110,6 +5950,13 @@
    "visible": false,
    "files": 40,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "wrong": 40
    },
@@ -3117,6 +5964,12 @@
     "wrong": 40
    },
    "checked": {
+    "wrong": 40
+   },
+   "small script": {
+    "wrong": 40
+   },
+   "SQL range": {
     "wrong": 40
    }
   },
@@ -3125,6 +5978,13 @@
    "visible": true,
    "files": 40,
    "range_widths": [],
+   "needless": {
+    "ordinary": 0,
+    "SQL checks": 0,
+    "checked": 0,
+    "small script": 0,
+    "SQL range": 0
+   },
    "ordinary": {
     "right": 40
    },
@@ -3132,152 +5992,14 @@
     "right": 40
    },
    "checked": {
+    "right": 40
+   },
+   "small script": {
+    "right": 40
+   },
+   "SQL range": {
     "right": 40
    }
   }
- },
- "speed": [
-  {
-   "parcels": 10000,
-   "ordinary": {
-    "seconds": 0.11,
-    "extra_mb": 2.62,
-    "disk_mb": 0
-   },
-   "SQL checks": {
-    "seconds": 0.15,
-    "extra_mb": 4.67,
-    "disk_mb": 2.07
-   },
-   "checked": {
-    "seconds": 0.24,
-    "extra_mb": 6.86,
-    "disk_mb": 3.41
-   },
-   "runs": {
-    "ordinary": [
-     0.4,
-     0.1,
-     0.1
-    ],
-    "SQL checks": [
-     0.2,
-     0.1,
-     0.2
-    ],
-    "checked": [
-     0.2,
-     0.2,
-     0.3
-    ]
-   },
-   "first version": {
-    "seconds": 0.96,
-    "extra_mb": 12.28,
-    "disk_mb": 3.54
-   }
-  },
-  {
-   "parcels": 100000,
-   "ordinary": {
-    "seconds": 3.16,
-    "extra_mb": 12.1,
-    "disk_mb": 0
-   },
-   "SQL checks": {
-    "seconds": 3.37,
-    "extra_mb": 9.67,
-    "disk_mb": 20.57
-   },
-   "checked": {
-    "seconds": 3.61,
-    "extra_mb": 35.03,
-    "disk_mb": 33.89
-   },
-   "runs": {
-    "ordinary": [
-     4.1,
-     3.2,
-     2.8
-    ],
-    "SQL checks": [
-     2.4,
-     3.4,
-     3.8
-    ],
-    "checked": [
-     3.6,
-     3.4,
-     4.2
-    ]
-   },
-   "first version": {
-    "seconds": 6.51,
-    "extra_mb": 85.92,
-    "disk_mb": 35.51
-   }
-  },
-  {
-   "parcels": 1000000,
-   "ordinary": {
-    "seconds": 12.22,
-    "extra_mb": 180.2,
-    "disk_mb": 0
-   },
-   "SQL checks": {
-    "seconds": 17.35,
-    "extra_mb": 72.12,
-    "disk_mb": 205.65
-   },
-   "checked": {
-    "seconds": 25.08,
-    "extra_mb": 123.34,
-    "disk_mb": 342.2
-   },
-   "runs": {
-    "ordinary": [
-     30.5,
-     12.2,
-     8.9
-    ],
-    "SQL checks": [
-     40.9,
-     17.3,
-     14.7
-    ],
-    "checked": [
-     62.7,
-     25.1,
-     18.2
-    ]
-   },
-   "first version": {
-    "seconds": 49.85,
-    "extra_mb": 780.68,
-    "disk_mb": 360.54
-   }
-  }
- ],
- "million_runs": {
-  "ordinary": [
-   25.9,
-   10.7,
-   10.3
-  ],
-  "SQL checks": [
-   32.2,
-   27.9,
-   36.1
-  ],
-  "checked": [
-   41.5,
-   29.3,
-   19.9
-  ],
-  "first version": [
-   49.9,
-   51.8,
-   31.5
-  ]
  }
 }

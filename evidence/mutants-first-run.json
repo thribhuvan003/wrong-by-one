@@ -1,0 +1,1035 @@
+{
+ "possible": 217,
+ "tried": 150,
+ "noticed": 129,
+ "survived": [
+  {
+   "file": "importer.py",
+   "line": 133,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 192,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 138,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 246,
+   "change": "SQL AND to OR at 54",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 16,
+   "change": "2000000 to 2000001",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 265,
+   "change": "Or to And",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 265,
+   "change": "Or to And",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 212,
+   "change": "SQL > to >= at 248",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 137,
+   "change": "6 to 7",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 183,
+   "change": "GtE to Gt",
+   "outcome": "survived"
+  },
+  {
+   "file": "report.py",
+   "line": 89,
+   "change": "1 to 2",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 270,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 114,
+   "change": "Or to And",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 249,
+   "change": "SQL AND to OR at 60",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 249,
+   "change": "SQL AND to OR at 40",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 251,
+   "change": "0 to 1",
+   "outcome": "survived"
+  },
+  {
+   "file": "report.py",
+   "line": 8,
+   "change": "1000 to 1001",
+   "outcome": "survived"
+  },
+  {
+   "file": "report.py",
+   "line": 60,
+   "change": "SQL AND to OR at 104",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 204,
+   "change": "GtE to Gt",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 194,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "report.py",
+   "line": 67,
+   "change": "SQL AND to OR at 46",
+   "outcome": "survived"
+  }
+ ],
+ "all": [
+  {
+   "file": "importer.py",
+   "line": 252,
+   "change": "1 to 2",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 234,
+   "change": "SQL AND to OR at 109",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 126,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 224,
+   "change": "SQL AND to OR at 230",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 51,
+   "change": "Or to And",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 25,
+   "change": "Eq to NotEq",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 53,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 133,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 192,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "report.py",
+   "line": 110,
+   "change": "100 to 101",
+   "outcome": "caught"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL IN ( to NOT IN ( at 2008",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 138,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 246,
+   "change": "SQL AND to OR at 54",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 227,
+   "change": "SQL AND to OR at 155",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 230,
+   "change": "SQL AND to OR at 190",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 16,
+   "change": "2000000 to 2000001",
+   "outcome": "survived"
+  },
+  {
+   "file": "repair.py",
+   "line": 21,
+   "change": "NotEq to Eq",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 145,
+   "change": "In to NotIn",
+   "outcome": "caught"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL NOT EXISTS to EXISTS at 2109",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 9,
+   "change": "5 to 6",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 71,
+   "change": "Or to And",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 29,
+   "change": "SQL AND to OR at 39",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 265,
+   "change": "Or to And",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 169,
+   "change": "Or to And",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 241,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 30,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 31,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 169,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 115,
+   "change": "SQL AND to OR at 54",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 227,
+   "change": "SQL NOT EXISTS to EXISTS at 160",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 26,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 19,
+   "change": "And to Or",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 52,
+   "change": "Or to And",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 70,
+   "change": "Lt to LtE",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 189,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 59,
+   "change": "NotEq to Eq",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 249,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 126,
+   "change": "And to Or",
+   "outcome": "caught"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL NOT EXISTS to EXISTS at 416",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 248,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 222,
+   "change": "SQL IN ( to NOT IN ( at 51",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 185,
+   "change": "Is to IsNot",
+   "outcome": "caught"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL NOT EXISTS to EXISTS at 980",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 49,
+   "change": "NotIn to In",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 276,
+   "change": "SQL AND to OR at 151",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 51,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 17,
+   "change": "1 to 2",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 114,
+   "change": "NotIn to In",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 253,
+   "change": "In to NotIn",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 62,
+   "change": "And to Or",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 183,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 256,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 219,
+   "change": "SQL != to = at 220",
+   "outcome": "caught"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL NOT EXISTS to EXISTS at 17",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 139,
+   "change": "NotIn to In",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 29,
+   "change": "SQL IN ( to NOT IN ( at 50",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 26,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 53,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 265,
+   "change": "Or to And",
+   "outcome": "survived"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL NOT EXISTS to EXISTS at 1056",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 88,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 127,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 244,
+   "change": "LtE to Lt",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 25,
+   "change": "Lt to LtE",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 284,
+   "change": "SQL AND to OR at 46",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 48,
+   "change": "Eq to NotEq",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 52,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 21,
+   "change": "NotEq to Eq",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 19,
+   "change": "Or to And",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 227,
+   "change": "SQL AND to OR at 216",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 212,
+   "change": "SQL > to >= at 248",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 212,
+   "change": "SQL AND to OR at 560",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 25,
+   "change": "And to Or",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 219,
+   "change": "SQL > to >= at 271",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 12,
+   "change": "SQL AND to OR at 48",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 137,
+   "change": "6 to 7",
+   "outcome": "survived"
+  },
+  {
+   "file": "report.py",
+   "line": 126,
+   "change": "IsNot to Is",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 183,
+   "change": "GtE to Gt",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 222,
+   "change": "SQL AND to OR at 162",
+   "outcome": "caught"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL NOT EXISTS to EXISTS at 770",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 89,
+   "change": "1 to 2",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 270,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 114,
+   "change": "Or to And",
+   "outcome": "survived"
+  },
+  {
+   "file": "repair.py",
+   "line": 57,
+   "change": "NotEq to Eq",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 222,
+   "change": "SQL AND to OR at 91",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 60,
+   "change": "SQL AND to OR at 70",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 122,
+   "change": "Eq to NotEq",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 249,
+   "change": "SQL AND to OR at 60",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 233,
+   "change": "SQL IN ( to NOT IN ( at 56",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 31,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 30,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 258,
+   "change": "Or to And",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 285,
+   "change": "NotEq to Eq",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 28,
+   "change": "Gt to GtE",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 249,
+   "change": "SQL AND to OR at 40",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 230,
+   "change": "SQL AND to OR at 177",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 183,
+   "change": "GtE to Gt",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 122,
+   "change": "Eq to NotEq",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 212,
+   "change": "SQL AND to OR at 341",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 117,
+   "change": "Is to IsNot",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 233,
+   "change": "SQL AND to OR at 40",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 65,
+   "change": "SQL AND to OR at 86",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 49,
+   "change": "Or to And",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 25,
+   "change": "LtE to Lt",
+   "outcome": "caught"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL NOT EXISTS to EXISTS at 1312",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 130,
+   "change": "NotEq to Eq",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 25,
+   "change": "Or to And",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 54,
+   "change": "Eq to NotEq",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 55,
+   "change": "Is to IsNot",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 251,
+   "change": "0 to 1",
+   "outcome": "survived"
+  },
+  {
+   "file": "store.py",
+   "line": 48,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 180,
+   "change": "And to Or",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 8,
+   "change": "1000 to 1001",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 234,
+   "change": "SQL AND to OR at 135",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 105,
+   "change": "1000 to 1001",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 60,
+   "change": "SQL AND to OR at 104",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 169,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 212,
+   "change": "SQL AND to OR at 385",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 125,
+   "change": "Is to IsNot",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 25,
+   "change": "Or to And",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 247,
+   "change": "In to NotIn",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 169,
+   "change": "GtE to Gt",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 62,
+   "change": "Eq to NotEq",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 204,
+   "change": "GtE to Gt",
+   "outcome": "survived"
+  },
+  {
+   "file": "report.py",
+   "line": 105,
+   "change": "10 to 11",
+   "outcome": "caught"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL NOT EXISTS to EXISTS at 327",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 194,
+   "change": "Gt to GtE",
+   "outcome": "survived"
+  },
+  {
+   "file": "importer.py",
+   "line": 137,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 183,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 224,
+   "change": "SQL AND to OR at 168",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 230,
+   "change": "SQL AND to OR at 249",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 126,
+   "change": "IsNot to Is",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 212,
+   "change": "SQL > to >= at 403",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 255,
+   "change": "In to NotIn",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 222,
+   "change": "SQL AND to OR at 42",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 180,
+   "change": "1 to 2",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 55,
+   "change": "Is to IsNot",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 99,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 276,
+   "change": "SQL AND to OR at 172",
+   "outcome": "caught"
+  },
+  {
+   "file": "store.py",
+   "line": 8,
+   "change": "SQL IN ( to NOT IN ( at 1631",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 101,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 74,
+   "change": "SQL AND to OR at 75",
+   "outcome": "caught"
+  },
+  {
+   "file": "repair.py",
+   "line": 51,
+   "change": "not dropped",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 243,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 67,
+   "change": "0 to 1",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 212,
+   "change": "SQL AND to OR at 525",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 16,
+   "change": "SQL AND to OR at 45",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 122,
+   "change": "1 to 2",
+   "outcome": "caught"
+  },
+  {
+   "file": "importer.py",
+   "line": 244,
+   "change": "100 to 101",
+   "outcome": "caught"
+  },
+  {
+   "file": "report.py",
+   "line": 67,
+   "change": "SQL AND to OR at 46",
+   "outcome": "survived"
+  }
+ ]
+}

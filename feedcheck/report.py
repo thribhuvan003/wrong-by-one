@@ -7,6 +7,7 @@ from .store import connect
 
 ROWS_SHOWN = 1_000  # the counts always cover every shipment
 NAMES_SHOWN = 5
+LEFT_OUT_PERCENT = 5  # above this share of the carrier's list, the reader is told how many parcels the carrier took out
 ON_TIME = "delivered_at <= promised_at"
 THAT_DAY = "promised_at >= :start_utc AND promised_at < :end_utc"
 SQL = f"""SELECT hub, count(*) AS denominator, sum({ON_TIME}) AS numerator
@@ -68,7 +69,7 @@ def report(path, source, day, revision=None):
         return {
             **_result(groups, doubt), "revision": run["revision"], "exported_at": run["exported_at"], "day": str(day),
             "older_export": run["exported_at"] < newest["exported_at"],
-            "warning": " ".join([*([f"A later copy of {wanted} was blocked. {problem['message']}"] if problem else []), *_new_in(db, run["id"])]) or None,
+            "warning": " ".join([*([f"A later copy of {wanted} was blocked. {problem['message']}"] if problem else []), *_new_in(db, run["id"]), *_left_out(db, run["id"])]) or None,
             "groups": groups, "rows": rows, "raw_refs": [r["ref"] for r in rows], "eligible": [r["shipment_id"] for r in rows],
             "on_time": [r["shipment_id"] for r in rows if r["on_time"]], "change": _change(db, run, parameters),
             "excluded": [dict(r) for r in db.execute("SELECT shipment_id, ref, issue, original_json FROM raw_row"
@@ -88,6 +89,13 @@ def _new_in(db, run_id):
             more = rows[0]["total"] - len(rows)
             yield (f"New {kind}{'s' if len(rows) > 1 else ''} in this file, {use}: {', '.join(repr(r['name'][:40]) for r in rows)}"
                    + (f" and {more} more." if more else "."))
+
+
+def _left_out(db, run_id):
+    """Parcels the carrier itself calls unusable are not counted. That is agreed, but it could also hide late ones."""
+    listed, unusable = db.execute("SELECT count(*), sum(unusable) FROM listed WHERE run_id = ?", (run_id,)).fetchone()
+    if unusable and unusable > NAMES_SHOWN and 100 * unusable > LEFT_OUT_PERCENT * listed:  # the page names a handful anyway
+        yield f"The carrier called {unusable} of its {listed} listed parcels unusable. They are left out, which can hide late ones."
 
 
 def _result(groups, doubt):

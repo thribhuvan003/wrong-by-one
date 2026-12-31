@@ -1,13 +1,14 @@
-"""Damage many made-up files and compare what three reports show. python -m evaluation.benchmark [all|accuracy|second|speed] [output.json]
+"""Damage many made-up files and compare what the reports show. python -m evaluation.benchmark [all|accuracy|third|speed] [output.json]
 
 The right answer is fixed when a file is generated, before it is damaged, and never comes from any of the reports.
-`unseen_damage.py`, `unseen_damage_2.py` and `sql_checks.py` were written by authors who had not seen this program. See contract.md.
+`unseen_damage*.py` and `sql_checks.py` were written by authors who had not seen this program. See contract.md.
 """
 import ctypes
 import json
 import logging
 import os
 import random
+import sqlite3
 import statistics
 import subprocess
 import sys
@@ -19,8 +20,10 @@ from contextlib import closing
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from evaluation import unseen_damage, unseen_damage_2
+from evaluation import unseen_damage, unseen_damage_2, unseen_damage_3, unseen_damage_4, unseen_damage_5, unseen_damage_6
+from evaluation.small_script import small_report
 from evaluation.sql_checks import sql_checked_report
+from evaluation.sql_range import sql_range_report
 from feedcheck.importer import run_import
 from feedcheck.plain import plain_report
 from feedcheck.report import report
@@ -31,7 +34,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DAY, EXPORTED = datetime(2026, 12, 15), "2026-12-17T00:00:00Z"
 FILES_PER_DAMAGE, FILES_PER_UNSEEN, TYPOS = 40, 100, 400
 METHODS = ("ordinary", "SQL checks", "checked")
-UNSEEN = {"unseen": unseen_damage.FAULTS, "second": unseen_damage_2.FAULTS}  # the second set was written after the first had been used
+ALL = (*METHODS, "small script", "SQL range")  # added later: 40 lines, and the strict checks with a range
+TIMED = ALL[:4]
+# Each set was written after the one before it had been used. The last two have two authors each, who did not see each other's work.
+UNSEEN = {"unseen": unseen_damage.FAULTS, "second": unseen_damage_2.FAULTS, "third": unseen_damage_3.FAULTS | unseen_damage_4.FAULTS,
+          "fresh": unseen_damage_5.FAULTS | unseen_damage_6.FAULTS}
 
 
 def stamp(moment):
@@ -181,7 +188,15 @@ def checked(files, path):
     return (result["numerator"], result["denominator"]) if result["status"] == "answer" else None
 
 
-REPORTS = dict(zip(METHODS, (ordinary, sql_checks, checked)))
+def sql_range(files, path):
+    return sql_range_report(source(*files), "S1", "2026-12-15", path)
+
+
+def small_script(files, path):
+    return small_report(source(*files, ImpatientSource), "S1", "2026-12-15")
+
+
+REPORTS = dict(zip(ALL, (ordinary, sql_checks, checked, small_script, sql_range)))
 
 
 def outcome(method, files, truth, folder):
@@ -202,9 +217,11 @@ def outcome(method, files, truth, folder):
 
 
 def try_damage(folder, group, name):
-    """Counts of right, range (the true rate is inside it), none and wrong for each report."""
+    """Counts of right, range (the true rate is inside it), none and wrong for each report.
+
+    `needless` counts the files a report refused although simply counting the rows would have given the right answer."""
     logging.disable()
-    widths, counts, total = [], {m: Counter() for m in METHODS}, FILES_PER_UNSEEN if group in UNSEEN else TYPOS if group == "random" else FILES_PER_DAMAGE
+    widths, counts, needless, total = [], {m: Counter() for m in ALL}, Counter(), FILES_PER_UNSEEN if group in UNSEEN else TYPOS if group == "random" else FILES_PER_DAMAGE
     for seed in range(total):
         rng = random.Random(f"{name}/{seed}")
         ids, unusable, pages, truth = generate(rng, 400 if group in UNSEEN else 200)
@@ -214,19 +231,21 @@ def try_damage(folder, group, name):
             pages = typo(rng, pages)
         else:
             DAMAGE[name][0](rng, ids, pages)
-        for method in METHODS:
+        for method in ALL:
             result, width = outcome(method, (ids, unusable, pages), truth, folder)
+            plain = result if method == "ordinary" else plain
             counts[method][result] += 1
-            widths += [round(width, 2)] if width is not None else []
+            needless[method] += result == "none" and plain == "right"
+            widths += [round(width, 2)] if width is not None and method == "checked" else []
     visible = UNSEEN[group][name][1] if group in UNSEEN else group != "undetectable"
-    return {"group": group, "visible": visible, "files": total, "range_widths": sorted(widths), **{m: dict(c) for m, c in counts.items()}}
+    return {"group": group, "visible": visible, "files": total, "range_widths": sorted(widths), "needless": dict(needless), **{m: dict(c) for m, c in counts.items()}}
 
 
 def accuracy(folder, only=None):
     jobs = [("random", "one random character changed"), *((group, name) for group, faults in UNSEEN.items() for name in faults),
             *((group, name) for name, (_, group) in DAMAGE.items())]
     jobs = [job for job in jobs if only in (None, job[0])]
-    with ProcessPoolExecutor(5) as pool:
+    with ProcessPoolExecutor(4) as pool:
         rows = pool.map(try_damage, [folder] * len(jobs), *zip(*jobs))
         return {name: row for (_, name), row in zip(jobs, rows)}
 
@@ -262,13 +281,13 @@ def one_speed_run(method, folder):
     global source
     source, large, path = lambda *_: large, Folder(folder), Path(folder) / f"{method}.db"
     path.unlink(missing_ok=True)  # left behind if an earlier run was stopped
-    before, start = peak_mb(), time.perf_counter()
+    before, start, cpu = peak_mb(), time.perf_counter(), time.process_time()
     shown = REPORTS[method](((), (), ()), path)
-    took = time.perf_counter() - start
+    took, busy = time.perf_counter() - start, time.process_time() - cpu
     assert list(shown) == json.loads((Path(folder) / "truth").read_text("utf-8"))
     disk = path.stat().st_size / 2 ** 20 if path.exists() else 0
     path.unlink(missing_ok=True)
-    print(json.dumps({"seconds": took, "extra_mb": peak_mb() - before, "disk_mb": disk}))
+    print(json.dumps({"seconds": took, "cpu": busy, "extra_mb": peak_mb() - before, "peak_mb": peak_mb(), "disk_mb": disk}))
 
 
 def peak_mb():
@@ -282,25 +301,27 @@ def peak_mb():
     return counters.peak / 2 ** 20
 
 
-def speed(sizes=(10_000, 100_000, 1_000_000), repeats=3):
-    table = []
+def speed(sizes=(10_000, 100_000, 1_000_000), repeats=5):
+    """The reports take turns in a shuffled order, so a slow minute on the computer does not fall on one of them. Every run is kept."""
+    table, order = [], random.Random("turns")
     for shipments in sizes:
         with tempfile.TemporaryDirectory(dir=ROOT / "var" / "tmp") as folder:
             subprocess.run([sys.executable, "-B", "-m", "evaluation.benchmark", "--write", folder, str(shipments)], cwd=ROOT, check=True)
-            row = {"parcels": shipments}
-            for method in METHODS:
-                runs = [json.loads(subprocess.run([sys.executable, "-B", "-m", "evaluation.benchmark", "--speed", method, folder],
-                                                  cwd=ROOT, check=True, capture_output=True, text=True).stdout) for _ in range(repeats)]
-                row[method] = {k: round(statistics.median(r[k] for r in runs), 2) for k in runs[0]}
+            row = {"parcels": shipments, **{method: [] for method in TIMED}}
+            for _ in range(repeats):
+                for method in order.sample(TIMED, len(TIMED)):
+                    run = json.loads(subprocess.run([sys.executable, "-B", "-m", "evaluation.benchmark", "--speed", method, folder],
+                                                    cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+                    row[method].append({k: round(v, 2) for k, v in run.items()})
             table.append(row)
-            print(row, flush=True)
+            print(shipments, {m: statistics.median(r["seconds"] for r in row[m]) for m in TIMED}, flush=True)
     return table
 
 
 def show(table):
-    print(f"{'right / range / none / WRONG':46}{'files':>6}" + "".join(f"{m:>22}" for m in METHODS))
+    print(f"{'right / range / none / WRONG':46}{'files':>6}" + "".join(f"{m:>22}" for m in ALL))
     for name, row in table.items():
-        cells = "".join(f"{' / '.join(str(row[m].get(k, 0)) for k in ('right', 'range', 'none', 'wrong')):>22}" for m in METHODS)
+        cells = "".join(f"{' / '.join(str(row[m].get(k, 0)) for k in ('right', 'range', 'none', 'wrong')):>22}" for m in ALL)
         print(f"{row['group'][:6]:7}{name[:36]:37}{'' if row['visible'] else '*':2}{row['files']:>6}{cells}")
     print("* nothing in the file or the lists could reveal this")
 
@@ -308,12 +329,13 @@ def show(table):
 def main(part="all", output=None):
     (ROOT / "var" / "tmp").mkdir(parents=True, exist_ok=True)
     result = json.loads(Path(output).read_text("utf-8")) if output and Path(output).exists() else {}
-    if part in ("all", "accuracy", "second"):
+    if part in ("all", "accuracy", "third"):
         with tempfile.TemporaryDirectory(dir=ROOT / "var" / "tmp") as folder:
-            result["accuracy"] = accuracy(folder, "second" if part == "second" else None)
+            result["accuracy"] = accuracy(folder, "third" if part == "third" else None)
         show(result["accuracy"])
     if part in ("all", "speed"):
         result["speed"] = speed()
+        result["speed on"] = {"python": sys.version.split()[0], "sqlite": sqlite3.sqlite_version, "date": time.strftime("%Y-%m-%d")}
     if output:
         Path(output).write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
 

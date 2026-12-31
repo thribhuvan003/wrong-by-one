@@ -113,6 +113,51 @@ class Range(Case):
         _, answer = self.read(lambda rows, listed: rows[0].update(actual="noon"), unusable=["P000"])
         self.assertEqual((answer["status"], answer["numerator"], answer["denominator"]), ("answer", 149, 199))
 
+    def test_two_versions_that_agree_on_the_outcome_give_the_exact_number(self):
+        """Both copies of P000 are on time and both copies of P199 are late, so it does not matter which copy is true."""
+        run, answer = self.read(lambda rows, _: rows.extend([{**rows[0], "actual": "2026-12-15T10:30:00Z"}, {**rows[199], "actual": "2026-12-15T15:00:00Z"}]))
+        self.assertEqual((answer["status"], answer["numerator"], answer["denominator"]), ("answer", 150, 200))
+
+    def test_two_versions_with_another_promise_stay_in_doubt(self):
+        _, answer = self.read(lambda rows, _: rows.append({**rows[0], "due": "2026-12-16T12:00:00Z"}))
+        self.assert_range(answer, (149, 200), (150, 200), ["P000"])
+
+    def test_other_ways_to_write_the_same_moment(self):
+        """The zone is written out, so nothing is guessed. P000 is on time only if +05:30 is understood, P199 is due the day before."""
+        def rewrite(rows, _):
+            for row in rows[1:199]:
+                row.update(due=DUE.replace("Z", ".000Z"), actual=row["actual"].replace("Z", "+00:00"))
+            rows[0].update(actual="2026-12-15T17:30:00+05:30")
+            rows[199].update(due="2026-12-15T00:30:00+01:00", actual="2026-12-15T01:30:00+01:00")
+            rows.append({**rows[1], "due": DUE})  # a repeat, written the usual way
+        _, answer = self.read(rewrite)
+        self.assertEqual((answer["status"], answer["numerator"], answer["denominator"]), ("answer", 150, 199))
+        self.assertEqual(answer["rows"][0]["delivered_at"], DUE)
+
+    def test_id_with_a_space_beside_its_twin_is_in_doubt(self):
+        """Found by the third set of unseen damage: `P000 ` was counted as one more parcel."""
+        def twin(rows, listed):
+            rows.append({**rows[0], "id": "P000 "})
+            listed.append("P000 ")
+        _, answer = self.read(twin)
+        self.assert_range(answer, (150, 201), (151, 201), ["P000 "])
+
+    def test_carrier_cannot_quietly_leave_out_its_late_parcels(self):
+        def garble(count):
+            return lambda rows, listed: [row.update(actual="noon") for row in rows[200 - count:]]
+        _, answer = self.read(garble(50), unusable=[p["id"] for p in PARCELS[150:]])
+        self.assertEqual(answer["display"], "100.0%")
+        self.assertIn("The carrier called 50 of its 200 listed parcels unusable", answer["warning"])
+        self.clear()
+        _, answer = self.read(garble(3), unusable=[p["id"] for p in PARCELS[197:]])
+        self.assertIsNone(answer["warning"])
+
+    def test_limits_themselves_are_allowed(self):
+        """A delivery at the very moment of the export, and one exactly 30 days late, are both believable."""
+        _, answer = self.read(lambda rows, listed: rows[199].update(actual="2026-12-16T00:00:00Z") or rows[198].update(
+            due="2026-11-15T12:00:00Z", actual="2026-12-15T12:00:00Z"))
+        self.assertEqual((answer["status"], answer["numerator"], answer["denominator"]), ("answer", 150, 199))
+
     def test_doubt_about_another_day_does_not_matter(self):
         run, answer = self.read(lambda rows, listed: rows[0].update(due="2026-12-14T12:00:00Z", actual="noon"))
         self.assertEqual((answer["status"], answer["numerator"], answer["denominator"]), ("answer", 149, 199))

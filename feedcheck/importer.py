@@ -1,11 +1,11 @@
 """Read one full export, keep the originals, and publish it only if it can be trusted.
 
-Rows are written page by page and compared inside SQLite, so memory does not grow with the file.
+Rows are written page by page and compared inside SQLite, so the whole file is never in memory at once.
 """
 import hashlib
 import json
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from .source import PageUnavailable
 from .store import get_run, now, to_json, transaction
@@ -16,9 +16,11 @@ DELIVERED_FIELDS = ("actual", "delivered_at")  # the original name and the only 
 MAX_PAGES, MAX_ROWS = 10_000, 2_000_000
 UNRESOLVED_PERCENT = 1  # up to this share of the carrier's list may be in doubt; the report then gives a range, not a number
 FAR_OFF = timedelta(days=30)
-# What the rate uses; copies of a row may differ in anything else. SQLite cannot read JSON nested very deeply: such copies stay in doubt.
-CORE = "CASE WHEN json_valid({0}.original_json, 2) THEN json_extract({0}.original_json, '$.id', '$.hub', '$.due', :delivered) END"
-UTC = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
+# What the rate uses. Copies of a row may differ in anything else, even in the delivery time if both are on time or both are late.
+# SQLite cannot read JSON nested very deeply: such copies stay in doubt.
+CORE = ("CASE WHEN json_valid({0}.original_json, 2) THEN json_extract({0}.original_json, '$.id', '$.hub') || unixepoch(json_extract({0}.original_json, '$.due'))"
+        " || (unixepoch(json_extract({0}.original_json, :delivered)) <= unixepoch(json_extract({0}.original_json, '$.due'))) END")
+MOMENT = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.0+)?(Z|[+-][0-9]{2}:[0-9]{2})")  # the zone must be written out
 
 
 class RowError(ValueError):
@@ -49,28 +51,29 @@ def _object(pairs):
 
 
 def parse_utc(text):
-    if not isinstance(text, str) or not UTC.fullmatch(text):
-        raise RowError(f"not a whole-second UTC time: {text!r}")
+    """The moment in UTC, always written the same way, so that text can be compared in SQL. A time without a zone is refused, not guessed."""
+    if not isinstance(text, str) or not MOMENT.fullmatch(text):
+        raise RowError(f"not a whole second with a time zone: {text!r}")
     try:
-        datetime.fromisoformat(text)
-    except ValueError as error:
+        return datetime.fromisoformat(text).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (ValueError, OverflowError) as error:
         raise RowError(f"not a real date and time: {text!r}") from error
-    return text
 
 
 def run_import(db, source, revision):
     """Import one export in a single transaction, so a crash leaves no half-finished run behind."""
     index = source.index(revision)
+    exported_at = parse_utc(index["exported_at"])
     try:
         with transaction(db):
-            repair = _approved_repair(db, index["exported_at"], source.docs(revision))
+            repair = _approved_repair(db, exported_at, source.docs(revision))
             field, parent = (repair["new"], repair["run_id"]) if repair else (DELIVERED_FIELDS[0], None)
             run_id = db.execute(
                 "INSERT INTO run (revision, exported_at, delivered_field, parent_id, at, state) VALUES (?,?,?,?,?,'reading')",
-                (revision, parse_utc(index["exported_at"]), field, parent, now())).lastrowid
+                (revision, exported_at, field, parent, now())).lastrowid
             try:
                 content = _keep_list(db, run_id, index)
-                drift = _read(db, source, revision, run_id, field, index["exported_at"], content)
+                drift = _read(db, source, revision, run_id, field, exported_at, content)
                 _compare(db, run_id, field)
                 _check_doubt(db, run_id, drift)
                 _check_same_as_reviewed(db, revision, run_id, parent)
@@ -184,6 +187,8 @@ def _check_row(item, field, exported_at):
         return shipment_id, None, None, None, "SCHEMA_DRIFT", _drift(None, item, field)["message"]
     if shipment_id is None:
         return None, None, None, None, "UNIDENTIFIABLE_ROW", "no usable shipment ID"
+    if shipment_id != shipment_id.strip():  # `P1 ` may be a second copy of `P1`
+        return shipment_id, None, None, None, "UNUSABLE", "spaces around the shipment ID"
     try:
         due = parse_utc(item["due"])
         if not isinstance(item["hub"], str) or not item["hub"].strip():

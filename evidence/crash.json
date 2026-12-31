@@ -1,12 +1,14 @@
 {
- "kills": 1000,
- "recovered": 1000,
+ "kills": 400,
+ "before the import finished": 255,
+ "file half changed": 222,
+ "recovered": 400,
+ "recovered of those before it finished": 255,
  "stages": {
-  "comparing with the list": 258,
-  "killed from outside": 500,
-  "storing the carrier's list": 63,
-  "reading pages": 175,
-  "judging": 4
- },
- "already finished": 301
+  "comparing with the list": 96,
+  "killed from outside": 200,
+  "storing the carrier's list": 27,
+  "reading pages": 75,
+  "judging": 2
+ }
 }

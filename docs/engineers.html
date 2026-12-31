@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrong by One: for engineers</title>
+<meta name="description" content="Break a delivery file and see the saved answers of the real program, its SQL, its test results and its limits.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
+<style>
+body{font-size:16px}
+h3{font-size:16px}
+p,li{max-width:44em}
+.lead{margin-top:12px;font-size:18px}
+.jump{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}.jump a{padding:9px 0}
+section{padding:34px 0 0}
+section>h2+p{margin:8px 0 18px}
+code,pre{font-family:var(--mono);font-size:.92em}
+pre{background:var(--panel);border:1px solid var(--line);padding:12px 14px;overflow-x:auto;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #a9ab9f;border-radius:4px;padding:8px 13px;min-height:44px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true],button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+
+/* Break the file */
+.bench{background:#fff;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:14px}
+.what{max-width:none;padding:14px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.two>div{padding:18px 22px}.two>div+div{border-left:1px solid var(--line)}
+#rows td:first-child,#proof td:last-child{font-family:var(--mono);font-size:14px}
+#rows td{transition:background .3s}
+.bad td{background:#fdecea}.seen td{background:#e6ebfb}
+.ids{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;list-style:none;padding:0}
+.ids .gone{color:var(--red);font-weight:700}
+.answer{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.answer strong{font:700 1.9rem/1.1 var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.answer:last-of-type{border:0;margin:0}
+.answer p{grid-column:1/-1;font-size:15px;overflow-wrap:anywhere}
+#repair{border-top:1px solid var(--line);padding:18px 22px}
+#repair>*+*{margin-top:12px}#proof>*+*{margin-top:12px}
+blockquote{border-left:3px solid var(--blue);padding-left:14px;max-width:44em}
+details{border-top:1px solid var(--line);padding:0 22px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details>:not(summary){margin-bottom:14px}
+.src{border:0;background:none;padding:4px 0;min-height:32px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font:inherit}
+
+/* The range */
+.slide{display:grid;grid-template-columns:auto minmax(0,1fr) 1.5em;gap:16px;align-items:center;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:ew-resize}
+.scale{position:relative;height:150px;margin:8px 0 0;border-bottom:1px solid var(--ink)}
+.scale>*{position:absolute;transition:left .3s,width .3s,opacity .2s}
+.scale span{font-size:14px;white-space:nowrap;font-weight:600}
+#truth{top:22px;bottom:0;border-left:2px dashed var(--ink)}
+#truth span{position:absolute;top:-24px;left:-2px}
+#dot{top:54px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red)}
+#dot-says,#span-says{margin-left:10px}#dot-says{top:28px;color:var(--red)}#span-says{top:86px;color:var(--blue)}
+#span{top:112px;height:14px;min-width:4px;background:var(--blue);border-radius:3px}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+#many{margin-top:10px;min-height:3em}
+
+/* Results */
+.bars{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:8px 14px;align-items:center;margin:12px 0 8px}
+.stack{display:flex;height:36px;font-size:15px;font-weight:600;line-height:36px}
+.stack i{flex:1 0 0;min-width:30px;font-style:normal;padding-left:6px;overflow:hidden;background:var(--green);color:#fff}
+.stack .range{background:#a9cdb5;color:var(--ink)}.stack .none{background:#e2e3da;color:var(--ink)}.stack .wrong{background:var(--red);padding-left:3px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--muted);list-style:none;padding:0;margin-bottom:14px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--green)}
+.key li:nth-child(2) i{background:#a9cdb5}.key li:nth-child(3) i{background:#d0d2c6}.key li:nth-child(4) i{background:var(--red)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px}
+.pair>div>*+*{margin-top:10px}
+.pair table td{white-space:normal}
+.limits{padding-left:20px}.limits li+li{margin-top:8px}
+.art img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+footer{border-top:1px solid var(--line);padding:8px 0 28px;margin-top:40px}
+footer .shell{align-items:center;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{margin-left:20px;display:inline-block;padding:10px 0}footer a:first-child{margin-left:0}
+@media(max-width:760px){
+  .shell{padding:0 18px}
+  .bench{margin:14px -6px 0}.two{grid-template-columns:minmax(0,1fr)}.two>div+div{border-left:0;border-top:1px solid var(--line)}
+  .two>div,.what,#repair{padding:14px}details{padding:0 14px}th,td{padding-right:12px}
+  .slide{grid-template-columns:1fr auto}.slide input{grid-column:1/-1;grid-row:2}
+  .bars{grid-template-columns:minmax(0,1fr);gap:2px}.stack{margin-bottom:10px;font-size:14px}.stack i{padding-left:4px}
+  .pair{grid-template-columns:minmax(0,1fr);gap:26px}
+  .art img{width:1100px;max-width:none}
+  .two>div+div{order:-1;border-bottom:1px solid var(--line)}
+  #proof th,#proof td{padding-right:8px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.flow img{display:block;width:100%;height:auto;margin:6px 0 18px}
+.steps{padding-left:22px}.steps li+li{margin-top:7px}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:22px 48px;margin-top:16px}.points p{margin-top:3px}
+.sides{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 36px;margin-top:14px}.sides ul{padding-left:19px;margin-top:6px}
+.after{margin-top:18px}
+@media(max-width:760px){.points,.sides{grid-template-columns:1fr}.flow img{max-width:420px;margin-inline:auto}}
+.jump{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+section{scroll-margin-top:36px}
+#repair:focus{outline:none}
+pre{margin-top:10px}td{vertical-align:baseline!important}
+@media(max-width:900px){.answer strong{font-size:1.5rem}}
+@media(max-width:760px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header><div class="shell"><a class="brand" href="index.html">Wrong by One</a><nav><a href="index.html">Overview</a></nav></div></header>
+<main class="shell">
+<h1 style="padding-top:22px">For engineers</h1>
+<p class="lead">Wrong by One reads a delivery company's file, compares it with the company's own parcel list, and works out the share delivered on time. It answers with an exact number, a range, or no number.</p>
+<p class="lead">It is about 880 lines of Python on SQLite, with no other dependencies. This page does not run it. The answers in the two demos were saved from the real program by <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evaluation/record_site.py">a script</a>, and a test fails if they no longer match.</p>
+<nav class="jump" aria-label="On this page"><a href="#flow">How it works</a><a href="#break">Break the file</a><a href="#range">The range</a><a href="#decisions">Decisions</a><a href="#tests">Results</a><a href="#method">Method</a><a href="#simpler">Simpler options</a><a href="#limits">Limits</a><a href="#run">Run it</a></nav>
+
+<section id="flow">
+  <h2>How a file becomes a number</h2>
+  <div class="flow"><picture><source media="(max-width:760px)" srcset="architecture-tall.svg" width="500" height="1255"><img src="architecture.svg" width="1100" height="630" alt="Inside one SQLite transaction the program stores each page, checks its rows, compares them with the parcel list and counts the parcels in doubt. None in doubt gives an exact number. Up to 1% gives a range. More than 1%, or a damaged page, gives no number. If a field was renamed, a person can approve the new name and the file is read again."></picture></div>
+  <p>Steps 1 to 4 are in <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/feedcheck/importer.py">importer.py</a>. The answer is worked out in <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/feedcheck/report.py">report.py</a>, and repairs are in <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/feedcheck/repair.py">repair.py</a>. The ordinary report, <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/feedcheck/plain.py">plain.py</a>, only counts the rows that arrive.</p>
+</section>
+
+<section id="break">
+  <h2>Break the file</h2>
+  <p>The made-up file S2 has three parcels that count, and one was on time: 33.3%. The company marked a fourth, L03, as unusable. Messages from the program call the delivery company the carrier. Pick a problem.</p>
+  <div class="row" id="cases" role="group" aria-label="Problem"></div>
+  <div class="bench">
+    <p class="what" id="what"></p>
+    <div class="two">
+      <div><h3>The file</h3>
+        <div class="scroll"><table><thead><tr><th>Row</th><th>Parcel</th><th><code>due</code></th><th><code id="field"></code></th></tr></thead><tbody id="rows"></tbody></table></div>
+        <ul class="ids" id="list"></ul></div>
+      <div aria-live="polite">
+        <div class="answer"><h3>Ordinary report</h3><strong id="plain-n"></strong><p id="plain-t"></p></div>
+        <div class="answer"><h3>Wrong by One</h3><strong id="checked-n"></strong><p id="checked-t"></p></div>
+        <p id="note"></p></div>
+    </div>
+    <div id="repair" hidden></div>
+    <details><summary>SQL and source rows</summary><div id="proof"></div></details>
+  </div>
+</section>
+
+<section id="range">
+  <h2>When only a few are missing, it gives a range</h2>
+  <p>Now 400 parcels, 284 of them on time. Lose some late ones. If up to 1% are in doubt, the program works out the score as if all of them were late, then as if all were on time. Above 1% it gives no number.</p>
+  <label class="slide"><span>Late parcels lost</span><input type="range" id="lost" min="0" max="8" value="2"><output id="lostn" for="lost"></output></label>
+  <div class="scale" aria-hidden="true"><div id="truth"><span></span></div><span id="dot-says"></span><div id="dot"></div><span id="span-says"></span><div id="span"></div></div>
+  <div class="ticks" aria-hidden="true"><span>70.5%</span><span>71.5%</span><span>72.5%</span><span>73.5%</span></div>
+  <p id="many" aria-live="polite"></p>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and what they cost</h2>
+  <div class="points">
+    <div><h3>A crash and a bad file end differently</h3><p>Each file is read in one <code>BEGIN IMMEDIATE</code> transaction. If the program dies, SQLite rolls all of it back and the file is read again from the start. If the file is bad, the program commits the run as blocked, with its raw pages and the reason, but no parcels to count. The cost: nothing else can write to the database while a file is read. I tested killed processes, not power cuts.</p></div>
+    <div><h3>Pages are stored before they are judged</h3><p>You can still open the exact text of a file that was refused. The cost is disk space: more than the strict SQL checks need.</p></div>
+    <div><h3>The range makes no guess</h3><p>The program counts every doubtful parcel as late, then as on time. An estimate could be narrower, but it would need a guess about why parcels go missing.</p></div>
+    <div><h3>The limit is 1%</h3><p>Above 1% in doubt, the program gives no number. I picked 1% by judgment, and a real owner should set it. It is 1% of the whole file, not of the day you ask about, so a quiet day can get a wide range.</p></div>
+    <div><h3>Reading a file twice changes nothing</h3><p>A SHA-256 hash covers the parcel list and every page. If a file was published, reading the same content again stores nothing, and changed content under the same name is refused. Each try at a refused file is kept.</p></div>
+    <div><h3>Every counted parcel names its source row</h3><p>The database keeps a reference such as <code>S2/p2/2</code>: file S2, page 2, row 2. Pages count from 1 and rows from 0. Open "SQL and source rows" above to follow one back.</p></div>
+    <div><h3>A person approves a renamed field</h3><p>Two fields with the same type may not mean the same. The approval covers later files too, but only while the company's notice stays word for word the same. The cost: the report waits for that person.</p></div>
+    <div><h3>SQLite holds the rows, not Python</h3><p>Pages go into the database one at a time and SQL compares them. The whole file is never in memory at once.</p></div>
+  </div>
+  <p class="after">This query finds the missing parcels. A normal foreign key test looks from the file to the list, so it can't see them.</p>
+  <pre tabindex="0" id="missing-sql">INSERT OR IGNORE INTO unresolved
+SELECT :run, shipment_id, 'MISSING', 'on the carrier''s list but not in the file', NULL FROM listed
+WHERE run_id = :run AND NOT EXISTS (
+  SELECT 1 FROM raw_row r WHERE r.run_id = :run AND r.shipment_id = listed.shipment_id)</pre>
+  <p class="after"><a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/docs/decisions.md">All decisions</a>, with the ideas I removed and the assumptions that proved wrong.</p>
+</section>
+
+<section id="tests">
+  <h2>Results</h2>
+  <p>The fairest test comes last in time. Two AI agents who had not seen the program wrote 24 kinds of damage. I froze the code first, then ran it once. In 17 kinds the damage breaks a rule or leaves another trace. These are their 85 files, five of each kind. For this test I raised the 1% limit to 5% for the program and the SQL checks, so a limit of 2 points on the range decided instead.</p>
+  <div class="bars">
+    <span>Ordinary report</span><div class="stack" role="img" aria-label="Ordinary report: 24 exact, 0 ranges, 15 no number, 46 wrong"><i class="exact" style="flex-grow:24">24</i><i class="none" style="flex-grow:15">15</i><i class="wrong" style="flex-grow:46">46</i></div>
+    <span>Strict SQL, with ranges</span><div class="stack" role="img" aria-label="Strict SQL, with ranges: 18 exact, 15 ranges, 42 no number, 10 wrong"><i class="exact" style="flex-grow:18">18</i><i class="range" style="flex-grow:15">15</i><i class="none" style="flex-grow:42">42</i><i class="wrong" style="flex-grow:10">10</i></div>
+    <b>Wrong by One</b><div class="stack" role="img" aria-label="Wrong by One: 18 exact, 15 ranges, 42 no number, 10 wrong"><i class="exact" style="flex-grow:18">18</i><i class="range" style="flex-grow:15">15</i><i class="none" style="flex-grow:42">42</i><i class="wrong" style="flex-grow:10">10</i></div>
+    <span>Wrong by One + AI helper</span><div class="stack" role="img" aria-label="Wrong by One + AI helper: 29 exact, 15 ranges, 30 no number, 11 wrong"><i class="exact" style="flex-grow:29">29</i><i class="range" style="flex-grow:15">15</i><i class="none" style="flex-grow:30">30</i><i class="wrong" style="flex-grow:11">11</i></div>
+    <span>Wrong by One + more formats</span><div class="stack" role="img" aria-label="Wrong by One + more formats: 33 exact, 15 ranges, 27 no number, 10 wrong"><i class="exact" style="flex-grow:33">33</i><i class="range" style="flex-grow:15">15</i><i class="none" style="flex-grow:27">27</i><i class="wrong" style="flex-grow:10">10</i></div>
+  </div>
+  <ul class="key"><li><i></i>Exact and right</li><li><i></i>Range that holds the right number</li><li><i></i>No number</li><li><i></i>Wrong number</li></ul>
+  <p><b>Strict SQL did exactly as well here.</b> My first comparison did not let the SQL checks give a range, and a reviewer called that unfair. With ranges allowed they matched the program on all 120 files. The set before that also came out level on its first run: 796 true answers and 200 wrong for the program, 809 and 187 for SQL. So the gain is the range itself, and SQL can give one too.</p>
+  <p style="margin-top:10px">In 35 more files the damage broke no rule these reports check, such as a promise date moved later. Every report above got all 35 wrong.</p>
+
+  <div class="pair">
+    <div><h3>I tested an AI helper and left it out</h3>
+      <p>Nemotron 3.5 Super, on NVIDIA's free service, saw a short summary of each file the program refused, or that had a new field. That was 52 of 120 files. It could fill in a small repair form, and the program checked the repaired file again.</p>
+      <p>11 repairs gave the right number. One gave a wrong number that passed every check. The AI's form gave the time zone twice and my code subtracted both. My instructions had not ruled that out. It took about 25 seconds and 4,600 tokens a file. Three files got no answer.</p>
+      <p>37 lines of ordinary code that accept more time formats and field names fixed 15 files and broke none. On older files that code broke 2, one of them by guessing a time zone. So the program kept only the safest part: it reads times that name their zone. The last bar is the whole experiment, not today's program. There is no AI in the program.</p>
+      <p>Kimi K3.1 Pro, MiniMax M3.1 Flash and Nemotron Bolt never answered on the free service, so this does not compare models.</p></div>
+    <div><h3>Claude alone made fewer mistakes</h3>
+      <p>Claude Opus 5.6 got one file of each of the 24 kinds, with Python to use.</p>
+      <div class="bars">
+    <span>Ordinary report</span><div class="stack" role="img" aria-label="Ordinary report: 4 exact, 0 ranges, 3 no number, 17 wrong"><i class="exact" style="flex-grow:4">4</i><i class="none" style="flex-grow:3">3</i><i class="wrong" style="flex-grow:17">17</i></div>
+    <span>Wrong by One</span><div class="stack" role="img" aria-label="Wrong by One: 4 exact, 1 ranges, 10 no number, 9 wrong"><i class="exact" style="flex-grow:4">4</i><i class="range" style="flex-grow:1">1</i><i class="none" style="flex-grow:10">10</i><i class="wrong" style="flex-grow:9">9</i></div>
+    <b>Claude alone</b><div class="stack" role="img" aria-label="Claude alone: 7 exact, 2 ranges, 13 no number, 2 wrong"><i class="exact" style="flex-grow:7">7</i><i class="range" style="flex-grow:2">2</i><i class="none" style="flex-grow:13">13</i><i class="wrong" style="flex-grow:2">2</i></div>
+  </div>
+      <p>It noticed odd patterns, such as 25 parcels delivered on the exact second they were promised. The program has no such check. Real data is messier than mine, so the patterns may be harder to see there.</p>
+      <p>It used 119,899 tokens. On 40 older files it gave 30 true answers and 1 wrong, against 25 and 2.</p></div>
+    <div><h3>It is slower than the ordinary report</h3>
+      <p>It checks more and writes every page to disk. I am measuring the speed again with the newest code, so there is no final number yet. The ordinary report works in memory.</p></div>
+    <div><h3>A killed import leaves nothing behind</h3>
+      <p>I killed the program 400 times, 255 of them before the import finished. In 222 cases the database file was left half changed. Every time the earlier file was untouched and the next try gave the right number. I did not cut the power.</p>
+      <h3>The tests notice most mistakes</h3>
+      <p>A script made 215 small mistakes in the code, one at a time. The tests noticed 191. On the first try, with fewer tests, they noticed 129 of 150. The <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evidence/mutants.json">missed ones</a> are listed.</p></div>
+  </div>
+  <p class="after">All data is made up, and an AI assistant wrote most of the code. Every number comes from a file in <a href="https://github.com/thribhuvan003/wrong-by-one/tree/main/evidence">evidence</a>. I published the code and its results together, so git cannot prove which results came first.</p>
+</section>
+
+<section id="method">
+  <h2>How I tested it</h2>
+  <ol class="steps after">
+    <li>A script makes a file of 400 parcels and works out the right score before anything is damaged. The random seeds are fixed, so you get the same files.</li>
+    <li>The script damages the file. Separate AI agents wrote 98 kinds of damage in four sets, from <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evaluation/contract.md">a one-page description</a>, without seeing the program.</li>
+    <li>Every report reads the same file. One rival is <a href="https://github.com/thribhuvan003/wrong-by-one/blob/main/evaluation/sql_checks.py">17 strict SQL checks</a>, written by another AI agent. 5 of the 17 only warn. I added the version that can give a range.</li>
+    <li>All reports follow one rule: an exact number must be right, a range must hold the right number, and a range wider than 2 points counts as no number.</li>
+    <li>After each set I fixed what it showed and got a new set. The first results of every set are kept.</li>
+  </ol>
+  <p class="after"><b>These are not forecasts.</b> Every kind of damage counts equally here. I don't know how common each kind is in real files.</p>
+</section>
+
+<section id="simpler">
+  <h2>When something simpler is enough</h2>
+  <ul class="steps after">
+    <li><b>The file fits in a spreadsheet.</b> Look up each listed parcel in the file.</li>
+    <li><b>You already write SQL.</b> Strict SQL checks that can give a range did as well on the newest files. What this program adds is the stored evidence, the approval step and the safe import.</li>
+    <li><b>You already use dbt, Great Expectations, Soda or AWS Glue.</b> Add a check there that every listed row arrived. They work at far larger scale.</li>
+    <li><b>You have a few odd files.</b> Give them to Claude with Python. It did better in both of my small tests. Check its answer, because it can be wrong too.</li>
+  </ul>
+  <p class="after">Wrong by One fits a narrower case: you have a separate list, only a few rows are missing, and people need a number today. I did not find a tool in that list whose documentation turns doubtful rows into a range on the final number, but I may have missed one. The range itself is <a href="https://cran.r-project.org/web/packages/attrition/readme/README.html">an old idea from economics</a>.</p>
+</section>
+
+<section id="limits">
+  <h2>Limits</h2>
+  <ul class="steps after">
+    <li><b>Some damage breaks no rule.</b> A believable wrong time is one example. Every report was wrong on all 35 such files in the newest test.</li>
+    <li><b>It needs a second list.</b> If a parcel is missing from both, it cannot know. Try "Missing from both" above.</li>
+    <li><b>New fields pass with a warning.</b> The program names a new field but cannot know what it means. In one test a new field said the times were local, and every report was wrong.</li>
+    <li><b>It can repair one thing.</b> If <code>actual</code> is renamed to <code>delivered_at</code>, a person can approve it. No other name works.</li>
+    <li><b>Undelivered parcels are not counted as late.</b> An empty delivery time puts the parcel in doubt. A real on-time score would probably call it late.</li>
+    <li><b>Both the file and the list come from the company being judged.</b> The shop's own orders would be a better list.</li>
+  </ul>
+  <div class="sides">
+    <div><h3>Really works</h3><ul><li>Import, checks and recovery</li><li>Exact number, range or no number</li><li>Repair approval</li><li>A local web page where you can edit the file</li></ul></div>
+    <div><h3>Simulated</h3><ul><li>The delivery company, its parcels, lists and notices</li><li>The download: pages come from local files, not a network</li><li>The approver: a typed name, with no login</li></ul></div>
+    <div><h3>Not built</h3><ul><li>Any data other than deliveries</li><li>Schedules, alerts and several users</li><li>Use by any company</li></ul></div>
+  </div>
+</section>
+
+<section id="run">
+  <h2>Run it</h2>
+  <p>You need Python 3.13. There is nothing to install.</p>
+  <pre tabindex="0">git clone https://github.com/thribhuvan003/wrong-by-one
+cd wrong-by-one
+python -m feedcheck                        # then open http://127.0.0.1:8321
+python -m unittest                         # under a minute
+python -m evaluation.ai_test score fresh   # the newest set, from the saved AI replies, no key needed
+python -m evaluation.benchmark accuracy    # all four sets with today's code
+python -m evaluation.crash_test            # 400 forced stops, about 3 minutes
+python -m evaluation.mutate                # puts small mistakes into the code</pre>
+</section>
+</main>
+<footer><div class="shell"><span>Thribhuvan P</span><span><a href="https://github.com/thribhuvan003/wrong-by-one">GitHub</a><a href="https://thribhuvan0.vercel.app">Portfolio</a></span></div></footer>
+<script type="application/json" id="recorded">
+{"plain sql":"SELECT id, delivered <= due FROM shipment\nWHERE due >= :day || 'T00:00:00Z' AND due < date(:day, '+1 day') || 'T00:00:00Z' ORDER BY id","cases":[{"id":"none","label":"Nothing wrong","plain":{"numerator":1,"denominator":3,"display":"33.3%"},"file":[["S2/p1/0",{"id":"L01","hub":"North","due":"2026-12-15T10:00:00Z","actual":"2026-12-15T09:55:00Z"}],["S2/p1/1",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/0",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/1",{"id":"L03","hub":"South","due":"2026-12-15T14:00:00Z","actual":"bad-time"}],["S2/p2/2",{"id":"L04","hub":"North","due":"2026-12-15T15:00:00Z","actual":"2026-12-15T15:20:00Z"}]],"list":["L01","L02","L03","L04"],"unusable":["L03"],"checked":{"status":"answer","display":"33.3%","sql":"SELECT hub, count(*) AS denominator, sum(delivered_at <= promised_at) AS numerator\nFROM shipment\nWHERE run_id = :run AND promised_at >= :start_utc AND promised_at < :end_utc\nGROUP BY hub ORDER BY hub","parameters":{"run":2,"start_utc":"2026-12-15T00:00:00Z","end_utc":"2026-12-16T00:00:00Z"},"delivered_field":"actual","rows":[{"shipment_id":"L01","promised_at":"2026-12-15T10:00:00Z","delivered_at":"2026-12-15T09:55:00Z","ref":"S2/p1/0","on_time":1},{"shipment_id":"L02","promised_at":"2026-12-15T12:00:00Z","delivered_at":"2026-12-15T12:30:00Z","ref":"S2/p1/1","on_time":0},{"shipment_id":"L04","promised_at":"2026-12-15T15:00:00Z","delivered_at":"2026-12-15T15:20:00Z","ref":"S2/p2/2","on_time":0}]}},{"id":"lost","label":"Missing parcel","plain":{"numerator":1,"denominator":2,"display":"50.0%"},"file":[["S2/p1/0",{"id":"L01","hub":"North","due":"2026-12-15T10:00:00Z","actual":"2026-12-15T09:55:00Z"}],["S2/p1/1",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/0",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/1",{"id":"L03","hub":"South","due":"2026-12-15T14:00:00Z","actual":"bad-time"}]],"list":["L01","L02","L03","L04"],"unusable":["L03"],"checked":{"status":"unavailable","code":"INVENTORY_MISMATCH","message":"No figure for S2, because the export was blocked. The file does not match the carrier's list. Missing: L04.","rows":[]}},{"id":"twice","label":"Two different times","plain":{"numerator":2,"denominator":3,"display":"66.7%"},"file":[["S2/p1/0",{"id":"L01","hub":"North","due":"2026-12-15T10:00:00Z","actual":"2026-12-15T09:55:00Z"}],["S2/p1/1",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/0",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T11:50:00Z"}],["S2/p2/1",{"id":"L03","hub":"South","due":"2026-12-15T14:00:00Z","actual":"bad-time"}],["S2/p2/2",{"id":"L04","hub":"North","due":"2026-12-15T15:00:00Z","actual":"2026-12-15T15:20:00Z"}]],"list":["L01","L02","L03","L04"],"unusable":["L03"],"checked":{"status":"unavailable","code":"CONFLICTING_DUPLICATE","message":"No figure for S2, because the export was blocked. L02 was sent twice with different details, at S2/p1/1 and S2/p2/0.","rows":[]}},{"id":"stranger","label":"Swapped parcel","plain":{"numerator":2,"denominator":3,"display":"66.7%"},"file":[["S2/p1/0",{"id":"L01","hub":"North","due":"2026-12-15T10:00:00Z","actual":"2026-12-15T09:55:00Z"}],["S2/p1/1",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/0",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/1",{"id":"L03","hub":"South","due":"2026-12-15T14:00:00Z","actual":"bad-time"}],["S2/p2/2",{"id":"X99","hub":"North","due":"2026-12-15T15:00:00Z","actual":"2026-12-15T14:40:00Z"}]],"list":["L01","L02","L03","L04"],"unusable":["L03"],"checked":{"status":"unavailable","code":"INVENTORY_MISMATCH","message":"No figure for S2, because the export was blocked. The file does not match the carrier's list. Missing: L04. Not on the list: X99.","rows":[]}},{"id":"garbled","label":"Unreadable time","plain":{"numerator":1,"denominator":2,"display":"50.0%"},"file":[["S2/p1/0",{"id":"L01","hub":"North","due":"2026-12-15T10:00:00Z","actual":"2026-12-15T09:55:00Z"}],["S2/p1/1",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/0",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/1",{"id":"L03","hub":"South","due":"2026-12-15T14:00:00Z","actual":"bad-time"}],["S2/p2/2",{"id":"L04","hub":"North","due":"2026-12-15T15:00:00Z","actual":"15:20 ish"}]],"list":["L01","L02","L03","L04"],"unusable":["L03"],"checked":{"status":"unavailable","code":"UNEXPECTED_REJECTS","message":"No figure for S2, because the export was blocked. Unusable rows: L03, L04. Allowed: L03.","rows":[]}},{"id":"loop","label":"Endless pages","plain":{"error":"PageUnavailable: would never finish; stopped here after 20 requests"},"file":[["S2/p1/0",{"id":"L01","hub":"North","due":"2026-12-15T10:00:00Z","actual":"2026-12-15T09:55:00Z"}],["S2/p1/1",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/0",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/1",{"id":"L03","hub":"South","due":"2026-12-15T14:00:00Z","actual":"bad-time"}],["S2/p2/2",{"id":"L04","hub":"North","due":"2026-12-15T15:00:00Z","actual":"2026-12-15T15:20:00Z"}]],"list":["L01","L02","L03","L04"],"unusable":["L03"],"checked":{"status":"unavailable","code":"REPEATED_CURSOR","message":"No figure for S2, because the export was blocked. Page 2 points back to a page already read.","rows":[]}},{"id":"renamed","label":"Renamed field","plain":{"error":"KeyError: 'actual'"},"file":[["S2/p1/0",{"id":"L01","hub":"North","due":"2026-12-15T10:00:00Z","delivered_at":"2026-12-15T09:55:00Z"}],["S2/p1/1",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","delivered_at":"2026-12-15T12:30:00Z"}],["S2/p2/0",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","delivered_at":"2026-12-15T12:30:00Z"}],["S2/p2/1",{"id":"L03","hub":"South","due":"2026-12-15T14:00:00Z","delivered_at":"bad-time"}],["S2/p2/2",{"id":"L04","hub":"North","due":"2026-12-15T15:00:00Z","delivered_at":"2026-12-15T15:20:00Z"}]],"list":["L01","L02","L03","L04"],"unusable":["L03"],"checked":{"status":"unavailable","code":"SCHEMA_DRIFT","message":"No figure for S2, because the export was blocked. The fields changed. Missing: actual. New: delivered_at.","rows":[]}},{"id":"silent","label":"Renamed, no notice","plain":{"error":"KeyError: 'actual'"},"file":[["S2/p1/0",{"id":"L01","hub":"North","due":"2026-12-15T10:00:00Z","delivered_at":"2026-12-15T09:55:00Z"}],["S2/p1/1",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","delivered_at":"2026-12-15T12:30:00Z"}],["S2/p2/0",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","delivered_at":"2026-12-15T12:30:00Z"}],["S2/p2/1",{"id":"L03","hub":"South","due":"2026-12-15T14:00:00Z","delivered_at":"bad-time"}],["S2/p2/2",{"id":"L04","hub":"North","due":"2026-12-15T15:00:00Z","delivered_at":"2026-12-15T15:20:00Z"}]],"list":["L01","L02","L03","L04"],"unusable":["L03"],"checked":{"status":"unavailable","code":"SCHEMA_DRIFT","message":"No figure for S2, because the export was blocked. The fields changed. Missing: actual. New: delivered_at.","rows":[]}},{"id":"both","label":"Missing from both","plain":{"numerator":1,"denominator":2,"display":"50.0%"},"file":[["S2/p1/0",{"id":"L01","hub":"North","due":"2026-12-15T10:00:00Z","actual":"2026-12-15T09:55:00Z"}],["S2/p1/1",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/0",{"id":"L02","hub":"South","due":"2026-12-15T12:00:00Z","actual":"2026-12-15T12:30:00Z"}],["S2/p2/1",{"id":"L03","hub":"South","due":"2026-12-15T14:00:00Z","actual":"bad-time"}]],"list":["L01","L02","L03"],"unusable":["L03"],"checked":{"status":"answer","display":"50.0%","sql":"SELECT hub, count(*) AS denominator, sum(delivered_at <= promised_at) AS numerator\nFROM shipment\nWHERE run_id = :run AND promised_at >= :start_utc AND promised_at < :end_utc\nGROUP BY hub ORDER BY hub","parameters":{"run":2,"start_utc":"2026-12-15T00:00:00Z","end_utc":"2026-12-16T00:00:00Z"},"delivered_field":"actual","rows":[{"shipment_id":"L01","promised_at":"2026-12-15T10:00:00Z","delivered_at":"2026-12-15T09:55:00Z","ref":"S2/p1/0","on_time":1},{"shipment_id":"L02","promised_at":"2026-12-15T12:00:00Z","delivered_at":"2026-12-15T12:30:00Z","ref":"S2/p1/1","on_time":0}]}}],"repair":{"old":"actual","new":"delivered_at","notice":["From S2 the observed delivery instant is delivered_at, replacing actual. id, hub and due retain their prior meanings. Times are UTC."],"reviewer":"A. Reviewer","approved":{"status":"unavailable","code":"SCHEMA_DRIFT","message":"No figure for S2, because the export was blocked. The fields changed. Missing: actual. New: delivered_at.","rows":[]},"read again":{"status":"answer","display":"33.3%","sql":"SELECT hub, count(*) AS denominator, sum(delivered_at <= promised_at) AS numerator\nFROM shipment\nWHERE run_id = :run AND promised_at >= :start_utc AND promised_at < :end_utc\nGROUP BY hub ORDER BY hub","parameters":{"run":3,"start_utc":"2026-12-15T00:00:00Z","end_utc":"2026-12-16T00:00:00Z"},"reviewer":"A. Reviewer","delivered_field":"delivered_at","rows":[{"shipment_id":"L01","promised_at":"2026-12-15T10:00:00Z","delivered_at":"2026-12-15T09:55:00Z","ref":"S2/p1/0","on_time":1},{"shipment_id":"L02","promised_at":"2026-12-15T12:00:00Z","delivered_at":"2026-12-15T12:30:00Z","ref":"S2/p1/1","on_time":0},{"shipment_id":"L04","promised_at":"2026-12-15T15:00:00Z","delivered_at":"2026-12-15T15:20:00Z","ref":"S2/p2/2","on_time":0}]},"rejected":{"status":"unavailable","code":"SCHEMA_DRIFT","message":"No figure for S2, because the export was blocked. The fields changed. Missing: actual. New: delivered_at.","rows":[]},"withdrawn":{"code":"STALE_CONTEXT","message":"The documents or shipment list changed after this was drafted. Draft a new one."},"no notice":{"code":"DOC_EVIDENCE_MISSING","message":"No carrier document mentions both actual and delivered_at, so nothing says they mean the same. Ask the carrier."}},"many":{"truth":{"numerator":284,"denominator":400},"results":[{"plain":{"numerator":284,"denominator":400},"status":"answer","display":"71.0%"},{"plain":{"numerator":284,"denominator":399},"status":"range","display":"71.0% to 71.3%","low":0.71,"high":0.7125},{"plain":{"numerator":284,"denominator":398},"status":"range","display":"71.0% to 71.5%","low":0.71,"high":0.715},{"plain":{"numerator":284,"denominator":397},"status":"range","display":"71.0% to 71.8%","low":0.71,"high":0.7175},{"plain":{"numerator":284,"denominator":396},"status":"range","display":"71.0% to 72.0%","low":0.71,"high":0.72},{"plain":{"numerator":284,"denominator":395},"status":"unavailable","message":"No figure for S1, because the export was blocked. The file does not match the carrier's list. Missing: P001, P111, P128, P256, P383."},{"plain":{"numerator":284,"denominator":394},"status":"unavailable","message":"No figure for S1, because the export was blocked. The file does not match the carrier's list. Missing: P001, P111, P128, P238, P256, P383."},{"plain":{"numerator":284,"denominator":393},"status":"unavailable","message":"No figure for S1, because the export was blocked. The file does not match the carrier's list. Missing: P001, P111, P128, P238, P256, P366, P383."},{"plain":{"numerator":284,"denominator":392},"status":"unavailable","message":"No figure for S1, because the export was blocked. The file does not match the carrier's list. Missing: P001, P094, P111, P128, P238, P256, P366, P383."}]}}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),saved=JSON.parse($("recorded").textContent);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const clock=t=>/^\d{4}-\d\d-\d\dT\d\d:\d\d:00Z$/.test(t)?t.slice(11,16):t;
+const WHAT={
+  none:"The file as it should be. L02 is on both pages, word for word, and counts once. The company's list says L03 is unusable, so it is left out.",
+  lost:"L04 was late. It is on the list but not in the file.",
+  twice:"L02 is late on page 1 and on time on page 2. The ordinary report keeps the last one it reads.",
+  stranger:"L04 was replaced by X99, which is not on the list. The number of rows is still right.",
+  garbled:"The delivery time of L04 can't be read. The ordinary report skips the row.",
+  loop:"Page 2 says the next page is page 2.",
+  renamed:"The field 'actual' is now called 'delivered_at'. The company sent a notice about it.",
+  silent:"The same new name, but no notice from the company.",
+  both:"L04 is missing from the file and from the company's list. Nothing is left to notice it with."};
+
+function number(n,t,a){  // one report's answer, as the program gave it
+  const good=a.display!==undefined;
+  $(n).textContent=good?a.display:a.error?"Crashed":"No number";
+  $(t).replaceChildren(...good?[a.denominator?`${a.numerator} of ${a.denominator} on time`:`${a.rows.filter(r=>r.on_time).length} of ${a.rows.length} on time`]:a.error?[el("code",{},a.error)]:[`${a.message} `,el("code",{className:"soft"},a.code)]);
+}
+function show(c,checked=c.checked){
+  for(const b of $("cases").children)b.setAttribute("aria-pressed",String(b.value===c.id));
+  $("what").textContent=WHAT[c.id];
+  const field="actual" in c.file[0][1]?"actual":"delivered_at",named=(checked.message||"").match(/\b[LX]\d\d\b/g)||[],inFile=c.file.map(([,r])=>r.id);
+  $("field").textContent=field;
+  $("rows").replaceChildren(...c.file.map(([ref,r])=>{const tr=el("tr",{className:named.includes(r.id)&&!c.unusable.includes(r.id)?"bad":""},...[ref,r.id,clock(r.due),clock(r[field])].map(v=>el("td",{},v)));tr.dataset.ref=ref;return tr}));
+  $("list").replaceChildren(el("li",{},el("b",{},"The company's list:")),...c.list.map(id=>{const gone=!inFile.includes(id);return el("li",{className:gone?"gone":""},id+(gone?" missing from file":c.unusable.includes(id)?" (unusable)":""))}));
+  number("plain-n","plain-t",c.plain);number("checked-n","checked-t",checked);
+  const right=saved.cases[0].plain.display,no=checked.display===undefined;
+  $("plain-n").className=c.plain.display===right?"":"red";$("checked-n").className=no?"blue":checked.display===right?"":"red";
+  $("note").replaceChildren(el("b",{},c.plain.display===right||checked.display===right?"":c.id==="both"?"Both are wrong. No check on this data can fix that.":""));
+  proof(checked,c.plain);
+}
+function proof(a,plain){
+  if(!a.sql){$("proof").replaceChildren(...plain.error?[el("p",{},"Neither report ran a query. Wrong by One blocked the file, and the ordinary report crashed while reading it. Choose 'Nothing wrong' to see both queries.")]
+    :[el("p",{},"Wrong by One ran no query, because the file was blocked first. The ordinary report ran this one on the rows it could read:"),el("pre",{tabIndex:0},saved["plain sql"])]);return}
+  const rows=a.rows.map(r=>{const b=el("button",{type:"button",className:"src",onclick:()=>{for(const t of $("rows").children)t.classList.toggle("seen",t.dataset.ref===r.ref);$("rows").scrollIntoView({block:"center"})}},r.ref);
+    return el("tr",{},...[r.shipment_id,clock(r.promised_at),clock(r.delivered_at),r.on_time?"Yes":"No"].map(v=>el("td",{},v)),el("td",{},b))});
+  $("proof").replaceChildren(el("p",{},"The rows Wrong by One counted. Choose a source row to find it in the file above."),
+    el("div",{className:"scroll"},el("table",{},el("thead",{},el("tr",{},...["Parcel","Promised","Delivered","On time","Source row"].map(v=>el("th",{},v)))),el("tbody",{},...rows))),
+    el("p",{style:"margin-top:14px"},"The query it ran, with its values:"),el("pre",{tabIndex:0},a.sql+"\n\n"+JSON.stringify(a.parameters)),
+    ...plain.error?[]:[el("p",{},"The ordinary report's query:"),el("pre",{tabIndex:0},saved["plain sql"])]);
+}
+
+// ---- The repair. Each button shows what the program answered when that step was really taken.
+function repair(c){
+  const box=$("repair"),fix=saved.repair;
+  box.hidden=!["renamed","silent"].includes(c.id);if(box.hidden)return;
+  const say=(...kids)=>{box.replaceChildren(el("h3",{},"Repair"),...kids);box.tabIndex=-1};
+  const step=(label,main,go)=>el("button",{type:"button",className:main?"main":"",onclick:()=>{go();box.focus({preventScroll:true});box.scrollIntoView({block:"nearest"})}},label);
+  const refused=r=>el("p",{},el("b",{className:"red"},"Refused. "),el("code",{},r.code)," "+r.message);
+  const again=()=>step("Start again",false,start);
+  const start=()=>{show(c);say(el("p",{},"A fixed rule can draft a repair. It needs a notice from the company as evidence."),el("div",{className:"row"},step("Draft a repair",true,draft)))};
+  const draft=()=>{
+    if(c.id==="silent")return say(refused(fix["no notice"]),el("div",{className:"row"},again()));
+    say(el("p",{},"Read ",el("code",{},fix.new)," as ",el("code",{},fix.old),". The evidence:"),el("blockquote",{},fix.notice.join(" ")),
+      el("div",{className:"row"},step(`Approve as ${fix.reviewer}`,true,approve),step("Reject",false,reject),step("What if the notice is withdrawn first?",false,()=>say(refused(fix.withdrawn),el("div",{className:"row"},again())))))};
+  const approve=()=>{show(c,fix.approved);say(el("p",{},`Approved by ${fix.reviewer}. There is still no number: the file has to be read again, and every check still runs.`),el("div",{className:"row"},step("Read the file again",true,reread)))};
+  const reread=()=>{show(c,fix["read again"]);say(el("p",{},`33.3%, with the repair and ${fix.reviewer} recorded beside it.`),el("div",{className:"row"},again()))};
+  const reject=()=>{show(c,fix.rejected);say(el("p",{},"Rejected. The file stays blocked."),el("div",{className:"row"},again()))};
+  start();
+}
+for(const c of saved.cases)$("cases").append(el("button",{type:"button",value:c.id,onclick:()=>{show(c);repair(c)}},c.label));
+show(saved.cases[0]);
+
+// ---- The range. The program ran on all nine versions; the slider only chooses which one to show.
+const at=share=>`${(100*share-70.5)/3*100}%`,rate=r=>r.numerator/r.denominator,percent=x=>(100*x).toFixed(1)+"%";
+function many(n){
+  const {plain,...a}=saved.many.results[n],truth=rate(saved.many.truth),low=a.low??truth,high=a.high??truth,none=a.display===undefined;
+  $("lostn").textContent=n;
+  $("truth").style.left=at(truth);$("truth").firstChild.textContent=`Real score ${percent(truth)}`;
+  for(const id of ["dot-says","span-says"])$(id).style.left=at(truth);
+  $("dot").style.left=at(rate(plain));$("dot-says").textContent=`Ordinary report ${percent(rate(plain))}`;
+  $("span").style.left=at(low);$("span").style.width=none?"0":`${(high-low)/.03*100}%`;$("span").style.background=none?"none":"";
+  $("span-says").textContent=`Wrong by One ${none?"no number":a.display}`;
+  $("many").textContent=`The ordinary report says ${percent(rate(plain))}. Wrong by One ${none?`gives no number, because ${n} of 400 is more than 1%.`:n?`says ${a.display}, and the real ${percent(truth)} is inside.`:`says ${a.display}, exactly.`}`;
+}
+$("lost").oninput=e=>many(+e.target.value);many(2);
+</script>
+</body>
+</html>

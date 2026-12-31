@@ -57,81 +57,71 @@ The mathematics is not new: economists have used worst-case ranges for missing a
   approves it by name. If the notice changes later, the approval stops counting.
 - **Proof with every number.** You can open the exact parcels, rows and SQL behind it.
 
-## What got better, measured
+## What I measured
 
-AI agents that never saw the code wrote the damage and the strict SQL checks to compare with. Both rounds show first results,
-before anything was changed because of them. They count only the kinds of damage that leave a trace a check could find.
+All data is made up. AI agents that had not seen the program wrote the damage, in four sets. After each set I fixed what it showed,
+then got a new one. The first results of every set are kept in [`evidence/`](evidence).
 
-| Round one: 26 kinds of damage, 2,600 files | Ordinary report | Strict SQL checks | **Wrong by One** |
+A true answer is the right number, or a range at most 2 points wide that holds it. This is the newest set, run once with the code
+frozen. 85 files had damage that breaks a rule or leaves another trace. For this test the 1% limit was raised to 5% for the program and the
+SQL checks, so the 2 points decided:
+
+| 85 new damaged files | Ordinary report | Strict SQL, with ranges | **Wrong by One** | + AI helper | + more formats |
+|---|---|---|---|---|---|
+| True answer | 24 | 33 | **33** | 44 | 48 |
+| No number | 15 | 42 | **42** | 30 | 27 |
+| Wrong number | 46 | 10 | **10** | 11 | 10 |
+
+- **Strict SQL did exactly as well.** My first comparison did not let the SQL checks give a range, and a reviewer called that unfair.
+  With ranges allowed they matched this program on all 120 files.
+- **Some damage breaks no rule.** In 35 more files every report was wrong on all 35.
+- The last two columns are experiments, not today's program.
+
+First results of the older sets, where the SQL checks could only give an exact number or nothing:
+
+| First results | Ordinary report | Strict SQL checks | **Wrong by One** |
 |---|---|---|---|
-| True answer: the right number, or a range that holds it | 1,130 (43%) | 517 (20%) | **1,059 (41%)** |
-| No number | 600 (23%) | 1,885 (72%) | **1,336 (51%)** |
-| Wrong number | 870 (33%) | 198 (8%) | **205 (8%)** |
+| Set one, 2,600 files: true / none / wrong | 1,130 / 600 / 870 | 517 / 1,885 / 198 | 1,059 / 1,336 / 205 |
+| Set two, 1,400 files | 837 / 300 / 263 | 564 / 836 / 0 | 746 / 654 / 0 |
+| Set three, 1,600 files | 699 / 100 / 801 | 495 / 918 / 187 | 796 / 604 / 200 |
 
-Round one showed two faults in my program, and I fixed both: a date of 1970 was believed, and one field sent twice in one row
-stopped the whole file. Because it had now learned from those files, a new author wrote a second set.
-
-| Round two: 14 new kinds of damage, 1,400 files | Ordinary report | Strict SQL checks | **Wrong by One** |
-|---|---|---|---|
-| True answer | 837 (60%) | 564 (40%) | **746 (53%)** |
-| No number | 300 (21%) | 836 (60%) | **654 (47%)** |
-| Wrong number | 263 (19%) | 0 | **0** |
-
-After both rounds I changed one rule: a new field or a new hub name no longer stops the file. It passes with a warning. Today's
-code on the same files, which it has now seen, so this is not a fair test:
-
-| Today's code, files already seen | Round one | Round two |
-|---|---|---|
-| True answer | 1,357 (52%) | 946 (68%) |
-| No number | 1,050 (40%) | 454 (32%) |
-| Wrong number | 193 (7%) | 0 |
-
-On the first results, the ordinary report answers more often but is wrong in up to a third of the damaged files. Wrong by One makes about as few
-mistakes as strict checks and gives a true answer more often: twice as often in round one, a third more in round two. Half of its
-ranges were at most 0.3 points wide.
+Most true answers of this program are ranges. The ordinary report gives more exact numbers, and many more wrong ones.
 
 | Other tests | Result |
 |---|---|
-| One million parcels | Checked in about 25 seconds with 123 MB of extra memory. Strict SQL checks: 17 seconds, 72 MB |
-| Memory compared with my first version, same million parcels | 123 MB instead of 781 MB, about 6 times less |
-| Import killed at 1,000 random moments | 1,000 recovered with the right number. 699 kills landed while it was still reading |
-| Safety checks removed one at a time | The tests noticed all 44 |
+| One million parcels | Being measured again with the newest code. No final number yet |
+| Program killed 400 times | 255 kills landed before the import finished and 222 left the database file half changed. All 400 recovered, and the earlier file was untouched. The power was not cut |
+| Small mistakes put into the code, one at a time | The tests noticed 191 of 215. The missed ones are listed in `evidence/mutants.json` |
 
-## Would an LLM do better?
+## Would AI do better?
 
-On accuracy, yes, in this small test. I gave Claude Opus 5.6 one file for each of the 40 kinds of damage, with the parcel list and Python to use.
-It was told that a file might be damaged, but not how.
+**Alone, yes.** Claude Opus 5.6, with Python, judged one file for each of the 24 new kinds of damage. It gave 9 true answers and 2 wrong
+ones. This program gave 5 and 9. On 40 older files it was 30 and 1 against 25 and 2. It noticed odd patterns that the program does
+not look for, such as 25 parcels delivered on the exact second they were promised. It used 119,899 tokens for the 24 files.
 
-| The same 40 files | Ordinary report | Strict SQL checks | Wrong by One | LLM |
-|---|---|---|---|---|
-| True answer | 19 | 11 | 25 | 30 |
-| No number | 9 | 27 | 13 | 9 |
-| Wrong number | 12 | 2 | 2 | 1 |
+**As a helper, no.** Nemotron 3.5 Super, on NVIDIA's free service, saw a short summary of each file the program refused and could
+fill in a small repair form. The program then checked the repaired file. 11 repairs were right. One passed every check and was wrong,
+because the AI's form gave the time zone twice and my code subtracted both. [37 lines of ordinary code](evaluation/tolerant.py) repaired 15 files and broke none in
+that set. So the AI helper stayed an [experiment](evaluation/ai_repair.py), and the program learned to read any time that names its zone.
 
-The LLM worked out changes nobody had planned for, such as a renamed field or times in a new format. My program had already seen these
-files and the LLM had not, so the gap may be bigger than it looks. Its one wrong answer is open to argument: it left out a parcel the
-company had called unusable, as the task told it to.
-
-What still speaks for plain code: it gives the same answer every time, it checks a million rows, it costs nothing to run, and nobody has to
-trust a guess that a renamed field means the same. One try on 40 small files does not show how steady the LLM is. For files the program refuses, an LLM that
-drafts a repair for a person to approve looks worth building. It is not built. The answers are in
-[`llm-run.json`](evidence/llm-run.json).
+Kimi K3.1 Pro, MiniMax M3.1 Flash and Nemotron Bolt never answered on the free service, so this does not compare models.
 
 ## Where it is weak
 
 - A new field passes with a warning, but the program cannot know what it means. If it changes what the old fields mean, such as
   a new "cancelled" column, the number can be wrong. The reader has to act on the warning.
 - After a hub is renamed, the total is right, but the split by hub shows the old and new names as different hubs.
-- Some damage leaves no trace, such as a believable wrong time. All three reports were wrong on 314 of those 400 files in round one
-  and on 526 of 600 in round two. No check on this data can fix that.
-- It is slower than both others: about 25 seconds for one million parcels, against 17 for the strict SQL checks and 12 for the ordinary report.
-- It was not better than strict checks at avoiding wrong numbers. The gain is fewer empty reports.
+- Some damage breaks no rule, such as a believable wrong time. The program gives a wrong number then.
+- It has no check for odd patterns, such as many parcels delivered on the exact second they were promised. Claude noticed those.
+- It is slower than the ordinary report and uses more disk.
+- It was not better than strict SQL checks at avoiding wrong numbers. SQL checks that may give a range did as well.
+- An undelivered parcel is put in doubt. A real on-time score would probably call it late.
 
 ## How it works
 
-![Architecture](docs/architecture.png)
+![The delivery file and the parcel list go through four steps in one SQLite transaction and come out as an exact number, a range or no number](docs/architecture.svg)
 
-The code is about 880 lines of Python in [`feedcheck/`](feedcheck) and one web page. Start with
+The code is about 930 lines of Python in [`feedcheck/`](feedcheck) and one web page. Start with
 [`importer.py`](feedcheck/importer.py), which reads and checks a file, then [`report.py`](feedcheck/report.py), which gives the answer.
 
 ## Try it
@@ -142,20 +132,26 @@ You need Python 3.13. There is nothing to install.
 python -m feedcheck
 ```
 
-Open http://127.0.0.1:8321 and click a parcel to lose it.
+Open http://127.0.0.1:8321 and click a parcel to lose it. This page talks to the real program.
+
+There is also a small website in [`docs/`](docs): a [short introduction](docs/index.html) and a [page for engineers](docs/engineers.html).
+It cannot run Python, so it shows answers that `python -m evaluation.record_site` saved from the real program. A test fails if they
+no longer match.
 
 ## Check it yourself
 
 ```powershell
-python -m unittest                                 # 96 tests, under a minute
-python -m evaluation.benchmark accuracy            # both rounds again, with today's code, about 2 minutes
+python -m unittest                                 # 110 tests, under a minute
+python -m evaluation.ai_test score fresh           # the newest set again, from the saved AI replies, no key needed
+python -m evaluation.benchmark accuracy            # all four sets with today's code, a few minutes
 python -m evaluation.benchmark speed               # 10,000 to 1,000,000 parcels, about 10 minutes, Windows only
-python -m evaluation.crash_test                    # 1,000 kills, about 4 minutes
-python -m evaluation.remove_checks                 # takes each safety check out; the tests must notice
+python -m evaluation.crash_test                    # 400 kills, about 3 minutes
+python -m evaluation.mutate                        # puts small mistakes into the code; the tests should notice
 ```
 
-The saved results are in [`evidence/`](evidence). Times are the middle of three runs on an Intel i5-12450H
-laptop with 8 GB of memory, Windows 11. They vary: one million parcels took between 18 and 63 seconds.
+`python -m evaluation.ai_test run fresh` asks the model again. It reads the key from `NVIDIA_API_KEY` and never stores it. Times are the
+middle of five runs on an Intel i5-12450H laptop with 8 GB of memory, Windows 11. I published the code in one commit, so git cannot
+prove which results came first.
 
 ## Credit
 
