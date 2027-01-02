@@ -1,0 +1,154 @@
+{
+  "baseline": "4da823a13ce38b07ddfff66c1531bd33cba02a97",
+  "environment": {
+    "python": "3.12.16",
+    "os": "Linux"
+  },
+  "scope": "7 paired alternating runs, inputs prebuilt; traced Python allocations only, not process RSS; untraced wall time, single Linux workspace. Both versions returned identical values or rejection.",
+  "results": {
+    "valid_50k": {
+      "expected_bytes": 350002,
+      "received_bytes": 450008,
+      "before": {
+        "seconds": [
+          0.141632,
+          0.211054,
+          0.19005,
+          0.125776,
+          0.264936,
+          0.148207,
+          0.197189
+        ],
+        "peak_mib": [
+          17.7278,
+          17.7278,
+          17.7278,
+          17.7278,
+          17.7278,
+          17.7278,
+          17.7278
+        ],
+        "median_seconds": 0.19005,
+        "median_peak_mib": 17.7278
+      },
+      "after": {
+        "seconds": [
+          0.082214,
+          0.107844,
+          0.107125,
+          0.095635,
+          0.152189,
+          0.097391,
+          0.098508
+        ],
+        "peak_mib": [
+          13.2125,
+          13.2125,
+          13.2125,
+          13.2125,
+          13.2125,
+          13.2125,
+          13.2125
+        ],
+        "median_seconds": 0.098508,
+        "median_peak_mib": 13.2125
+      }
+    },
+    "reject_200k": {
+      "expected_bytes": 400003,
+      "received_bytes": 12,
+      "before": {
+        "seconds": [
+          0.077627,
+          0.075047,
+          0.079104,
+          0.083847,
+          0.072028,
+          0.080516,
+          0.079772
+        ],
+        "peak_mib": [
+          19.9083,
+          19.9083,
+          19.9083,
+          19.9083,
+          19.9083,
+          19.9083,
+          19.9083
+        ],
+        "median_seconds": 0.079104,
+        "median_peak_mib": 19.9083
+      },
+      "after": {
+        "seconds": [
+          0.000803,
+          0.000778,
+          0.001578,
+          0.00086,
+          0.000811,
+          0.000775,
+          0.001267
+        ],
+        "peak_mib": [
+          0.3815,
+          0.3815,
+          0.3815,
+          0.3815,
+          0.3815,
+          0.3815,
+          0.3815
+        ],
+        "median_seconds": 0.000811,
+        "median_peak_mib": 0.3815
+      }
+    },
+    "valid_sum_50k": {
+      "expected_bytes": 350002,
+      "received_bytes": 693470,
+      "before": {
+        "seconds": [
+          0.14151,
+          0.234416,
+          0.148466,
+          0.152778,
+          0.251341,
+          0.254144,
+          0.156386
+        ],
+        "peak_mib": [
+          21.8918,
+          21.8918,
+          21.8918,
+          21.8918,
+          21.8918,
+          21.8918,
+          21.8918
+        ],
+        "median_seconds": 0.156386,
+        "median_peak_mib": 21.8918
+      },
+      "after": {
+        "seconds": [
+          0.131454,
+          0.124608,
+          0.2309,
+          0.121977,
+          0.100252,
+          0.088531,
+          0.129495
+        ],
+        "peak_mib": [
+          14.6111,
+          14.6111,
+          14.6111,
+          14.6111,
+          14.6111,
+          14.6111,
+          14.6111
+        ],
+        "median_seconds": 0.124608,
+        "median_peak_mib": 14.6111
+      }
+    }
+  }
+}

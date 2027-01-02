@@ -1,15 +1,28 @@
 # Wrong by One
 
-**A local data reliability gate that checks expected records against received records before a report is trusted.**
+**Detect missing records before they become misleading reports.** A local completeness gate compares an independent list of expected IDs with received records, then calculates a rate or total — or refuses with specific row-level evidence.
 
-[Try the live checker](https://thribhuvan003.github.io/wrong-by-one/) · [Engineering and evidence](https://thribhuvan003.github.io/wrong-by-one/v2/engineers.html) · [v2 implementation notes](docs/V2-UPDATE.md)
+[Try the live checker](https://thribhuvan003.github.io/wrong-by-one/) · [Engineering and evidence](https://thribhuvan003.github.io/wrong-by-one/v2/engineers.html) · [Implementation notes](docs/V2-UPDATE.md)
 
-- Four synthetic workflows: delivery, payments, inventory and telemetry. Upload or edit two normalized CSV files in the browser; your data stays local. No account or paid model.
-- Across 1,600 constructed cases, the strict gate and strict SQL baseline tied: 400 correct reports (clean or identical repeat), 800 blocked detectable faults and 400 wrong reports on silent damage. These are designed tests, not a production accuracy estimate.
-- Existing delivery importer: bounded timestamp cache reduced the median of three paired 100k-parcel runs from 3.30 s to 2.44 s. One paired million-parcel run: 36.8 s to 28.8 s. Linux workspace, repeated timestamps; not a Rust speedup.
-- Python CLI, browser JavaScript checker, and an **uncompiled, unmeasured** experimental Rust timestamp parser. See the implementation notes for limitations and reproducibility.
+- An interactive missing-record example, plus four synthetic workflows: delivery, payments, inventory and telemetry.
+- Paste or upload two normalized UTF-8 CSVs; your data stays in the browser. A JSON receipt binds the exact submitted inputs to the decision using SHA-256 hashes, complete issue counts and up to 50 individual examples.
+- Across 1,600 constructed cases, the strict gate and strict SQL baseline tied: 400 correct, 800 detectable faults blocked, 400 undetectable errors. No production accuracy claim.
+- Seven paired Linux runs against the original gate: 50k-row rate checks ran in 190.05 → 98.51 ms (48% lower median time) and 17.73 → 13.21 MiB of traced Python allocations; 200k-row rejects used 19.91 → 0.38 MiB (98% less). Same decisions. [Raw measurements](evidence/gate-optimized.json).
+- Optional Blood native CLI: **8.3× faster and 71% lower peak process memory** on a 50k-row rate case than the optimized Python CLI; 1,840 exact JSON parity cases. [Method and evidence](native/blood/README.md). Linux experiment only; does not generate receipts.
+- Stable gate has zero runtime dependencies: Python standard library or plain JavaScript. Inputs are capped at 50,000 rows and 2 MB each, with row-count rejection before row allocation.
 
-The current product reports an exact number or no number; it does not display uncertainty ranges. The delivery-specific v1 project, prior benchmarks and methodology are preserved below, with its [historical introduction](docs/legacy-index.html) and [engineering page](docs/legacy-engineers.html).
+## Try the same check in a browser or terminal
+
+Open the live checker, or serve `docs/` locally with `python -m http.server 8000 --directory docs`. The browser can export a reproducible receipt; the CLI can generate the equivalent JSON from the same UTF-8 inputs.
+
+```sh
+python -m feedcheck.gate expected.csv received.csv rate --receipt --require-complete
+python -m unittest -q tests.test_gate tests.test_gate_site tests.test_gate_evidence tests.test_gate_receipt
+```
+
+With `--require-complete`, exit 3 means the report is blocked; the receipt is still printed. Exit 2 means input was rejected. Use this flag before publication in CI or shell scripts. The rate metric accepts 0/1; the sum metric accepts nonnegative integers. The result is exact relative to the submitted inputs, or blocked. A passing check does not prove source truth; an omission from both files or a plausible wrong value remains undetectable. A receipt binds input fingerprints and result, but is not digitally signed and may contain IDs.
+
+CI runs Python/JavaScript contract checks (including 1,600 fixed cases and 240 generated CSVs), independent SQL evidence recomputation, and real desktop/mobile browser acceptance tests. Browser tests require Playwright only for development (see implementation notes). The legacy Python + SQLite delivery importer, range-based demo, historical benchmarks and experimental uncompiled Rust parser are preserved below.
 
 ## Historical delivery-specific implementation (v1)
 
