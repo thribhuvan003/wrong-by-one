@@ -20,7 +20,7 @@ Expected CSV header: `id`; observed: `id,value`. Values are 0/1 for rates or non
 
 ## Receipt and input handling
 
-A receipt stores the contract version, selected metric, complete/blocked decision, SHA-256 of the exact submitted UTF-8 texts and the gate result. The browser preserves uploaded raw text (including BOM and CRLF) until a user edits it, so uploading the same files and using the CLI produces identical receipt content. A receipt is reproducible, not a signature or source-truth guarantee. Malformed headers, invalid UTF-8 files and resource-limit violations are rejected without a receipt. Valid-format inputs with blocking data issues produce a blocked receipt. The default CLI output remains the prior result object; `--receipt` adds the receipt. CLI format/I/O errors return nonzero; scripts must inspect the decision before publication.
+A receipt stores the contract version, selected metric, complete/blocked decision, SHA-256 of the exact submitted UTF-8 texts and the gate result. The browser preserves uploaded raw text (including BOM and CRLF) until a user edits it, so uploading the same files and using the CLI produces identical receipt content. A receipt is reproducible, not a signature or source-truth guarantee. Malformed headers, invalid UTF-8 files and resource-limit violations are rejected without a receipt. Valid-format inputs with blocking data issues produce a blocked receipt. The default CLI output remains the prior result object; `--receipt` adds the receipt. CLI format/I/O errors return 2. The opt-in `--require-complete` flag exits 3 on a blocked decision (printing the result or receipt); a passing check exits 0. Default exit semantics remain compatible. Pipeline callers should use this flag before publication.
 
 The UI invalidates a previous result immediately on upload, manual input or metric changes. Superseded async file reads cannot overwrite an edit; failed replacement uploads clear the old input. The parser checks excessive row counts before allocating per-row objects, and the CLI bounds file reads to 2 MB + 1 byte.
 
@@ -38,11 +38,21 @@ The GitHub Actions browser job also captures desktop/mobile/engineering screensh
 
 The existing importer now uses a bounded valid-timestamp cache. 100k parcels: 3.299 s vs 2.439 s, median of three paired runs. 1M: 36.825 s vs 28.771 s, one paired run. Same answer and schema. The cache is cleared per trial. Workload uses repeated minute timestamps. Not a Windows benchmark, not a Rust speedup; no new performance claims for the browser gate.
 
-## Parser-limit benchmark
+## Gate optimization and benchmark
 
-With inputs prebuilt, Python 3.12.16 Linux, five alternating paired runs against main commit `4da823a`: the 200,000-row stress file was rejected by both versions; median peak traced allocations were 19.91 MiB before and 0.38 MiB after (not process RSS). Median untraced time was 86.91 ms to 1.02 ms. Valid 50,000-row files produced identical results, 17.73 MiB peak each, with median time 144.56 ms to 163.38 ms. This is a cheaper rejection path, not a general speedup. See `evidence/gate-limits.json`; reproduce with `python -m evaluation.gate_limits /path/to/old-gate.py`.
+The first change rejected excessive row counts before constructing lists. The next change validates a known expected ID once, avoids regex for the rate-only 0/1 value contract, and consumes received rows one at a time instead of materializing a nested row list. All original verdicts and issue ordering are unchanged; 240 generated CSV cases extend Python/JS parity checks.
 
-Language decision: keep the simple Python/JavaScript implementations for this workload. Blood was considered but is early pre-alpha and no compiler was available in the workspace; no Blood performance or parity result is claimed. A migration needs a demonstrated end-to-end improvement, stable tooling and passing contract tests.
+Seven alternating paired runs against main commit `4da823a`, Python 3.12.16 on a Linux workspace, inputs prebuilt:
+
+| Workload | Before / after median time | Before / after peak traced allocations |
+|---|---:|---:|
+| 50,000 valid rate rows per file | 190.05 / 98.51 ms | 17.73 / 13.21 MiB |
+| 50,000 valid sum rows per file | 156.39 / 124.61 ms | 21.89 / 14.61 MiB |
+| 200,000 rows rejected | 79.10 / 0.81 ms | 19.91 / 0.38 MiB |
+
+Both versions return identical values or rejection. Traced Python allocations are not whole-process RSS, browser memory or production performance. Runtime varies across runs. See `evidence/gate-optimized.json` for every sample. Reproduce with `python -m evaluation.gate_limits /path/to/old-gate.py --include-sum --runs 7`. The earlier preflight-only five-pair benchmark is preserved at `evidence/gate-limits.json`; accepted path timing in that trial was slower.
+
+Language decision: keep the simple Python/JavaScript implementations unless a native experiment reproduces the complete contract and demonstrates improvement end to end. Blood 0.0.30 is early pre-alpha; a separate experimental branch is used for evaluation, not a runtime dependency. No unmeasured language improvement is claimed.
 
 ## Rust experiment
 

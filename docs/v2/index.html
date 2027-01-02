@@ -19,9 +19,9 @@
     <div>
       <p class="eyebrow">Data reliability</p>
       <h1>One missing record.<br>A misleading report.</h1>
-      <p class="intro">When a record disappears, the numbers can still look right. Wrong by One checks what <strong>should arrive</strong> against what actually arrived before a report goes out.</p>
+      <p class="intro">A late parcel goes missing from a spreadsheet and suddenly the delivery score looks better. Wrong by One checks <strong>what should have arrived</strong> against what did.</p>
     </div>
-    <a class="button secondary" href="#checker">Check your own CSVs <span aria-hidden="true">↓</span></a>
+    <a class="button secondary" href="#checker">Try your own data <span aria-hidden="true">↓</span></a>
   </section>
 
   <section id="lab" class="lab" aria-labelledby="demo-heading">
@@ -30,6 +30,19 @@
       <div class="tabs" id="scenarios" role="group" aria-label="Business example"></div>
     </div>
     <div class="lab-body">
+      <div class="decision-panel" aria-live="polite" aria-atomic="true">
+        <div class="ordinary-result">
+          <span class="label">Without a check</span>
+          <strong class="number" id="plain">50%</strong>
+          <p id="plain-why" class="small muted">1 of 2 reported parcels on time</p>
+        </div>
+        <div class="decision blocked" id="demo-decision">
+          <span class="label">Completeness check</span>
+          <strong class="decision-title" id="checked">Report blocked</strong>
+          <p id="checked-why">D03 is missing. The final score is unknown.</p>
+        </div>
+        <div class="truth" id="truth"><span>Actual score (simulation)</span><strong>33.3%</strong></div>
+      </div>
       <div class="data-panel">
         <h3 id="question">Did our delivery partner meet its promise?</h3>
         <p id="person" class="small muted">On-time delivery · Synthetic example</p>
@@ -42,26 +55,21 @@
         <p id="problem" class="demo-problem"></p>
         <button class="button" id="restore" type="button">Restore missing parcel <span aria-hidden="true">→</span></button>
       </div>
-      <div class="decision-panel" aria-live="polite" aria-atomic="true">
-        <div class="ordinary-result">
-          <span class="label">Ordinary report</span>
-          <strong class="number" id="plain">50%</strong>
-          <p id="plain-why" class="small muted">1 of 2 reported parcels on time</p>
-        </div>
-        <div class="decision blocked" id="demo-decision">
-          <span class="label">Completeness check</span>
-          <strong class="decision-title" id="checked">Report blocked</strong>
-          <p id="checked-why">D03 is missing. The final score is unknown.</p>
-        </div>
-        <div class="truth" id="truth"><span>Actual score (simulation only)</span><strong>33.3%</strong></div>
-      </div>
     </div>
     <div class="lab-foot"><span class="status-dot" aria-hidden="true"></span><p id="explanation">The expected list reveals that a parcel is missing, but not whether it was late.</p></div>
     <noscript><p class="notice">Enable JavaScript to run the examples and checker in this browser.</p></noscript>
   </section>
 
+  <section class="section evidence-section" id="benchmarks">
+    <div class="section-head"><div><p class="eyebrow">Evidence</p><h2>Does the checker hold up?</h2><p class="muted">1,600 constructed cases across deliveries, payments, inventory and telemetry.</p></div><a class="button secondary" href="engineers.html#measurements">See the engineering evidence <span aria-hidden="true">↗</span></a></div>
+    <div class="evidence-bar" role="img" aria-label="400 correct; 800 detectable faults blocked; 400 undetectable incorrect results"><span class="bar-correct"></span><span class="bar-blocked"></span><span class="bar-undetected"></span></div>
+    <div class="facts"><div class="fact"><strong>400</strong><span class="legend correct">Correct results</span><p>Clean files or identical repeats.</p></div><div class="fact"><strong>800</strong><span class="legend blocked">Faults blocked</span><p>Missing, extra, conflicting or invalid records.</p></div><div class="fact"><strong>400</strong><span class="legend undetected">Undetected errors</span><p>Wrong values or omissions with no trace.</p></div></div>
+    <p class="note">Strict SQL tied the checker on all 1,600 cases. Synthetic, designed tests — not production accuracy. The benefit is a runnable check with a specific reason to refuse a report.</p>
+    <p class="source">Python stress test: a 50,000-row rate check ran in 190 → 99 ms median, with the same result (seven paired Linux runs). <a href="engineers.html#limits-benchmark">Benchmark method and raw results.</a></p>
+  </section>
+
   <section class="section" id="checker" aria-labelledby="checker-heading">
-    <div class="section-head"><div><p class="eyebrow">Your data</p><h2 id="checker-heading">Check two CSV files.</h2><p class="muted">Compare an independent list of expected records with the file used for your report.</p></div><button class="button secondary" type="button" id="use-example">Use current example</button></div>
+    <div class="section-head"><div><p class="eyebrow">Your data</p><h2 id="checker-heading">Check two CSV files.</h2><p class="muted">Compare an independent list of expected records with the file used for your report.</p></div><button class="button secondary" type="button" id="use-example">Fill with demo data</button></div>
     <div class="checker-surface">
       <form id="check-form">
         <div class="editor-grid">
@@ -102,12 +110,6 @@
     <p class="privacy"><span aria-hidden="true">●</span> Runs entirely in your browser. No account, upload server, or model calls.</p>
   </section>
 
-  <section class="section evidence-section" id="benchmarks">
-    <div class="section-head"><div><p class="eyebrow">Evidence</p><h2>Does the checker hold up?</h2><p class="muted">1,600 constructed cases across deliveries, payments, inventory and telemetry.</p></div><a class="button secondary" href="engineers.html#measurements">See the engineering evidence <span aria-hidden="true">↗</span></a></div>
-    <div class="evidence-bar" role="img" aria-label="400 correct; 800 detectable faults blocked; 400 undetectable incorrect results"><span class="bar-correct"></span><span class="bar-blocked"></span><span class="bar-undetected"></span></div>
-    <div class="facts"><div class="fact"><strong>400</strong><span class="legend correct">Correct results</span><p>Clean files or identical repeats.</p></div><div class="fact"><strong>800</strong><span class="legend blocked">Faults blocked</span><p>Missing, extra, conflicting or invalid records.</p></div><div class="fact"><strong>400</strong><span class="legend undetected">Undetected errors</span><p>Wrong values or omissions with no trace.</p></div></div>
-    <p class="note">Strict SQL tied the checker on all 1,600 cases. Synthetic, designed tests — not production accuracy. The benefit is a runnable check with a specific reason to refuse a report.</p>
-  </section>
 </main>
 <footer class="footer"><div class="shell"><span>Wrong by One · Thribhuvan P</span><span><a href="engineers.html">Engineering</a><a href="https://github.com/thribhuvan003/wrong-by-one">Source code ↗</a><a href="https://thribhuvan0.vercel.app">Portfolio ↗</a></span></div></footer>
 <script src="gate.js"></script><script src="examples.js"></script><script src="app.js"></script>

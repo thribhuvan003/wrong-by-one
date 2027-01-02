@@ -7,7 +7,7 @@
 - An interactive missing-record example, plus four synthetic workflows: delivery, payments, inventory and telemetry.
 - Paste or upload two normalized UTF-8 CSVs; your data stays in the browser. A JSON receipt binds the exact submitted inputs to the decision using SHA-256 hashes, complete issue counts and up to 50 individual examples.
 - Across 1,600 constructed cases, the strict gate and strict SQL baseline tied: 400 correct, 800 detectable faults blocked, 400 undetectable errors. No production accuracy claim.
-- Parser stress test: preflight rejection of a synthetic 200,000-row input reduced median traced Python allocations from 19.91 MiB to 0.38 MiB across five paired runs; 50k accepted rows used the same memory and were slightly slower. [Raw measurements](evidence/gate-limits.json).
+- Seven paired Linux runs against the original gate: 50k-row rate checks ran in 190.05 → 98.51 ms (48% lower median time) and 17.73 → 13.21 MiB of traced Python allocations; 200k-row rejects used 19.91 → 0.38 MiB (98% less). Same decisions. [Raw measurements](evidence/gate-optimized.json).
 - Zero runtime dependencies: Python standard library or plain JavaScript. Inputs are capped at 50,000 rows and 2 MB each, with row-count rejection before row allocation.
 
 ## Try the same check in a browser or terminal
@@ -15,13 +15,13 @@
 Open the live checker, or serve `docs/` locally with `python -m http.server 8000 --directory docs`. The browser can export a reproducible receipt; the CLI can generate the equivalent JSON from the same UTF-8 inputs.
 
 ```sh
-python -m feedcheck.gate expected.csv received.csv rate --receipt
+python -m feedcheck.gate expected.csv received.csv rate --receipt --require-complete
 python -m unittest -q tests.test_gate tests.test_gate_site tests.test_gate_evidence tests.test_gate_receipt
 ```
 
-The rate metric accepts 0/1; the sum metric accepts nonnegative integers. The result is exact relative to the submitted inputs, or blocked. A passing check does not prove source truth; an omission from both files or a plausible wrong value remains undetectable. A receipt binds input fingerprints and result, but is not digitally signed and may contain IDs.
+With `--require-complete`, exit 3 means the report is blocked; the receipt is still printed. Exit 2 means input was rejected. Use this flag before publication in CI or shell scripts. The rate metric accepts 0/1; the sum metric accepts nonnegative integers. The result is exact relative to the submitted inputs, or blocked. A passing check does not prove source truth; an omission from both files or a plausible wrong value remains undetectable. A receipt binds input fingerprints and result, but is not digitally signed and may contain IDs.
 
-CI runs Python/JavaScript contract checks, independent SQL evidence recomputation, and real browser acceptance tests. Browser tests require Playwright only for development (see implementation notes). The legacy Python + SQLite delivery importer, range-based demo, historical benchmarks and experimental uncompiled Rust parser are preserved below.
+CI runs Python/JavaScript contract checks (including 1,600 fixed cases and 240 generated CSVs), independent SQL evidence recomputation, and real desktop/mobile browser acceptance tests. Browser tests require Playwright only for development (see implementation notes). The legacy Python + SQLite delivery importer, range-based demo, historical benchmarks and experimental uncompiled Rust parser are preserved below.
 
 ## Historical delivery-specific implementation (v1)
 

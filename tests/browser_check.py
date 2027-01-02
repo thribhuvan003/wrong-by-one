@@ -146,9 +146,14 @@ class BrowserCheck(unittest.TestCase):
         page.locator("#restore").focus()
         page.keyboard.press("Enter")
         expect(page.locator("#checked")).to_have_text("33.3%")
-        for width in (375, 390, 768, 1440):
+        for width in (320, 375, 390, 768, 1440):
             page.set_viewport_size({"width": width, "height": 900})
             self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow at {width}px")
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.goto(self.base)
+        expect(page.locator("#checked")).to_have_text("Report blocked")
+        # The consequence of a missing row must appear on the first mobile screen.
+        self.assertLessEqual(page.locator("#checked").bounding_box()["y"] + page.locator("#checked").bounding_box()["height"], 844)
         page.goto(self.base + "engineers.html")
         expect(page.get_by_role("heading", name="Contract and algorithm")).to_be_visible()
         page.set_viewport_size({"width": 375, "height": 900})

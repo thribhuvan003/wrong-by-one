@@ -15,9 +15,12 @@ CONTRACT = "wbo-gate-v1"
 ISSUES = ("invalid_expected", "duplicate_expected", "invalid_row", "unknown_id", "conflicting_duplicate", "missing", "empty_expected")
 
 def check(expected, rows, kind):
+    return _check(expected, rows, kind, len(expected), len(rows))
+
+def _check(expected, rows, kind, expected_count, received_count):
     if kind not in ("rate", "sum"):
         raise ValueError("Choose rate or sum")
-    if len(expected)>LIMIT or len(rows)>LIMIT:
+    if expected_count > LIMIT or received_count > LIMIT:
         raise ValueError(f"At most {LIMIT:,} rows per file")
     counts = dict.fromkeys(ISSUES, 0)
     evidence = []
@@ -39,13 +42,17 @@ def check(expected, rows, kind):
     for n, row in enumerate(rows,2):
         ident = row[0] if row else ""
         value = row[1] if len(row)==2 else ""
-        if not isinstance(ident,str) or not ID.fullmatch(ident) or not isinstance(value,str) or not VALUE.fullmatch(value) or (kind=="rate" and value not in ("0","1")):
+        # A matching expected ID has already passed ID validation.
+        known = isinstance(ident, str) and ident in wanted
+        valid_id = known or (isinstance(ident, str) and ID.fullmatch(ident))
+        valid_value = isinstance(value, str) and (value in ("0", "1") if kind == "rate" else VALUE.fullmatch(value))
+        if not valid_id or not valid_value:
             issue("invalid_row",str(ident),n)
             continue
         number=int(value)
         plain_sum+=number
         plain_count+=1
-        if ident not in wanted:
+        if not known:
             issue("unknown_id",ident,n)
         elif ident in seen:
             if seen[ident]==number:
@@ -58,11 +65,11 @@ def check(expected, rows, kind):
         if ident not in seen:
             issue("missing",ident,line)
     blocked=any(counts.values())
-    return {"expected":len(wanted),"received":len(rows),"matched":len(seen),"duplicates":duplicate,
+    return {"expected":len(wanted),"received":received_count,"matched":len(seen),"duplicates":duplicate,
             "counts":counts,"evidence":evidence,"plain_sum":plain_sum,"plain_count":plain_count,
             "checked_sum":None if blocked else sum(seen.values()),"checked_count":None if blocked else len(seen)}
 
-def parse(text, header):
+def _lines(text, header):
     """Intentionally restricted CSV dialect: ASCII IDs, nonnegative integers, no quoting.
     Reject extra columns and malformed headers; accept UTF-8 BOM, CRLF and final newline."""
     if len(text.encode("utf-8"))>2_000_000:
@@ -77,13 +84,17 @@ def parse(text, header):
         lines.pop()
     if not lines or lines[0]!=header:
         raise ValueError(f"Required header: {header}")
-    rows=[line.split(",") for line in lines[1:]]
-    if header=="id":
-        return [row[0] if len(row)==1 else ",".join(row) for row in rows]
-    return rows
+    return lines[1:]
+
+def parse(text, header):
+    lines = _lines(text, header)
+    return lines if header == "id" else [line.split(",") for line in lines]
 
 def run(expected, received, kind):
-    return check(parse(expected,"id"),parse(received,"id,value"),kind)
+    ids = _lines(expected, "id")
+    lines = _lines(received, "id,value")
+    # Consume one received row at a time rather than building a nested row list.
+    return _check(ids, (line.split(",") for line in lines), kind, len(ids), len(lines))
 
 def receipt(expected, received, kind):
     """Reproducible decision for the exact submitted UTF-8 texts.
@@ -107,6 +118,8 @@ if __name__ == "__main__":
     parser.add_argument("received", type=Path)
     parser.add_argument("metric", choices=("rate", "sum"))
     parser.add_argument("--receipt", action="store_true", help="Include input SHA-256 hashes and the decision.")
+    parser.add_argument("--require-complete", action="store_true",
+                        help="Exit 3 on a blocked decision, while still printing evidence.")
     args = parser.parse_args()
     try:
         # Bound file reads before decoding; do not allocate arbitrary-size input.
@@ -121,3 +134,6 @@ if __name__ == "__main__":
     except (OSError, UnicodeError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(output, indent=2))
+    result = output['result'] if args.receipt else output
+    if args.require_complete and result['checked_sum'] is None:
+        raise SystemExit(3)
