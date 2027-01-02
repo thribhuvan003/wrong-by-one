@@ -1,5 +1,6 @@
 """Isolated Blood candidate. Compare exact JSON results before any timing."""
 import json
+import os
 from pathlib import Path
 import platform
 import random
@@ -63,8 +64,26 @@ def parity(folder):
         paths = write_inputs(folder, a, b)
         for command in (python, blood):
             p = subprocess.run(command+paths+["rate"], capture_output=True, timeout=30)
-            assert p.returncode != 0, f"Invalid input accepted by {command[0]}"
-    print(f"Exact full JSON parity: {tested} cases; also 3 shared input rejection checks.", flush=True)
+            assert p.returncode == 2, f"Invalid input did not exit 2: {command[0]}: {p.returncode}"
+    paths = write_inputs(folder, "id\na\nb", "id,value\na,1")
+    expected = run("id\na\nb", "id,value\na,1", "rate")
+    for command in (python, blood):
+        p = subprocess.run(command+paths+["rate", "--require-complete"], capture_output=True, timeout=30)
+        assert p.returncode == 3 and json.loads(p.stdout) == expected
+    paths = write_inputs(folder, "id\na", "id,value\na,1")
+    for command in (python, blood):
+        p = subprocess.run(command+paths+["rate", "--require-complete"], capture_output=True, timeout=30)
+        assert p.returncode == 0 and json.loads(p.stdout)["checked_count"] == 1
+    Path(paths[1]).write_bytes(b"id,value\n\xff")
+    for command in (python, blood):
+        p = subprocess.run(command+paths+["rate"], capture_output=True, timeout=30)
+        assert p.returncode == 2
+    # A native input FIFO must not hang waiting for a writer.
+    fifo = folder / "fifo"
+    os.mkfifo(fifo)
+    p = subprocess.run(blood+[str(fifo),paths[1],"rate"], capture_output=True, timeout=3)
+    assert p.returncode == 2
+    print(f"Exact full JSON parity: {tested} cases; 3 format/limit checks, malformed UTF-8, blocked/complete exit statuses, and native FIFO refusal.", flush=True)
     return tested
 
 
@@ -104,7 +123,7 @@ with tempfile.TemporaryDirectory() as folder:
     folder = Path(folder)
     count = parity(folder)
     measurements = {
-        "scope": "11 alternating paired fresh processes, identical generated UTF-8 CSV files (50k IDs), matching full JSON outputs. Includes process startup, file reads, parsing, gate and JSON serialization. Linux /usr/bin/time peak RSS, not Python tracemalloc. Blood prototype reads entire files before limit check; not production-ready. No receipt hashes measured.",
+        "scope": "11 alternating paired fresh processes, identical generated UTF-8 CSV files (50k IDs), matching full JSON outputs. Includes process startup, file reads, parsing, gate and JSON serialization. Linux /usr/bin/time peak RSS, not Python tracemalloc. Blood bounded regular-file reader and --require-complete checked. No receipt hashes measured; native is opt-in experimental.",
         "environment": {"python": sys.version.split()[0], "os": platform.platform(),
                         "blood": "0.0.30", "machine": platform.machine()},
         "parity_cases": count,

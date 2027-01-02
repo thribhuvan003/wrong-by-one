@@ -1,7 +1,7 @@
 name: Blood native experiment
 on:
   push:
-    branches: [experiment/blood-gate]
+    branches: [experiment/blood-gate-bounded]
 permissions:
   contents: read
 jobs:
