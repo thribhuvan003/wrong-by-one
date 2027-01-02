@@ -73,6 +73,22 @@ class BrowserCheck(unittest.TestCase):
             self.click("restore")
             expect(page.locator("#checked")).to_have_text(complete)
 
+    def test_live_input_and_decision_inspector(self):
+        page = self.page
+        page.locator("#demo-proof summary").click()
+        expect(page.locator("#demo-expected-csv")).to_contain_text("D03")
+        expect(page.locator("#demo-received-csv")).not_to_contain_text("D03")
+        blocked = json.loads(page.locator("#demo-json").inner_text())
+        self.assertIsNone(blocked["checked_sum"])
+        self.assertEqual(blocked["counts"]["missing"], 1)
+        self.click("restore")
+        expect(page.locator("#demo-received-csv")).to_contain_text("D03,0")
+        complete = json.loads(page.locator("#demo-json").inner_text())
+        self.assertEqual((complete["checked_sum"], complete["checked_count"]), (1, 3))
+        page.locator('[data-key="payments"]').click()
+        expect(page.locator("#demo-expected-csv")).to_contain_text("P03")
+        self.assertIsNone(json.loads(page.locator("#demo-json").inner_text())["checked_sum"])
+
     def test_paste_edit_and_reject(self):
         page = self.page
         self.click("use-example")
@@ -163,6 +179,7 @@ class BrowserCheck(unittest.TestCase):
         expect(page.locator("#checked")).to_have_text("Report blocked")
         # The consequence of a missing row must appear on the first mobile screen.
         self.assertLessEqual(page.locator("#truth").bounding_box()["y"] + page.locator("#truth").bounding_box()["height"], 844)
+        self.assertLessEqual(page.locator("#restore").bounding_box()["y"] + page.locator("#restore").bounding_box()["height"], 844)
         page.goto(self.base + "engineers.html")
         expect(page.get_by_role("heading", name="Contract and algorithm")).to_be_visible()
         page.set_viewport_size({"width": 375, "height": 900})

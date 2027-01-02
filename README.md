@@ -11,6 +11,15 @@
 - Optional Blood native CLI: **8.3× faster and 71% lower peak process memory** on a 50k-row rate case than the optimized Python CLI; 1,840 exact JSON parity cases. [Method and evidence](native/blood/README.md). Linux experiment only; does not generate receipts.
 - Stable gate has zero runtime dependencies: Python standard library or plain JavaScript. Inputs are capped at 50,000 rows and 2 MB each, with row-count rejection before row allocation.
 
+## Presenting the project
+
+- **What and why:** a missing record can silently skew a rate or sum. The checker reconciles a separate expected ID list with the reported records before publishing the number.
+- **Who and when:** operations, finance and engineering teams before publishing an aggregate from a normalized export. It is a standalone demo for those workflows, not a deployed customer integration.
+- **How:** deterministic validation and reconciliation, explicit refusal, and reproducible evidence. An independent source is required; consistency is not proof of truth.
+- **Proof:** the public demo exposes the exact CSV inputs and actual decision JSON. The [engineering page](https://thribhuvan003.github.io/wrong-by-one/v2/engineers.html) contains test design, matched benchmarks and limitations.
+
+[Interview walkthrough, resume bullets, and trade-offs](docs/PRESENTATION.md)
+
 ## Try the same check in a browser or terminal
 
 Open the live checker, or serve `docs/` locally with `python -m http.server 8000 --directory docs`. The browser can export a reproducible receipt; the CLI can generate the equivalent JSON from the same UTF-8 inputs.
