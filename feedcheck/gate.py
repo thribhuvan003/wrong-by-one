@@ -2,14 +2,16 @@
 No partial report: malformed, missing, unknown or conflicting entries block publication.
 The legacy delivery ingestion/persistence pipeline remains separate.
 """
+import argparse
+import hashlib
 import re
 from pathlib import Path
 import json
-import sys
 
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}\Z")
 VALUE = re.compile(r"(?:0|[1-9][0-9]{0,8})\Z")
 LIMIT = 50_000 # bound interactive workload
+CONTRACT = "wbo-gate-v1"
 ISSUES = ("invalid_expected", "duplicate_expected", "invalid_row", "unknown_id", "conflicting_duplicate", "missing", "empty_expected")
 
 def check(expected, rows, kind):
@@ -65,7 +67,12 @@ def parse(text, header):
     Reject extra columns and malformed headers; accept UTF-8 BOM, CRLF and final newline."""
     if len(text.encode("utf-8"))>2_000_000:
         raise ValueError("File exceeds 2 MB")
-    lines=text.removeprefix("\ufeff").replace("\r\n","\n").split("\n")
+    text = text.removeprefix("\ufeff").replace("\r\n","\n")
+    # Check the row bound before allocating a list per line. A 2 MB file
+    # made of newlines otherwise creates millions of short-lived objects.
+    if text.count("\n") - int(text.endswith("\n")) > LIMIT:
+        raise ValueError(f"At most {LIMIT:,} rows per file")
+    lines=text.split("\n")
     if lines[-1]=="":
         lines.pop()
     if not lines or lines[0]!=header:
@@ -78,7 +85,39 @@ def parse(text, header):
 def run(expected, received, kind):
     return check(parse(expected,"id"),parse(received,"id,value"),kind)
 
-if __name__=="__main__":
-    if len(sys.argv)!=4:
-        raise SystemExit("Usage: python -m feedcheck.gate expected.csv reported.csv rate|sum")
-    print(json.dumps(run(Path(sys.argv[1]).read_bytes().decode("utf-8"),Path(sys.argv[2]).read_bytes().decode("utf-8"),sys.argv[3]),indent=2))
+def receipt(expected, received, kind):
+    """Reproducible decision for the exact submitted UTF-8 texts.
+    This binds the inputs to the result; it is not a signature or proof of truth."""
+    result = run(expected, received, kind)
+    return {
+        "contract": CONTRACT,
+        "metric": kind,
+        "decision": "blocked" if result["checked_sum"] is None else "complete",
+        "sha256": {
+            "expected": hashlib.sha256(expected.encode("utf-8")).hexdigest(),
+            "received": hashlib.sha256(received.encode("utf-8")).hexdigest(),
+        },
+        "result": result,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Check two normalized UTF-8 CSV files.")
+    parser.add_argument("expected", type=Path)
+    parser.add_argument("received", type=Path)
+    parser.add_argument("metric", choices=("rate", "sum"))
+    parser.add_argument("--receipt", action="store_true", help="Include input SHA-256 hashes and the decision.")
+    args = parser.parse_args()
+    try:
+        # Bound file reads before decoding; do not allocate arbitrary-size input.
+        texts = []
+        for path in (args.expected, args.received):
+            with path.open("rb") as source:
+                data = source.read(2_000_001)
+            if len(data) > 2_000_000:
+                raise ValueError("File exceeds 2 MB")
+            texts.append(data.decode("utf-8"))
+        output = (receipt if args.receipt else run)(*texts, args.metric)
+    except (OSError, UnicodeError, ValueError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(output, indent=2))
