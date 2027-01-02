@@ -20,4 +20,39 @@ jobs:
       - name: Run the gate contract and recompute evidence
         run: |
           node --version
-          python -m unittest -q tests.test_gate tests.test_gate_site tests.test_gate_evidence
+          python -m unittest -q tests.test_gate tests.test_gate_site tests.test_gate_evidence tests.test_gate_receipt
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test-only browser tooling
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise the public checker at desktop and mobile sizes
+        env:
+          WBO_SCREENSHOTS: screenshots
+        run: python -m tests.browser_check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checker-screenshots
+          path: screenshots/
+          if-no-files-found: ignore
+  legacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run repository unit tests including legacy pipeline
+        run: python -m unittest -q
