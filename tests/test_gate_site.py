@@ -30,9 +30,15 @@ class GateSite(unittest.TestCase):
         for name in ("gate-v1.json","timestamp-cache.json","timestamp-cache-million.json"):
             self.assertEqual((ROOT/"evidence"/name).read_bytes(),(WEB/name).read_bytes())
         home=(WEB/"index.html").read_text()
+        engineering=(WEB/"engineers.html").read_text()
         hundred=json.loads((ROOT/"evidence/timestamp-cache.json").read_text())
         million=json.loads((ROOT/"evidence/timestamp-cache-million.json").read_text())
-        self.assertIn(f"{hundred['median_seconds']['before']:.2f} → {hundred['median_seconds']['after']:.2f} s",home)
-        self.assertIn(f"{million['median_seconds']['before']:.1f} s → {million['median_seconds']['after']:.1f} s",home)
+        self.assertIn(f"{hundred['median_seconds']['before']:.2f} → {hundred['median_seconds']['after']:.2f} s",engineering)
+        self.assertIn(f"{million['median_seconds']['before']:.1f} s → {million['median_seconds']['after']:.1f} s",engineering)
+        limits=json.loads((ROOT/"evidence/gate-limits.json").read_text())["results"]
+        for workload in limits.values():
+            for version in ("before","after"):
+                self.assertIn(f"{workload[version]['median_peak_mib']:.2f} MiB", engineering)
+            self.assertIn(f"{1000*workload['before']['median_seconds']:.2f} → {1000*workload['after']['median_seconds']:.2f} ms",engineering)
         self.assertIn("Strict SQL tied",home)
         self.assertNotIn('type="range"',home)
