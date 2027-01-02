@@ -36,7 +36,7 @@ The GitHub Actions browser job also captures desktop/mobile/engineering screensh
 
 1,600 synthetic cases: 4 domains × 8 damage types × 50 seeds. One simple strict SQL baseline tied the gate. 400 clean/identical-repeat cases answered correctly, 800 detectable faults blocked, and all 400 silent-damage cases remained wrong. These tests exercise known requirements and do not estimate production accuracy.
 
-The existing importer now uses a bounded valid-timestamp cache. 100k parcels: 3.299 s vs 2.439 s, median of three paired runs. 1M: 36.825 s vs 28.771 s, one paired run. Same answer and schema. The cache is cleared per trial. Workload uses repeated minute timestamps. Not a Windows benchmark, not a Rust speedup; no new performance claims for the browser gate.
+The existing importer now uses a bounded valid-timestamp cache. 100k parcels: 3.299 s vs 2.439 s, median of three paired runs. 1M: 36.825 s vs 28.771 s, one paired run. Same answer and schema. The cache is cleared per trial. Workload uses repeated minute timestamps. Not a Windows benchmark, not a Rust speedup; no browser performance measurements.
 
 ## Gate optimization and benchmark
 
@@ -65,6 +65,10 @@ python -m evaluation.rust_utc_probe rust-utc/target/release/wbo_utc.dll 100000
 ```
 
 Before integration: test timezone/fraction fallback, invalid dates, boundary parity and native buffer safety; then instrument a page batch in the existing importer and benchmark *full* import + report with 3–5 paired runs on repeated and high-cardinality time distributions. Keep Rust only if it wins meaningfully with all checks unchanged. Never compare this microbenchmark to end-to-end SQLite time.
+
+## Optional native Blood gate
+
+An actual native executable was built using Blood v0.0.30. After tightening bounded regular-file input and checking refusal statuses, the Linux CI experiment matched all 1,840 full decisions from the optimized Python implementation. It does not generate SHA-256 receipts. On 50,000 valid rate rows per file, median fresh-process time was 69.365 → 8.339 ms and median peak RSS was 34,700 → 10,212 KiB, across eleven alternating pairs. See [instructions and limitations](../native/blood/README.md), [all samples](../evidence/blood-gate.json) and [the verified run](https://github.com/thribhuvan003/wrong-by-one/actions/runs/53319811883). Keep Python and JavaScript as the stable paths: native is opt-in, Linux-only verified, and depends on a pre-alpha compiler.
 
 ## Decision log
 

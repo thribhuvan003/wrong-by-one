@@ -8,7 +8,8 @@
 - Paste or upload two normalized UTF-8 CSVs; your data stays in the browser. A JSON receipt binds the exact submitted inputs to the decision using SHA-256 hashes, complete issue counts and up to 50 individual examples.
 - Across 1,600 constructed cases, the strict gate and strict SQL baseline tied: 400 correct, 800 detectable faults blocked, 400 undetectable errors. No production accuracy claim.
 - Seven paired Linux runs against the original gate: 50k-row rate checks ran in 190.05 → 98.51 ms (48% lower median time) and 17.73 → 13.21 MiB of traced Python allocations; 200k-row rejects used 19.91 → 0.38 MiB (98% less). Same decisions. [Raw measurements](evidence/gate-optimized.json).
-- Zero runtime dependencies: Python standard library or plain JavaScript. Inputs are capped at 50,000 rows and 2 MB each, with row-count rejection before row allocation.
+- Optional Blood native CLI: **8.3× faster and 71% lower peak process memory** on a 50k-row rate case than the optimized Python CLI; 1,840 exact JSON parity cases. [Method and evidence](native/blood/README.md). Linux experiment only; does not generate receipts.
+- Stable gate has zero runtime dependencies: Python standard library or plain JavaScript. Inputs are capped at 50,000 rows and 2 MB each, with row-count rejection before row allocation.
 
 ## Try the same check in a browser or terminal
 

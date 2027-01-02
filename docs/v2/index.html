@@ -65,7 +65,7 @@
     <div class="evidence-bar" role="img" aria-label="400 correct; 800 detectable faults blocked; 400 undetectable incorrect results"><span class="bar-correct"></span><span class="bar-blocked"></span><span class="bar-undetected"></span></div>
     <div class="facts"><div class="fact"><strong>400</strong><span class="legend correct">Correct results</span><p>Clean files or identical repeats.</p></div><div class="fact"><strong>800</strong><span class="legend blocked">Faults blocked</span><p>Missing, extra, conflicting or invalid records.</p></div><div class="fact"><strong>400</strong><span class="legend undetected">Undetected errors</span><p>Wrong values or omissions with no trace.</p></div></div>
     <p class="note">Strict SQL tied the checker on all 1,600 cases. Synthetic, designed tests — not production accuracy. The benefit is a runnable check with a specific reason to refuse a report.</p>
-    <p class="source">Python stress test: a 50,000-row rate check ran in 190 → 99 ms median, with the same result (seven paired Linux runs). <a href="engineers.html#limits-benchmark">Benchmark method and raw results.</a></p>
+    <p class="source">Optional native CLI: a 50,000-row rate check ran in 69.36 → 8.34 ms median (8.3× faster than Python, eleven paired Linux runs). <a href="engineers.html#native-gate">Method and limits.</a></p>
   </section>
 
   <section class="section" id="checker" aria-labelledby="checker-heading">
