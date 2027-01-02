@@ -29,12 +29,28 @@
   }
   function parse(text,header){
     if(new TextEncoder().encode(text).length>2000000)throw new Error("File exceeds 2 MB");
-    const lines=text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").split("\n");
+    const normalized=text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n");
+    let newlines=0;
+    for(let i=0;i<normalized.length;i++){
+      if(normalized[i]==="\n"&&++newlines>LIMIT+1)throw new Error("At most 50,000 rows per file");
+    }
+    if(newlines-(normalized.endsWith("\n")?1:0)>LIMIT)throw new Error("At most 50,000 rows per file");
+    const lines=normalized.split("\n");
     if(lines.at(-1)==="")lines.pop();
     if(lines[0]!==header)throw new Error("Required header: "+header);
     const rows=lines.slice(1).map(l=>l.split(","));
     return header==="id"?rows.map(r=>r.join(",")):rows;
   }
-  const api={check,parse,run:(a,b,kind)=>check(parse(a,"id"),parse(b,"id,value"),kind)};
+  const run=(a,b,kind)=>check(parse(a,"id"),parse(b,"id,value"),kind);
+  async function receipt(a,b,kind){
+    const result=run(a,b,kind);
+    const subtle=globalThis.crypto?.subtle;
+    if(!subtle)throw new Error("Receipt download requires HTTPS or localhost.");
+    const hash=async text=>Array.from(new Uint8Array(await subtle.digest("SHA-256",new TextEncoder().encode(text))),b=>b.toString(16).padStart(2,"0")).join("");
+    const [expected,received]=await Promise.all([hash(a),hash(b)]);
+    return {contract:"wbo-gate-v1",metric:kind,decision:result.checked_sum===null?"blocked":"complete",
+      sha256:{expected,received},result};
+  }
+  const api={check,parse,run,receipt};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.WBOGate=api;
 })(globalThis);
