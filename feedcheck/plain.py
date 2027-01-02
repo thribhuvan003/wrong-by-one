@@ -17,7 +17,7 @@ def plain_report(source, revision, delivered_field, day):
             for item in page["items"]:
                 try:
                     datetime.strptime(item[delivered_field], "%Y-%m-%dT%H:%M:%SZ")
-                except ValueError:
+                except (ValueError, TypeError):
                     continue  # an ordinary script skips what it cannot read
                 db.execute("INSERT OR REPLACE INTO shipment VALUES (?,?,?,?)", (item["id"], item["hub"], item["due"], item[delivered_field]))
             cursor = page["next"]
