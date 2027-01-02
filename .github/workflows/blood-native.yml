@@ -1,0 +1,53 @@
+name: Optional Blood native gate
+on:
+  pull_request:
+    paths:
+      - native/blood/**
+      - feedcheck/gate.py
+      - evaluation/gate_eval.py
+      - .github/workflows/blood-native.yml
+  push:
+    branches: [main]
+    paths:
+      - native/blood/**
+      - feedcheck/gate.py
+      - evaluation/gate_eval.py
+      - .github/workflows/blood-native.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch pinned official compiler and verify archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          clang --version
+          mkdir -p "$RUNNER_TEMP/blood"
+          curl -fLsS --retry 2 -o "$RUNNER_TEMP/blood.tar.gz" https://github.com/anomalyco/blood/releases/download/v0.0.30/blood-0.0.30-linux-x86_64.tar.gz
+          echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $RUNNER_TEMP/blood.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/blood.tar.gz" -C "$RUNNER_TEMP/blood" --no-same-owner
+          "$RUNNER_TEMP/blood/blood" --version
+      - name: Check and build candidate
+        working-directory: native/blood
+        run: |
+          "$RUNNER_TEMP/blood/blood" check
+          "$RUNNER_TEMP/blood/blood" test
+          "$RUNNER_TEMP/blood/blood" build --release -o "$RUNNER_TEMP/gate_blood"
+      - name: Compare full decisions and benchmark only if parity succeeds
+        run: PYTHONPATH=. python native/blood/probe.py "$RUNNER_TEMP/gate_blood"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blood-probe
+          path: blood-probe.json
+          if-no-files-found: ignore

@@ -45,7 +45,7 @@ class GateSite(unittest.TestCase):
         self.assertEqual(sum(sum(x["gate"].values()) for x in table.values()),1600)
         self.assertEqual(sum(table[k]["gate"]["withheld"] for k in ("missing","unknown","conflicting","invalid")),800)
         self.assertTrue(all(x["gate"]==x["strict_sql"] for x in table.values()))
-        for name in ("gate-v1.json","timestamp-cache.json","timestamp-cache-million.json"):
+        for name in ("gate-v1.json","timestamp-cache.json","timestamp-cache-million.json","blood-gate.json"):
             self.assertEqual((ROOT/"evidence"/name).read_bytes(),(WEB/name).read_bytes())
         home=(WEB/"index.html").read_text()
         engineering=(WEB/"engineers.html").read_text()
@@ -58,5 +58,13 @@ class GateSite(unittest.TestCase):
             for version in ("before","after"):
                 self.assertIn(f"{workload[version]['median_peak_mib']:.2f} MiB", engineering)
             self.assertIn(f"{1000*workload['before']['median_seconds']:.2f} → {1000*workload['after']['median_seconds']:.2f} ms",engineering)
+        native=json.loads((ROOT/"evidence/blood-gate.json").read_text())
+        self.assertEqual(native["parity_cases"],1840)
+        for workload in native["workloads"].values():
+            py,blood=workload["python"],workload["blood"]
+            self.assertEqual(len(py["wall_ms"]),11)
+            self.assertEqual(len(blood["wall_ms"]),11)
+            self.assertIn(f"{py['median_wall_ms']:.2f} → {blood['median_wall_ms']:.2f} ms",engineering)
+            self.assertIn(f"{py['median_max_rss_kib']:,} → {blood['median_max_rss_kib']:,} KiB",engineering)
         self.assertIn("Strict SQL tied",home)
         self.assertNotIn('type="range"',home)

@@ -1,0 +1,198 @@
+{
+  "scope": "11 alternating paired fresh processes, identical generated UTF-8 CSV files (50k IDs), matching full JSON outputs. Includes process startup, file reads, parsing, gate and JSON serialization. Linux /usr/bin/time peak RSS, not Python tracemalloc. Blood bounded regular-file reader and --require-complete checked. No receipt hashes measured; native is opt-in experimental.",
+  "environment": {
+    "python": "3.12.16",
+    "os": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "blood": "0.0.30",
+    "machine": "x86_64"
+  },
+  "parity_cases": 1840,
+  "workloads": {
+    "valid_rate": {
+      "python": {
+        "wall_ms": [
+          71.83,
+          70.899,
+          72.19,
+          71.647,
+          69.291,
+          68.788,
+          69.164,
+          71.762,
+          69.365,
+          69.157,
+          68.975
+        ],
+        "max_rss_kib": [
+          34704,
+          34720,
+          34644,
+          34680,
+          34700,
+          34652,
+          34648,
+          34720,
+          34772,
+          34676,
+          34720
+        ],
+        "median_wall_ms": 69.365,
+        "median_max_rss_kib": 34700
+      },
+      "blood": {
+        "wall_ms": [
+          9.546,
+          8.487,
+          8.339,
+          8.254,
+          8.315,
+          8.234,
+          8.29,
+          9.573,
+          8.355,
+          8.366,
+          8.299
+        ],
+        "max_rss_kib": [
+          10212,
+          10212,
+          10148,
+          10208,
+          10212,
+          10148,
+          10212,
+          10148,
+          10132,
+          10212,
+          10212
+        ],
+        "median_wall_ms": 8.339,
+        "median_max_rss_kib": 10212
+      }
+    },
+    "valid_sum": {
+      "python": {
+        "wall_ms": [
+          80.991,
+          78.802,
+          78.795,
+          79.718,
+          81.213,
+          78.606,
+          78.493,
+          78.696,
+          78.27,
+          78.689,
+          78.971
+        ],
+        "max_rss_kib": [
+          36852,
+          36764,
+          36768,
+          36712,
+          36812,
+          36816,
+          36780,
+          36848,
+          36848,
+          36896,
+          36720
+        ],
+        "median_wall_ms": 78.795,
+        "median_max_rss_kib": 36812
+      },
+      "blood": {
+        "wall_ms": [
+          9.059,
+          8.834,
+          8.815,
+          8.702,
+          8.865,
+          8.707,
+          8.783,
+          8.68,
+          8.815,
+          8.698,
+          9.058
+        ],
+        "max_rss_kib": [
+          10724,
+          10720,
+          10724,
+          10724,
+          10724,
+          10724,
+          10724,
+          10724,
+          10660,
+          10724,
+          10720
+        ],
+        "median_wall_ms": 8.815,
+        "median_max_rss_kib": 10724
+      }
+    },
+    "missing_rate": {
+      "python": {
+        "wall_ms": [
+          70.537,
+          68.466,
+          68.491,
+          69.783,
+          68.289,
+          68.173,
+          68.028,
+          68.235,
+          68.385,
+          68.237,
+          68.291
+        ],
+        "max_rss_kib": [
+          34576,
+          34732,
+          34664,
+          34676,
+          34712,
+          34716,
+          34772,
+          34720,
+          34700,
+          34708,
+          34708
+        ],
+        "median_wall_ms": 68.291,
+        "median_max_rss_kib": 34708
+      },
+      "blood": {
+        "wall_ms": [
+          8.345,
+          8.198,
+          8.348,
+          8.282,
+          8.307,
+          8.256,
+          8.291,
+          8.265,
+          8.39,
+          8.274,
+          8.309
+        ],
+        "max_rss_kib": [
+          10212,
+          10144,
+          10148,
+          10212,
+          10212,
+          10208,
+          10212,
+          10212,
+          10212,
+          10212,
+          10148
+        ],
+        "median_wall_ms": 8.291,
+        "median_max_rss_kib": 10212
+      }
+    }
+  }
+}

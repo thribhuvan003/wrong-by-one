@@ -8,3 +8,6 @@ private/
 
 # Rust local output
 rust-utc/target/
+
+# Optional native benchmark output
+/blood-probe.json
