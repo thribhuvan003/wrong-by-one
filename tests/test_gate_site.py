@@ -1,5 +1,5 @@
 """Cross-language parity and evidence checks for the new browser-local gate."""
-import json, shutil, subprocess, unittest
+import json, random, shutil, subprocess, unittest
 from pathlib import Path
 from evaluation.gate_eval import cases
 from feedcheck.gate import check,run
@@ -21,6 +21,24 @@ class GateSite(unittest.TestCase):
         script="const fs=require('node:fs'),g=require(process.argv[1]);process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(x=>g.run(...x))));"
         result=subprocess.run(["node","-e",script,str(WEB/"gate.js")],input=json.dumps(fixtures),text=True,capture_output=True,check=True)
         self.assertEqual(json.loads(result.stdout),[run(*x) for x in fixtures])
+    @unittest.skipUnless(shutil.which("node"),"Node required for browser parity")
+    def test_generated_csv_parity(self):
+        rng = random.Random(20270102)
+        ids = ["a", "b", "c", "a-2", "missing", "", "a,b", "🚫", "x"*129, " space", "z\r"]
+        values = ["0", "1", "2", "000", "-1", "999999999", "1000000000", "", "1,0", "2\r"]
+        fixtures = []
+        for _ in range(240):
+            a = "id\n" + "\n".join(rng.choices(ids, k=rng.randrange(1, 11)))
+            b = "id,value\n" + "\n".join(rng.choice(ids) + "," + rng.choice(values) for _ in range(rng.randrange(1, 16)))
+            if rng.choice([False, True]):
+                a = "\ufeff" + a.replace("\n", "\r\n") + "\r\n"
+            fixtures.append([a, b, rng.choice(["rate", "sum"])])
+        script = """const fs=require('node:fs'),g=require(process.argv[1]);
+        console.log(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(x=>g.run(...x))));"""
+        output = subprocess.run(["node", "-e", script, str(WEB/"gate.js")], input=json.dumps(fixtures),
+                                text=True, capture_output=True, check=True)
+        self.assertEqual(json.loads(output.stdout), [run(*case) for case in fixtures])
+
     def test_evidence_gate_and_benchmark(self):
         e=json.loads((ROOT/"evidence/gate-v1.json").read_text())
         table=e["cases_by_kind"]
@@ -35,7 +53,7 @@ class GateSite(unittest.TestCase):
         million=json.loads((ROOT/"evidence/timestamp-cache-million.json").read_text())
         self.assertIn(f"{hundred['median_seconds']['before']:.2f} → {hundred['median_seconds']['after']:.2f} s",engineering)
         self.assertIn(f"{million['median_seconds']['before']:.1f} s → {million['median_seconds']['after']:.1f} s",engineering)
-        limits=json.loads((ROOT/"evidence/gate-limits.json").read_text())["results"]
+        limits=json.loads((ROOT/"evidence/gate-optimized.json").read_text())["results"]
         for workload in limits.values():
             for version in ("before","after"):
                 self.assertIn(f"{workload[version]['median_peak_mib']:.2f} MiB", engineering)

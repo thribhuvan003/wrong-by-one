@@ -55,8 +55,8 @@ nav a:hover, nav a[aria-current] { color: var(--ink); text-decoration: underline
 .tabs button { white-space: nowrap; padding: 8px 13px; min-height: 40px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted); font-weight: 650; font-size: .86rem; }
 .tabs button:hover { color: var(--ink); background: var(--white); }
 .tabs button[aria-pressed=true] { background: var(--white); border-color: var(--line); color: var(--deep); box-shadow: 0 1px 3px #0000000b; }
-.lab-body { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); }
-.data-panel { padding: 24px; min-width: 0; }
+.lab-body { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); grid-template-areas: "data decision"; }
+.data-panel { grid-area: data; padding: 24px; min-width: 0; }
 .data-panel h3 { font-size: 1.24rem; margin-bottom: 3px; }
 .table-wrap { overflow-x: auto; margin-top: 13px; }
 table { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -68,7 +68,7 @@ thead th { font-weight: 650; font-size: .8rem; color: var(--muted); background: 
 .records .received-value { font-weight: 600; }
 .record-totals { display: flex; flex-wrap: wrap; gap: 9px 14px; padding: 11px 0 3px; font-size: .82rem; color: var(--muted); }
 .demo-problem { font-weight: 650; margin: 16px 0 10px; }
-.decision-panel { padding: 24px; background: #f4f6f2; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 13px; min-width: 0; }
+.decision-panel { grid-area: decision; padding: 24px; background: #f4f6f2; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 13px; min-width: 0; }
 .ordinary-result { padding: 3px 0 0; }
 .label { display: block; font-weight: 640; font-size: .82rem; color: var(--muted); }
 .number { display: block; font-variant-numeric: tabular-nums; font-size: clamp(2.05rem, 4.2vw, 3.45rem); line-height: 1.06; letter-spacing: -.055em; margin: 6px 0 4px; overflow-wrap: anywhere; }
@@ -163,14 +163,16 @@ summary { cursor: pointer; font-weight: 650; }
   .shell { width: min(100% - 32px, 1140px); }
   header .shell { min-height: 60px; gap: 10px; }
   nav { gap: 12px; font-size: .82rem; }
-  .hero { align-items: flex-start; flex-direction: column; padding: 28px 0 22px; gap: 12px; }
-  .hero h1 { font-size: clamp(2.5rem, 8vw, 3.65rem); }
+  .hero { align-items: flex-start; flex-direction: column; padding: 23px 0 20px; gap: 10px; }
+  .hero h1 { font-size: clamp(1.95rem, 7.5vw, 3.5rem); line-height: 1.05; margin: 6px 0 10px; }
+  .hero .intro { font-size: 1rem; }
+  .hero > .button { display: none; } /* The same action is available in the mobile navigation. */
   .lab-top { flex-direction: column; align-items: flex-start; padding: 15px; gap: 11px; }
   .tabs { width: 100%; }
   .tabs button { flex: 1; padding: 7px 9px; }
-  .lab-body { grid-template-columns: 1fr; }
+  .lab-body { grid-template-columns: 1fr; grid-template-areas: "decision" "data"; }
   .data-panel, .decision-panel { padding: 17px; }
-  .decision-panel { border-left: 0; border-top: 1px solid var(--line); }
+  .decision-panel { border-left: 0; border-bottom: 1px solid var(--line); gap: 10px; }
   .lab-foot { padding: 12px 17px; }
   .section { padding: 29px 0; }
   .section-head { align-items: flex-start; flex-direction: column; gap: 12px; }
@@ -185,12 +187,22 @@ summary { cursor: pointer; font-weight: 650; }
   .shell { width: calc(100% - 24px); }
   .brand { font-size: 17px; }
   .mark { margin-right: 5px; }
-  nav { gap: 8px; font-size: .78rem; }
+  nav { gap: 9px; font-size: .78rem; flex-wrap: nowrap; white-space: nowrap; }
+  nav a span { display: none; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; }
   .custom-summary { grid-template-columns: 1fr; }
   .facts { gap: 8px; }
   .fact p { font-size: .78rem; }
   .record-totals { font-size: .77rem; gap: 8px; }
   th, td { padding: 8px 7px; }
+}
+@media (max-width: 350px) {
+  nav { gap: 4px 8px; font-size: .72rem; min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+  .brand { font-size: 16px; }
+  .mark { display: none; }
+  .section-head .button, .form-actions .button, .lab .button { max-width: 100%; white-space: normal; }
+  .facts { grid-template-columns: 1fr; gap: 12px; }
+  .fact { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .custom-head > * { min-width: 0; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
