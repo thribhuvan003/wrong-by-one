@@ -1,0 +1,90 @@
+{
+  "baseline": "4da823a13ce38b07ddfff66c1531bd33cba02a97",
+  "environment": {
+    "python": "3.12.16",
+    "os": "Linux"
+  },
+  "scope": "Five paired alternating runs, inputs prebuilt; traced Python allocations only, not process RSS; untraced wall time, single Linux workspace. Both versions returned identical values or rejection.",
+  "results": {
+    "valid_50k": {
+      "expected_bytes": 350002,
+      "received_bytes": 450008,
+      "before": {
+        "seconds": [
+          0.14456,
+          0.158206,
+          0.223039,
+          0.137116,
+          0.140926
+        ],
+        "peak_mib": [
+          17.7278,
+          17.7278,
+          17.7278,
+          17.7278,
+          17.7278
+        ],
+        "median_seconds": 0.14456,
+        "median_peak_mib": 17.7278
+      },
+      "after": {
+        "seconds": [
+          0.159438,
+          0.258551,
+          0.196272,
+          0.132554,
+          0.163376
+        ],
+        "peak_mib": [
+          17.7278,
+          17.7278,
+          17.7278,
+          17.7278,
+          17.7278
+        ],
+        "median_seconds": 0.163376,
+        "median_peak_mib": 17.7278
+      }
+    },
+    "reject_200k": {
+      "expected_bytes": 400003,
+      "received_bytes": 12,
+      "before": {
+        "seconds": [
+          0.067603,
+          0.086908,
+          0.085344,
+          0.101721,
+          0.090088
+        ],
+        "peak_mib": [
+          19.9083,
+          19.9083,
+          19.9083,
+          19.9083,
+          19.9083
+        ],
+        "median_seconds": 0.086908,
+        "median_peak_mib": 19.9083
+      },
+      "after": {
+        "seconds": [
+          0.001004,
+          0.001122,
+          0.000939,
+          0.002259,
+          0.001024
+        ],
+        "peak_mib": [
+          0.3815,
+          0.3815,
+          0.3815,
+          0.3815,
+          0.3815
+        ],
+        "median_seconds": 0.001024,
+        "median_peak_mib": 0.3815
+      }
+    }
+  }
+}
