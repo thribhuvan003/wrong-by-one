@@ -1,0 +1,173 @@
+namespace trial
+
+@derive(std.Json)
+pub struct Counts {
+    invalid_expected: u64 = 0
+    duplicate_expected: u64 = 0
+    invalid_row: u64 = 0
+    unknown_id: u64 = 0
+    conflicting_duplicate: u64 = 0
+    missing: u64 = 0
+    empty_expected: u64 = 0
+}
+@derive(std.Json)
+pub struct Issue {
+    kind: str
+    id: str
+    line: u64
+}
+@derive(std.Json)
+pub struct GateResult {
+    expected: u64 = 0
+    received: u64 = 0
+    matched: u64 = 0
+    duplicates: u64 = 0
+    counts: Counts = Counts {}
+    evidence: Vec<Issue> = []
+    plain_sum: u64 = 0
+    plain_count: u64 = 0
+    checked_sum: Option<u64> = .None
+    checked_count: Option<u64> = .None
+}
+pub struct FormatError { message: str }
+
+fn add_issue(mut r: GateResult, kind: str, id: str, line: u64) {
+    match kind {
+        "invalid_expected" => { r.counts.invalid_expected += 1 }
+        "duplicate_expected" => { r.counts.duplicate_expected += 1 }
+        "invalid_row" => { r.counts.invalid_row += 1 }
+        "unknown_id" => { r.counts.unknown_id += 1 }
+        "conflicting_duplicate" => { r.counts.conflicting_duplicate += 1 }
+        "missing" => { r.counts.missing += 1 }
+        _ => { r.counts.empty_expected += 1 }
+    }
+    if r.evidence.len() < 50 {
+        r.evidence.push(Issue { kind: kind.clone(), id: id.clone(), line })
+    }
+}
+
+fn alnum(b: u8) -> bool {
+    (b >= 48 && b <= 57) || (b >= 65 && b <= 90) || (b >= 97 && b <= 122)
+}
+fn valid_id(id: str) -> bool {
+    if id.len() == 0 || id.len() > 128 { return false }
+    if !alnum(id.byte(0)) { return false }
+    for i in 1..id.len() {
+        let b = id.byte(i)
+        if !alnum(b) && b != 95 && b != 46 && b != 58 && b != 45 { return false }
+    }
+    true
+}
+fn valid_value(value: str, rate: bool) -> bool {
+    if rate { return value == "0" || value == "1" }
+    if value.len() == 0 || value.len() > 9 { return false }
+    if value.len() > 1 && value.byte(0) == 48 { return false }
+    for i in 0..value.len() {
+        let b = value.byte(i)
+        if b < 48 || b > 57 { return false }
+    }
+    true
+}
+
+fn lines(text: str, header: str) -> Vec<str> fails { FormatError } {
+    if text.len() > 2000000 { fail FormatError { message: "File exceeds 2 MB" } }
+    let clean = if text.starts_with("﻿") { text[3..text.len()].clone() } else { text.clone() }
+    clean = clean.replace("\r\n", "\n")
+    let count: u64 = 0
+    for i in 0..clean.len() {
+        if clean.byte(i) == 10 { count += 1 }
+        if count > 50001 { fail FormatError { message: "At most 50,000 rows per file" } }
+    }
+    if clean.ends_with("\n") { count -= 1 }
+    if count > 50000 { fail FormatError { message: "At most 50,000 rows per file" } }
+    let rows = clean.split("\n")
+    if rows.len() == 0 { fail FormatError { message: "Required header: $header" } }
+    if rows[0] != header { fail FormatError { message: "Required header: $header" } }
+    if rows[rows.len() - 1] == "" { let _ = rows.pop() ?? "" }
+    move rows
+}
+
+pub fn reconcile(expected: str, received: str, kind: str) -> GateResult fails { FormatError } {
+    if kind != "rate" && kind != "sum" { fail FormatError { message: "Choose rate or sum" } }
+    let ids = lines(expected, "id")?
+    let rows = lines(received, "id,value")?
+    let wanted: Map<str, u64> = Map.new()
+    let seen: Map<str, u64> = Map.new()
+    let result = GateResult {}
+    for i in 1..ids.len() {
+        let id = ids[i].clone()
+        if !valid_id(id) { add_issue(mut result, "invalid_expected", id, i + 1) }
+        else if wanted.contains(id) { add_issue(mut result, "duplicate_expected", id, i + 1) }
+        else { wanted.insert(move id, i + 1) }
+    }
+    if wanted.len() == 0 { add_issue(mut result, "empty_expected", "", 0) }
+    let value_sum: u64 = 0
+    for i in 1..rows.len() {
+        let parts = rows[i].split(",")
+        let id = if parts.len() > 0 { parts[0].clone() } else { "" }
+        let value = if parts.len() == 2 { parts[1].clone() } else { "" }
+        let known = wanted.contains(id)
+        if (!known && !valid_id(id)) || !valid_value(value, kind == "rate") {
+            add_issue(mut result, "invalid_row", id, i + 1)
+            continue
+        }
+        let number = std.num.parse_u64(value) ?? 0
+        result.plain_sum += number
+        result.plain_count += 1
+        if !known { add_issue(mut result, "unknown_id", id, i + 1) }
+        else if seen.lookup(id) is .Some(previous) {
+            if previous == number { result.duplicates += 1 }
+            else { add_issue(mut result, "conflicting_duplicate", id, i + 1) }
+        }
+        else { seen.insert(move id, number); value_sum += number }
+    }
+    for id in wanted.keys_view() {
+        if !seen.contains(id) {
+            let line = wanted.get(id) ?? 0
+            add_issue(mut result, "missing", id, line)
+        }
+    }
+    result.expected = wanted.len()
+    result.received = rows.len() - 1
+    result.matched = seen.len()
+    if result.evidence.len() == 0 {
+        result.checked_sum = .Some(value_sum)
+        result.checked_count = .Some(seen.len())
+    }
+    move result
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, FormatError } {
+    provide { std.sys.Host } {
+        let a = std.os.args()
+        if a.len() != 3 { fail FormatError { message: "Use expected.csv received.csv rate|sum" } }
+        let expected = std.sys.Fs.read_text(a[0])?
+        let received = std.sys.Fs.read_text(a[1])?
+        let r = reconcile(expected, received, a[2])?
+        let output = std.json.encode(r)
+        output.push("\n")
+        std.sys.Stdio.write_out(output)?
+    }
+}
+
+test "missing" {
+    let r = reconcile("id\na\nb\n", "id,value\na,1\n", "rate")?
+    assert r.counts.missing == 1
+    assert r.checked_sum.is_none()
+}
+test "complete" {
+    let r = reconcile("id\na\nb", "id,value\na,1\nb,0\nb,0", "rate")?
+    assert r.checked_sum == .Some(1)
+    assert r.checked_count == .Some(2)
+    assert r.duplicates == 1
+}
+test "utf8 and crlf" {
+    let r = reconcile("﻿id\r\na\r\n", "id,value\r\na,999999999\r\n", "sum")?
+    assert r.checked_sum == .Some(999999999)
+}
+test "json null matches gate contract" {
+    let r = reconcile("id\na\nb", "id,value\na,1", "rate")?
+    let json = std.json.encode(r)
+    assert json.contains("\"checked_sum\":null")
+    assert json.contains("\"checked_count\":null")
+}
