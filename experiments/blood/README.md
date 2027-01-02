@@ -1,0 +1,3 @@
+# Isolated Blood candidate — bounded input
+
+Not part of the product. Compiler: official Blood v0.0.30 (pre-alpha), pinned archive and published SHA-256. This follow-up uses the standard library bounded regular-file reader, rejects invalid UTF-8 and non-regular inputs, and supports --require-complete (0 complete, 3 blocked, 2 invalid) with JSON evidence. The probe compares exact results for 1,600 frozen scenarios and 240 generated CSVs before timing, plus CLI failure statuses and native FIFO rejection. Timing includes startup, I/O, parsing and JSON serialization, not receipt hashing. No dependency on Blood in the browser or default Python CLI. Native remains opt-in and experimental; do not use an unaudited compiler for sensitive production data.
