@@ -1,0 +1,23 @@
+name: Gate contract
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run the gate contract and recompute evidence
+        run: |
+          node --version
+          python -m unittest -q tests.test_gate tests.test_gate_site tests.test_gate_evidence
