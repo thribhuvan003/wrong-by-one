@@ -30,7 +30,7 @@ python -m pip install playwright==1.62.0
 python -m playwright install chromium
 python -m tests.browser_check
 ```
-The GitHub Actions browser job also captures desktop/mobile/engineering screenshots as an artifact. Local Python/Node tests have no browser dependency.
+The GitHub Actions browser job also captures desktop/mobile/engineering screenshots as an artifact. The public example shows the exact live CSV inputs and gate JSON; browser tests verify the in-page output changes when the user restores the record or changes scenarios. The performance chart figures and bar ratios are asserted against the stored raw evidence. Local Python/Node tests have no browser dependency.
 
 ## Reproducible evidence
 

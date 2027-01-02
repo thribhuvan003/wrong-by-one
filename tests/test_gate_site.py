@@ -66,5 +66,16 @@ class GateSite(unittest.TestCase):
             self.assertEqual(len(blood["wall_ms"]),11)
             self.assertIn(f"{py['median_wall_ms']:.2f} → {blood['median_wall_ms']:.2f} ms",engineering)
             self.assertIn(f"{py['median_max_rss_kib']:,} → {blood['median_max_rss_kib']:,} KiB",engineering)
+        rate=native["workloads"]["valid_rate"]
+        for version in ("python","blood"):
+            self.assertIn(f"{rate[version]['median_wall_ms']:.3f} ms",home)
+            self.assertIn(f"{rate[version]['median_max_rss_kib']:,} KiB",home)
+        speed=rate["python"]["median_wall_ms"]/rate["blood"]["median_wall_ms"]
+        reduction=100*(1-rate["blood"]["median_max_rss_kib"]/rate["python"]["median_max_rss_kib"])
+        self.assertIn(f"{speed:.1f}×",home)
+        self.assertIn(f"{reduction:.0f}%",home)
+        for metric in ("median_wall_ms","median_max_rss_kib"):
+            ratio=100*rate["blood"][metric]/rate["python"][metric]
+            self.assertIn(f"--bar:{ratio:.2f}%",home)
         self.assertIn("Strict SQL tied",home)
         self.assertNotIn('type="range"',home)

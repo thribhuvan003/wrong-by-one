@@ -57,8 +57,8 @@ function renderDemo() {
     const absent = !observed.has(id);
     row.classList.toggle("missing-row", absent);
     cell(row, id, "mono", "th");
-    cell(row, "Expected", "small muted");
-    cell(row, absent ? "Missing" : demoValue(observed.get(id)), absent ? "bad" : "received-value");
+    cell(row, "Expected", "expected-value");
+    cell(row, absent ? "Missing" : demoValue(observed.get(id)), absent ? "missing-value bad" : "received-value");
     $("demo-rows").append(row);
   }
   write("demo-expected", result.expected + " expected");
@@ -79,6 +79,9 @@ function renderDemo() {
   total.textContent = format(truth, example.rows.length, example.unit);
   $("truth").append(label, total);
   write("problem", blocked ? example.problem : "All expected records have arrived.");
+  write("demo-expected-csv", ["id", ...example.expected].join("\n"));
+  write("demo-received-csv", ["id,value", ...rows.map(row => row.join(","))].join("\n"));
+  write("demo-json", JSON.stringify(result, null, 2));
   write("restore", (missing ? "Restore missing " : "Remove ") + example.entity.toLowerCase() + (missing ? " →" : " again"));
   write("explanation", blocked ? "The expected list reveals the missing ID, not its value. The actual answer is known here only because the example is simulated." : "Both inputs agree. The checker can report the calculated value, but cannot independently verify that the source values are true.");
 }

@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="shell">
   <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>wrong<span class="brand-accent">by</span>one</a>
@@ -17,22 +17,22 @@
 <main class="shell" id="main">
   <section class="hero">
     <div>
-      <p class="eyebrow">Data reliability</p>
-      <h1>One missing record.<br>A misleading report.</h1>
-      <p class="intro">A late parcel goes missing from a spreadsheet and suddenly the delivery score looks better. Wrong by One checks <strong>what should have arrived</strong> against what did.</p>
+      <p class="eyebrow">Open-source data validation</p>
+      <h1>Catch missing data.<br>Before you publish.</h1>
+      <p class="intro">A report can look right while records are missing. Wrong by One compares <strong>what should have arrived</strong> with what did, then blocks incomplete or inconsistent reports.</p>
     </div>
-    <a class="button secondary" href="#checker">Try your own data <span aria-hidden="true">↓</span></a>
+    <div class="hero-actions"><a class="button" href="#checker">Check your files <span aria-hidden="true">↓</span></a><a class="hero-source" href="https://github.com/thribhuvan003/wrong-by-one">View source ↗</a></div>
   </section>
 
   <section id="lab" class="lab" aria-labelledby="demo-heading">
     <div class="lab-top">
-      <div><h2 id="demo-heading">See it happen</h2><p class="small muted">Choose an example. Restore the missing record.</p></div>
+      <div><h2 id="demo-heading">One record changes the report.</h2><p class="small muted">Restore it and watch the calculation change.</p></div>
       <div class="tabs" id="scenarios" role="group" aria-label="Business example"></div>
     </div>
     <div class="lab-body">
-      <div class="decision-panel" aria-live="polite" aria-atomic="true">
+      <div class="decision-panel"><div class="decision-values" aria-live="polite" aria-atomic="true">
         <div class="ordinary-result">
-          <span class="label">Without a check</span>
+          <span class="label">Ordinary report</span>
           <strong class="number" id="plain">50%</strong>
           <p id="plain-why" class="small muted">1 of 2 reported parcels on time</p>
         </div>
@@ -41,35 +41,61 @@
           <strong class="decision-title" id="checked">Report blocked</strong>
           <p id="checked-why">D03 is missing. The final score is unknown.</p>
         </div>
-        <div class="truth" id="truth"><span>Actual score (simulation)</span><strong>33.3%</strong></div>
+        <div class="truth" id="truth"><span>Actual score (simulation)</span><strong>33.3%</strong></div></div>
+        <button class="button demo-action" id="restore" type="button">Restore missing parcel <span aria-hidden="true">→</span></button>
       </div>
       <div class="data-panel">
         <h3 id="question">Did our delivery partner meet its promise?</h3>
         <p id="person" class="small muted">On-time delivery · Synthetic example</p>
         <div class="table-wrap"><table class="records">
           <caption class="sr-only">Expected and received records in the example</caption>
-          <thead><tr><th scope="col" id="record-heading">Parcel ID</th><th scope="col">Expected</th><th scope="col">Received</th></tr></thead>
+          <thead><tr><th scope="col" id="record-heading">Parcel ID</th><th scope="col">Expected list</th><th scope="col">Received file</th></tr></thead>
           <tbody id="demo-rows"></tbody>
         </table></div>
         <div class="record-totals"><span id="demo-expected">3 expected</span><span id="demo-received">2 received</span><strong id="demo-gap" class="bad">1 missing</strong></div>
         <p id="problem" class="demo-problem"></p>
-        <button class="button" id="restore" type="button">Restore missing parcel <span aria-hidden="true">→</span></button>
       </div>
     </div>
     <div class="lab-foot"><span class="status-dot" aria-hidden="true"></span><p id="explanation">The expected list reveals that a parcel is missing, but not whether it was late.</p></div>
+    <details class="demo-proof" id="demo-proof"><summary>See the real input and output <span>CSV → JSON</span></summary>
+      <div class="proof-grid">
+        <div><h3>expected.csv</h3><pre id="demo-expected-csv"></pre><h3>received.csv</h3><pre id="demo-received-csv"></pre></div>
+        <div><h3>Decision JSON</h3><pre id="demo-json" tabindex="0" aria-label="Actual gate decision JSON"></pre></div>
+      </div>
+      <p class="small muted">This is the actual browser check, not a recording. The Python CLI implements the same contract.</p>
+    </details>
     <noscript><p class="notice">Enable JavaScript to run the examples and checker in this browser.</p></noscript>
   </section>
 
+  <section class="section audience" aria-labelledby="use-heading">
+    <div><h2 id="use-heading">Where would you use it?</h2><p>Use it before publishing a report, reconciling payments, counting inventory, or calculating a failure rate. It needs an independent list of IDs that should exist.</p></div>
+    <div class="use-flow" aria-label="Expected IDs plus received CSV, then match records, then publish or block"><span>Expected IDs<br><b>+</b> received CSV</span><span class="flow-arrow" aria-hidden="true">→</span><span>Match records<br><b>by ID</b></span><span class="flow-arrow" aria-hidden="true">→</span><span>Publish<br><b>or block</b></span></div>
+  </section>
+
   <section class="section evidence-section" id="benchmarks">
-    <div class="section-head"><div><p class="eyebrow">Evidence</p><h2>Does the checker hold up?</h2><p class="muted">1,600 constructed cases across deliveries, payments, inventory and telemetry.</p></div><a class="button secondary" href="engineers.html#measurements">See the engineering evidence <span aria-hidden="true">↗</span></a></div>
+    <div class="section-head"><div><h2>What happens when the data breaks?</h2><p class="muted">1,600 constructed cases. Four domains, eight fault types, fixed inputs.</p></div><a class="text-link" href="engineers.html#measurements">Full experiment ↗</a></div>
     <div class="evidence-bar" role="img" aria-label="400 correct; 800 detectable faults blocked; 400 undetectable incorrect results"><span class="bar-correct"></span><span class="bar-blocked"></span><span class="bar-undetected"></span></div>
     <div class="facts"><div class="fact"><strong>400</strong><span class="legend correct">Correct results</span><p>Clean files or identical repeats.</p></div><div class="fact"><strong>800</strong><span class="legend blocked">Faults blocked</span><p>Missing, extra, conflicting or invalid records.</p></div><div class="fact"><strong>400</strong><span class="legend undetected">Undetected errors</span><p>Wrong values or omissions with no trace.</p></div></div>
-    <p class="note">Strict SQL tied the checker on all 1,600 cases. Synthetic, designed tests — not production accuracy. The benefit is a runnable check with a specific reason to refuse a report.</p>
-    <p class="source">Optional native CLI: a 50,000-row rate check ran in 69.36 → 8.34 ms median (8.3× faster than Python, eleven paired Linux runs). <a href="engineers.html#native-gate">Method and limits.</a></p>
+    <p class="note"><strong>Strict SQL tied</strong> the checker on all 1,600 cases. These are constructed tests, not production accuracy. The point is to make the decision portable and explain why a report is refused.</p>
+  </section>
+
+  <section class="section performance-section" id="speed">
+    <div class="section-head"><div><h2>Same decision. Less work.</h2><p class="muted">Optional native CLI compared with the optimized Python CLI. 50,000 expected IDs, identical rate inputs.</p></div><a class="text-link" href="engineers.html#native-gate">Method &amp; limitations ↗</a></div>
+    <div class="performance-grid">
+      <article class="benchmark"><h3><strong>8.3×</strong> faster</h3><p class="small muted">Median end-to-end time · lower is better</p><div class="measure" data-workload="valid_rate" data-metric="median_wall_ms">
+        <div class="measure-row"><span>Python</span><span class="measure-track"><i style="--bar:100%"></i></span><b>69.365 ms</b></div>
+        <div class="measure-row native"><span>Blood</span><span class="measure-track"><i style="--bar:12.02%"></i></span><b>8.339 ms</b></div>
+      </div></article>
+      <article class="benchmark"><h3><strong>71%</strong> less memory</h3><p class="small muted">Median peak process RSS · lower is better</p><div class="measure" data-workload="valid_rate" data-metric="median_max_rss_kib">
+        <div class="measure-row"><span>Python</span><span class="measure-track"><i style="--bar:100%"></i></span><b>34,700 KiB</b></div>
+        <div class="measure-row native"><span>Blood</span><span class="measure-track"><i style="--bar:29.43%"></i></span><b>10,212 KiB</b></div>
+      </div></article>
+    </div>
+    <p class="source">Eleven paired fresh processes on Linux CI, including file reading, parsing, checking and JSON output. 1,840 full decisions matched. Blood is an experimental opt-in CLI, not the browser engine. <a href="blood-gate.json">Raw results (JSON)</a>.</p>
   </section>
 
   <section class="section" id="checker" aria-labelledby="checker-heading">
-    <div class="section-head"><div><p class="eyebrow">Your data</p><h2 id="checker-heading">Check two CSV files.</h2><p class="muted">Compare an independent list of expected records with the file used for your report.</p></div><button class="button secondary" type="button" id="use-example">Fill with demo data</button></div>
+    <div class="section-head"><div><h2 id="checker-heading">Check your own files.</h2><p class="muted">Compare an independent list of expected records with the file used for your report.</p></div><button class="button secondary" type="button" id="use-example">Fill with demo data</button></div>
     <div class="checker-surface">
       <form id="check-form">
         <div class="editor-grid">
@@ -110,6 +136,7 @@
     <p class="privacy"><span aria-hidden="true">●</span> Runs entirely in your browser. No account, upload server, or model calls.</p>
   </section>
 
+  <section class="section next-step"><div><h2>Want to see how it works?</h2><p>The contract, failure cases, architecture, native implementation, benchmarks and trade-offs are documented with runnable checks.</p></div><a class="button" href="engineers.html">Engineer's view ↗</a></section>
 </main>
 <footer class="footer"><div class="shell"><span>Wrong by One · Thribhuvan P</span><span><a href="engineers.html">Engineering</a><a href="https://github.com/thribhuvan003/wrong-by-one">Source code ↗</a><a href="https://thribhuvan0.vercel.app">Portfolio ↗</a></span></div></footer>
 <script src="gate.js"></script><script src="examples.js"></script><script src="app.js"></script>
